@@ -295,6 +295,23 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 .close{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;cursor:pointer;font-weight:700}
 
 
+
+/* Laptop layout: title left · today's plan centre · countdown right */
+.shell{max-width:1480px}
+.top3{display:grid;grid-template-columns:290px minmax(0,1fr) 260px;gap:24px;align-items:start}
+.left-col,.right-col{position:sticky;top:84px}
+.mid-col{min-width:0}
+.top3 .hero{display:block;margin-top:0}
+.top3 .hero-pills{flex-direction:column;align-items:flex-start}
+.top3 h1{font-size:46px;margin:18px 0 12px}
+.right-col .countdown{flex-direction:column-reverse;align-items:stretch;text-align:center;padding:26px 22px;gap:18px}
+.right-col .journey-ring{width:170px;height:170px;margin:0 auto}
+.right-col .countdown strong{font-size:60px}
+@media(max-width:1100px){
+  .top3{grid-template-columns:1fr}
+  .left-col,.right-col{position:static}
+  .mid-col{order:-1}
+}
 @media(prefers-reduced-motion:reduce){
   .hero::before,.grad,.phase-card.current{animation:none}
 }
@@ -356,6 +373,23 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
 
 
+<div class="top3">
+<aside class="left-col">
+<section class="hero">
+  <div>
+    <div class="hero-pills">
+      <span class="pill pill-glow">🎯 Target · Band 7.0</span>
+      <span class="pill">28 Nov → 30 Jan</span>
+      <span class="pill">Grammar + Vocabulary first</span>
+    </div>
+    <h1><span class="serif">Your</span> <span class="grad">Deep Focus</span> Plan</h1>
+    <p class="hero-copy">Do today's <b>main work</b> first, tick it off, keep the routine. Small steps every day → Band 7.</p>
+  </div>
+
+
+</section>
+</aside>
+<div class="mid-col">
 <nav class="nav" aria-label="Daily plan navigation">
   <div class="nav-side"><button id="prev">← Prev</button></div>
   <div><small id="dayNo"></small><b id="dateTitle"></b></div>
@@ -405,18 +439,8 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
     <button class="btn" id="skipTasks">Skip unfinished tasks</button>
   </div>
 </article>
-
-<section class="hero">
-  <div>
-    <div class="hero-pills">
-      <span class="pill pill-glow">🎯 Target · Band 7.0</span>
-      <span class="pill">28 Nov → 30 Jan</span>
-      <span class="pill">Grammar + Vocabulary first</span>
-    </div>
-    <h1><span class="serif">Your</span> <span class="grad">Deep Focus</span> Plan</h1>
-    <p class="hero-copy">Do today's <b>main work</b> first, tick it off, keep the routine. Small steps every day → Band 7.</p>
-  </div>
-
+</div>
+<aside class="right-col">
   <div class="countdown">
     <div>
       <p class="eyebrow">Countdown</p>
@@ -425,7 +449,9 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
     </div>
     <div class="journey-ring" id="journeyRing" style="--j:0"><strong id="countdown">—</strong></div>
   </div>
-</section>
+</aside>
+</div>
+
 
 
 <section class="stats" aria-label="Progress">
