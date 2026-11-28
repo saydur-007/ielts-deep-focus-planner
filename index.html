@@ -1207,16 +1207,13 @@ Object.assign(courseDays,{
     ["Full Writing test — Task 1 + Task 2 (60 min)",60,"Exam timing: 20 + 40 minutes.","Write both tasks by hand in one sitting with no help."],
   ]},
   "2026-12-01":{main:"Reading",focus:"Reading videos 1–6",target:"6 Reading videos done with hand notes",deep:[
-    readingVideos(1,6),
-    ["One-page recap",12,"Summarise today's methods.","Write one page: each question type you learned today and its method in 2 lines."]
+    readingVideos(1,6)
   ]},
   "2026-12-02":{main:"Reading",focus:"Reading videos 7–12",target:"12 of 23 Reading videos done",deep:[
-    readingVideos(7,12),
-    ["One-page recap",12,"Summarise today's methods.","Write one page: each question type you learned today and its method in 2 lines."]
+    readingVideos(7,12)
   ]},
   "2026-12-03":{main:"Reading",focus:"Reading videos 13–18",target:"18 of 23 Reading videos done",deep:[
-    readingVideos(13,18),
-    ["One-page recap",12,"Summarise today's methods.","Write one page: each question type you learned today and its method in 2 lines."]
+    readingVideos(13,18)
   ]},
   "2026-12-04":{main:"Reading",focus:"Reading · last 5 videos + full test",target:"Course finished and first Reading test scored",deep:[
     readingVideos(19,23),
@@ -1242,7 +1239,7 @@ function courseDay(d,i){
   const c=courseDays[d];
   const deep=c.deep.map(x=>[...x]);
   if(!isHoliday(d)){
-    const budget=DEEP_EVENING;
+    const budget=c.main==="Writing"?DEEP_EVENING+30:DEEP_EVENING;
     const used=()=>deep.reduce((n,x)=>n+x[1],0);
     if(utcDay(d)===1){
       const over=used()+60-budget;
@@ -1262,7 +1259,7 @@ function courseDay(d,i){
       ...morningHabits(d,i),
       onTheGo(d),
       ...deep.map((x,k)=>task(d+"-deep"+k,"evening",c.main,x[0],x[1],x[2],x[3],"high")),
-      ...eveningTail(d,i)
+      ...eveningTail(d,i,c.main==="Writing")
     ]
   };
 }
@@ -1302,7 +1299,7 @@ function testExtras(d,module,used){
   const wf=weekFocus(d);
   const hol=!!GOV_HOLIDAYS[d];
   const mon=utcDay(d)===1&&!hol;
-  const budget=DEEP_EVENING;
+  const budget=module==="Writing"?DEEP_EVENING+30:DEEP_EVENING;
   const out=[];
   if(mon){
     out.push(task(d+"-yt","evening",module,...youtubeItem(module),"high"));
@@ -1343,7 +1340,7 @@ function testDay(d,i,n){
       onTheGo(d),
       ...steps.map((x,k)=>task(d+"-test"+k,"evening",module,x[0],x[1],x[2],x[3],"high")),
       ...testExtras(d,module,used),
-      ...eveningTail(d,i)
+      ...eveningTail(d,i,module==="Writing")
     ]
   };
 }
@@ -2086,10 +2083,11 @@ function renderDay(){
   stamp(evening,BLOCKS.evening.start);
   daytime.filter(t=>t.id.endsWith("-listen")).forEach(t=>times[t.id]=ds!==null?"Any time":"Commute");
 
-  const mainList=all.filter(t=>!ROUTINE_RE.test(t.id));
-  const routineList=all.filter(t=>ROUTINE_RE.test(t.id));
+  const MORNING_RE=/-(vocab|video|book|listen)$/;
+  const mainList=all.filter(t=>!MORNING_RE.test(t.id));
+  const routineList=all.filter(t=>MORNING_RE.test(t.id));
   const nums=mainList.map(t=>times[t.id]).filter(x=>typeof x==="number");
-  const rangeList=(ds!==null?mainList.filter(t=>t.block==="daytime"):mainList).filter(t=>typeof times[t.id]==="number");
+  const rangeList=(ds!==null?mainList.filter(t=>t.block==="daytime"):mainList.filter(t=>t.block==="evening")).filter(t=>typeof times[t.id]==="number");
   nums.splice(0,nums.length,...rangeList.map(t=>times[t.id]));
   const mainEnd=Math.max(...rangeList.map(t=>times[t.id]+t.duration));
 
@@ -2097,7 +2095,7 @@ function renderDay(){
     day.date===KICKOFF.date ? "Deep session · tonight" :
     day.centre ? "Deep session · exam centre" :
     ds!==null ? "Deep session · morning block" : "Deep session · evening";
-  $("routineTitle").textContent=ds!==null ? "Quick daily tasks · any time" : "Morning 6:00–7:30 · quick daily tasks";
+  $("routineTitle").textContent=ds!==null ? "Quick daily tasks · any time" : "Morning 6:00–7:30 + commute";
   const emo=n=>'<img class="emo" src="assets/emoji/'+n+'.png" alt="">';
   $("mainTime").innerHTML=
     day.date===KICKOFF.date ? emo("rocket")+" Day 1 · tonight 9:00–10:00 PM" :
