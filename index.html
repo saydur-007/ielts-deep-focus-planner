@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IELTS Deep Focus Planner · 19 Dec</title>
+<title>IELTS Deep Focus Planner · 30 Jan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -304,16 +304,16 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
 <header class="top">
   <div class="brand"><b>IELTS</b> Deep Focus</div>
-  <div class="exam"><strong>Exam · Sat 19 Dec 2026</strong> · rest day, no study</div>
+  <div class="exam"><strong>Exam · Sat 30 Jan 2027</strong> · Target Band 7</div>
 </header>
 
 <main class="shell">
 
 <section class="hero">
   <div>
-    <p class="eyebrow accent">2 Nov → 18 Dec · 47 study days</p>
+    <p class="eyebrow accent">2 Nov → 29 Jan · Band 7 target</p>
     <h1><span class="serif">Your</span> Deep Focus Plan</h1>
-    <p class="hero-copy">One area at a time, 2–3 hour deep blocks, hand-written notes. Finish Speaking → Writing → Reading → Grammar, then one test every day with mixed revision until exam day.</p>
+    <p class="hero-copy">Grammar + vocabulary focus, 2 full mocks every week (Fri 7:00–12:00 · Sat 6:00–11:00), the same routine on government holidays, and daily practice until 30 January.</p>
   </div>
 
   <div class="countdown">
@@ -380,12 +380,13 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
     <article class="library-card">
       <span class="resource-label">Tests & mocks</span>
-      <h3>Daily tests from 14 Nov</h3>
+      <h3>Daily tests + 2 mocks every week</h3>
       <p>One module test every day, plus full mocks.</p>
       <ul>
         <li><strong>21 Nov</strong> — full online mock</li>
         <li><strong>28 Nov</strong> — full mock at exam centre</li>
-        <li><strong>5 & 12 Dec</strong> — full home mocks</li>
+        <li><strong>Every Fri &amp; Sat from 4 Dec</strong> — full home mocks</li>
+        <li><strong>24 Jan</strong> — final mock (Shab-e-Barat holiday)</li>
       </ul>
       <div class="form-actions">
         <a class="btn primary" href="https://puropurimocktest.com/student/full-mock-tests" target="_blank" rel="noopener noreferrer">Puro Puri ↗</a>
@@ -429,14 +430,14 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 </section>
 
 <section class="roadmap">
-  <p class="eyebrow">Roadmap to 19 December</p>
+  <p class="eyebrow">Roadmap to 30 January</p>
 
   <div class="phase-grid" id="phaseGrid">
     <div class="phase-card" data-phase="1"><b>1 · Finish the course</b><small>2–10 Nov<br>Speaking 2 days → Writing 4 days → Reading 3 days</small></div>
     <div class="phase-card" data-phase="2"><b>2 · Grammar sprint</b><small>11–13 Nov<br>Complete the grammar course</small></div>
     <div class="phase-card" data-phase="3"><b>3 · Daily tests</b><small>14–28 Nov<br>1 test a day · online mock 21 Nov · centre mock 28 Nov</small></div>
-    <div class="phase-card" data-phase="4"><b>4 · Sharpen</b><small>29 Nov–16 Dec<br>Daily tests · home mocks 5 & 12 Dec</small></div>
-    <div class="phase-card" data-phase="5"><b>5 · Light & ready</b><small>17–18 Dec<br>Light review, rest, exam kit</small></div>
+    <div class="phase-card" data-phase="4"><b>4 · Sharpen · Band 7 push</b><small>29 Nov–27 Jan<br>Grammar + vocab focus · 2 mocks every Fri &amp; Sat · final mock 24 Jan</small></div>
+    <div class="phase-card" data-phase="5"><b>5 · Light & ready</b><small>28–29 Jan<br>Light review, rest, exam kit</small></div>
   </div>
 
   <details class="panel">
@@ -650,11 +651,11 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 "use strict";
 
 /* =========================================================
-   PLAN DATES · exam on Saturday 19 December 2026
+   PLAN DATES · exam on Saturday 30 January 2027
    ========================================================= */
 const START="2026-11-02";
-const END="2026-12-18";
-const EXAM="2026-12-19";
+const END="2027-01-29";
+const EXAM="2027-01-30";
 
 const PLAN_DAYS =
   Math.floor(
@@ -854,7 +855,7 @@ function phaseFor(d){
   if(d<="2026-11-10") return {n:1,name:"Finish the course"};
   if(d<="2026-11-13") return {n:2,name:"Grammar sprint"};
   if(d<="2026-11-28") return {n:3,name:"Daily tests"};
-  if(d<="2026-12-16") return {n:4,name:"Sharpen"};
+  if(d<="2027-01-27") return {n:4,name:"Sharpen · Band 7 push"};
   return {n:5,name:"Light & ready"};
 }
 
@@ -862,7 +863,9 @@ function task(id,block,module,title,duration,short,detail,priority="normal",opti
   return {id,block,module,title,duration,short,detail,priority,optional};
 }
 
-const isHoliday=d=>[5,6].includes(utcDay(d));
+/* Bangladesh government holidays inside the plan (same 5-hour routine as Fri/Sat) */
+const GOV_HOLIDAYS={"2026-12-16":"Victory Day","2026-12-25":"Christmas Day","2027-01-24":"Shab-e-Barat"};
+const isHoliday=d=>[5,6].includes(utcDay(d))||d in GOV_HOLIDAYS;
 
 /* Morning 6:00–7:30 and evening 6:00–10:00, in minutes from midnight */
 const BLOCKS={morning:{start:360,minutes:90},evening:{start:1080,minutes:240}};
@@ -1113,10 +1116,23 @@ function testDay(d,i,n){
 
 const mockDays={
   "2026-11-21":{title:"Full IELTS mock · online",where:"Online (Puro Puri or your booked online mock)."},
-  "2026-11-28":{title:"Full IELTS mock · exam centre",where:"At the exam centre. Reach early with your ID, pencils and water — treat it exactly like 19 December."},
-  "2026-12-05":{title:"Full IELTS mock · at home",where:"At home with a full Cambridge or Puro Puri test. Phone away, exam timing."},
-  "2026-12-12":{title:"Full IELTS mock · at home (last)",where:"At home with a fresh full test. This is your final dress rehearsal."}
+  "2026-11-28":{title:"Full IELTS mock · exam centre",where:"At the exam centre. Reach early with your ID, pencils and water — treat it exactly like 30 January."}
 };
+
+/* Two full mocks every week: Friday 7:00–12:00 and Saturday 6:00–11:00 */
+(()=>{
+  const d=new Date("2026-12-04T00:00:00Z");
+  let n=1;
+  while(d<=new Date("2027-01-23T00:00:00Z")){
+    const key=d.toISOString().slice(0,10);
+    const fri=d.getUTCDay()===5;
+    if(fri||d.getUTCDay()===6){
+      mockDays[key]={title:"Full IELTS mock #"+(n++)+" · "+(fri?"Fri 7:00–12:00":"Sat 6:00–11:00"),where:"At home with a full Cambridge or Puro Puri test. Phone away, exam timing. After the test: mark it, put every grammar and vocabulary mistake in the Error Log, then do one deep grammar lesson."};
+    }
+    d.setUTCDate(d.getUTCDate()+1);
+  }
+  mockDays["2027-01-24"]={title:"Final full IELTS mock · Shab-e-Barat holiday",where:"Your last full dress rehearsal before 30 January. Same 5-hour routine: full test, scoring, Error Log."};
+})();
 
 function mockDay(d,i){
   const m=mockDays[d];
@@ -1187,7 +1203,7 @@ function lightDay(d,i,final=false){
   };
 }
 
-const analysisDays=new Set(["2026-11-22","2026-11-29","2026-12-06","2026-12-13"]);
+const analysisDays=new Set(["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-03","2027-01-10","2027-01-17","2027-01-25"]);
 
 let testCount=0;
 
@@ -1197,8 +1213,8 @@ const plan=Array.from({length:PLAN_DAYS},(_,i)=>{
   if(courseDays[d]) return courseDay(d,i);
   if(mockDays[d]) return mockDay(d,i);
   if(analysisDays.has(d)) return analysisDay(d,i);
-  if(d==="2026-12-17") return lightDay(d,i,false);
-  if(d==="2026-12-18") return lightDay(d,i,true);
+  if(d==="2027-01-28") return lightDay(d,i,false);
+  if(d==="2027-01-29") return lightDay(d,i,true);
 
   return testDay(d,i,testCount++);
 });
@@ -1354,7 +1370,7 @@ function renderTask(t,start){
 }
 
 let selected=0;
-let month=11;
+let month="2026-11";
 
 const localToday=()=>{
   const n=new Date();
@@ -1368,7 +1384,7 @@ selected=
   today>END ? plan.length-1 :
   Math.max(0,plan.findIndex(x=>x.date===today));
 
-month=Number(plan[selected].date.slice(5,7));
+month=plan[selected].date.slice(0,7);
 
 let lastFocus=null;
 
@@ -1726,7 +1742,7 @@ function renderDay(){
   const holiday=isHoliday(day.date);
   const minutes=list=>list.reduce((n,t)=>n+t.duration,0);
 
-  month=Number(day.date.slice(5,7));
+  month=day.date.slice(0,7);
 
   $("dayNo").textContent="DAY "+(selected+1)+" OF "+PLAN_DAYS+(day.date===today?" · TODAY":"");
   $("dateTitle").textContent=fmt(day.date);
@@ -1748,7 +1764,11 @@ function renderDay(){
   $("morningTasks").innerHTML=renderBlock(morning,BLOCKS.morning.start);
   $("eveningTasks").innerHTML=renderBlock(evening,BLOCKS.evening.start);
   $("goBlock").hidden=!daytime.length;
-  $("daytimeLabel").textContent=holiday ? "Holiday · daytime" : "On the go · office journey";
+  $("daytimeLabel").textContent=
+    utcDay(day.date)===5 ? "Friday deep block · 7:00 AM–12:00 PM" :
+    utcDay(day.date)===6 ? "Saturday deep block · 6:00–11:00 AM" :
+    GOV_HOLIDAYS[day.date] ? GOV_HOLIDAYS[day.date]+" holiday · same 5-hour routine" :
+    "On the go · office journey";
   $("daytimeTasks").innerHTML=daytime.map(t=>renderTask(t)).join("");
 
   $("resources").innerHTML=resourcesFor(day)
@@ -1840,7 +1860,7 @@ function renderProgress(){
   const left=Math.round((new Date(EXAM+"T00:00:00Z")-new Date(today+"T00:00:00Z"))/86400000);
   $("countdown").textContent=Math.max(0,left);
   $("countdownText").textContent=
-    left>1 ? "days until your IELTS exam · 19 Dec" :
+    left>1 ? "days until your IELTS exam · 30 Jan" :
     left===1 ? "day to go — rest well tonight" :
     left===0 ? "Exam day — you are ready" : "Exam complete";
 
@@ -1850,15 +1870,16 @@ function renderProgress(){
 
 function renderMonths(){
   $("months").innerHTML=[
-    [11,"November"],
-    [12,"December"]
+    ["2026-11","November"],
+    ["2026-12","December"],
+    ["2027-01","January"]
   ].map(x=>
     `<button data-month="${x[0]}" class="${month===x[0]?"active":""}" aria-pressed="${month===x[0]}">${x[1]}</button>`
   ).join("");
 
   $("months").querySelectorAll("button").forEach(b=>{
     b.onclick=()=>{
-      month=Number(b.dataset.month);
+      month=b.dataset.month;
       renderMonths();
       renderCalendar();
     };
@@ -1867,8 +1888,9 @@ function renderMonths(){
 
 function renderCalendar(){
   const weekdays=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  const daysInMonth=new Date(Date.UTC(2026,month,0)).getUTCDate();
-  const firstDay=new Date(Date.UTC(2026,month-1,1)).getUTCDay();
+  const [calYear,calMonth]=month.split("-").map(Number);
+  const daysInMonth=new Date(Date.UTC(calYear,calMonth,0)).getUTCDate();
+  const firstDay=new Date(Date.UTC(calYear,calMonth-1,1)).getUTCDay();
 
   const cards=weekdays.map(x=>`<div class="weekday">${x}</div>`);
 
@@ -1877,7 +1899,7 @@ function renderCalendar(){
   }
 
   for(let dayNumber=1;dayNumber<=daysInMonth;dayNumber++){
-    const date="2026-"+String(month).padStart(2,"0")+"-"+String(dayNumber).padStart(2,"0");
+    const date=month+"-"+String(dayNumber).padStart(2,"0");
     const i=plan.findIndex(p=>p.date===date);
 
     if(i>=0){
@@ -1910,7 +1932,7 @@ function renderCalendar(){
       `);
     }else if(date===EXAM){
       cards.push(`
-        <button class="day exam-day ${today===EXAM?"today":""}" id="examCard" aria-label="19 December 2026, IELTS exam day">
+        <button class="day exam-day ${today===EXAM?"today":""}" id="examCard" aria-label="30 January 2027, IELTS exam day">
           <em>${dayNumber}</em>
           <span class="badge">Exam</span>
           <b>IELTS exam day</b>
@@ -1947,7 +1969,7 @@ function renderCalendar(){
   if(ex){
     ex.onclick=()=>showModal(
       "IELTS exam day",
-      "Saturday 19 December 2026\n\nEat a good breakfast, carry your ID and admit card, arrive early, and trust your preparation. No study today."
+      "Saturday 30 January 2027\n\nEat a good breakfast, carry your ID and admit card, arrive early, and trust your preparation. No study today."
     );
   }
 }
