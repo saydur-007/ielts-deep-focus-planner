@@ -444,6 +444,14 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
     <div class="day-ring" id="dayRing" aria-label="Day progress"><span id="dayPct">0%</span></div>
   </div>
 
+  <section class="routine-box">
+    <div class="mw-head">
+      <div><p class="eyebrow"><img class="emo" src="assets/emoji/sunrise.png" alt=""><span id="routineLabel">Morning session</span></p><h3 id="routineTitle">6:00 – 7:30 AM</h3></div>
+      <span class="mw-count" id="routineCount"></span>
+    </div>
+    <div id="routineTasks"></div>
+  </section>
+
   <section class="main-work">
     <div class="mw-head">
       <div><p class="eyebrow"><img class="emo" src="assets/emoji/star.png" alt=""><span id="mainLabel">Deep session</span></p><h3 id="mainTime"></h3></div>
@@ -452,13 +460,6 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
     <div id="mainTasks"></div>
   </section>
 
-  <section class="routine-box">
-    <div class="mw-head">
-      <div><p class="eyebrow"><img class="emo" src="assets/emoji/sunrise.png" alt="">Rapid work</p><h3 id="routineTitle">Morning 6:00–7:30 · quick daily tasks</h3></div>
-      <span class="mw-count" id="routineCount"></span>
-    </div>
-    <div id="routineTasks"></div>
-  </section>
 
   <section class="resources">
     <div><p class="eyebrow">Today's links</p><h3>Open what you need</h3></div>
@@ -1499,6 +1500,15 @@ const plan=Array.from({length:PLAN_DAYS},(_,i)=>{
   return day;
 });
 
+/* Weekday evenings fill 6:00–10:00 PM: spare minutes go to the recap */
+plan.forEach(p=>{
+  if(isHoliday(p.date)||p.type==="light") return;
+  const ev=p.tasks.filter(t=>t.block==="evening");
+  const recap=ev.find(t=>t.id.endsWith("-recap"));
+  const total=ev.reduce((n,t)=>n+t.duration,0);
+  if(recap&&total<240) recap.duration+=240-total;
+});
+
 /* Day 1 starts tonight at 8:50 PM: course videos only, everything else optional */
 const KICKOFF={date:"2026-11-28",start:21*60};
 
@@ -2092,13 +2102,18 @@ function renderDay(){
   const mainEnd=Math.max(...rangeList.map(t=>times[t.id]+t.duration));
 
   $("mainLabel").textContent=
-    day.date===KICKOFF.date ? "Deep session · tonight" :
-    day.centre ? "Deep session · exam centre" :
-    ds!==null ? "Deep session · morning block" : "Deep session · evening";
-  $("routineTitle").textContent=ds!==null ? "Quick daily tasks · any time" : "Morning 6:00–7:30 + commute";
+    day.date===KICKOFF.date ? "Deep work · tonight" :
+    day.centre ? "Deep work · exam centre" :
+    ds!==null ? "Deep work · morning block" : "Evening session · deep work";
+  $("routineLabel").textContent=ds!==null ? "Quick tasks" : "Morning session";
+  $("routineTitle").textContent=ds!==null ? "Any time today" : "6:00 – 7:30 AM";
+  /* weekdays: morning first, evening second · Fri/Sat/holidays: deep block first */
+  const mwEl=document.querySelector(".main-work"), rbEl=document.querySelector(".routine-box");
+  if(ds!==null) mwEl.after(rbEl); else mwEl.before(rbEl);
   const emo=n=>'<img class="emo" src="assets/emoji/'+n+'.png" alt="">';
   $("mainTime").innerHTML=
     day.date===KICKOFF.date ? emo("rocket")+" Day 1 · tonight 9:00–10:00 PM" :
+    ds===null && day.type!=="light" ? "6:00 – 10:00 PM" :
     nums.length ? ampm(Math.min(...nums))+" – "+ampm(mainEnd)+
       (day.centre ? " · "+emo("school")+" real mock at the exam centre" : day.type==="mock" ? " · full mock 8:00–11:00 AM" : GOV_HOLIDAYS[day.date] ? " · "+GOV_HOLIDAYS[day.date] : "") :
     "Today";
