@@ -36,7 +36,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em}
 .eyebrow{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--muted);text-transform:uppercase;margin:0}
 .eyebrow.accent{color:var(--accent)}
 
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:end;position:relative;isolation:isolate}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:end;position:relative;isolation:isolate;margin-top:36px}
 .hero::before{
   content:"";position:absolute;inset:-40px -60px;z-index:-1;pointer-events:none;filter:blur(40px);opacity:.55;
   background:radial-gradient(40% 60% at 15% 30%,#c7d2fe,transparent 70%),radial-gradient(35% 55% at 55% 80%,#f5d0fe,transparent 70%),radial-gradient(30% 50% at 90% 20%,#bae6fd,transparent 70%);
@@ -133,7 +133,7 @@ h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 .guide-grid p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
 
 .nav{
-  margin-top:32px;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:var(--radius) var(--radius) 0 0;
+  margin-top:0;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:var(--radius) var(--radius) 0 0;
   display:grid;grid-template-columns:auto 1fr auto;text-align:center;align-items:center;gap:8px
 }
 .nav-side{display:flex;gap:6px}
@@ -294,6 +294,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 .modal-body{color:var(--muted);line-height:1.65;white-space:pre-wrap;margin-top:10px}
 .close{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;cursor:pointer;font-weight:700}
 
+
 @media(prefers-reduced-motion:reduce){
   .hero::before,.grad,.phase-card.current{animation:none}
 }
@@ -353,26 +354,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
 <main class="shell">
 
-<section class="hero">
-  <div>
-    <div class="hero-pills">
-      <span class="pill pill-glow">🎯 Target · Band 7.0</span>
-      <span class="pill">28 Nov → 30 Jan</span>
-      <span class="pill">Grammar + Vocabulary first</span>
-    </div>
-    <h1><span class="serif">Your</span> <span class="grad">Deep Focus</span> Plan</h1>
-    <p class="hero-copy">Do today's <b>main work</b> first, tick it off, keep the routine. Small steps every day → Band 7.</p>
-  </div>
 
-  <div class="countdown">
-    <div>
-      <p class="eyebrow">Countdown</p>
-      <small id="countdownText">days until your IELTS exam</small>
-      <small class="journey-day" id="journeyDay"></small>
-    </div>
-    <div class="journey-ring" id="journeyRing" style="--j:0"><strong id="countdown">—</strong></div>
-  </div>
-</section>
 
 <nav class="nav" aria-label="Daily plan navigation">
   <div class="nav-side"><button id="prev">← Prev</button></div>
@@ -423,6 +405,28 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
     <button class="btn" id="skipTasks">Skip unfinished tasks</button>
   </div>
 </article>
+
+<section class="hero">
+  <div>
+    <div class="hero-pills">
+      <span class="pill pill-glow">🎯 Target · Band 7.0</span>
+      <span class="pill">28 Nov → 30 Jan</span>
+      <span class="pill">Grammar + Vocabulary first</span>
+    </div>
+    <h1><span class="serif">Your</span> <span class="grad">Deep Focus</span> Plan</h1>
+    <p class="hero-copy">Do today's <b>main work</b> first, tick it off, keep the routine. Small steps every day → Band 7.</p>
+  </div>
+
+  <div class="countdown">
+    <div>
+      <p class="eyebrow">Countdown</p>
+      <small id="countdownText">days until your IELTS exam</small>
+      <small class="journey-day" id="journeyDay"></small>
+    </div>
+    <div class="journey-ring" id="journeyRing" style="--j:0"><strong id="countdown">—</strong></div>
+  </div>
+</section>
+
 
 <section class="stats" aria-label="Progress">
   <div class="metric"><small>Days complete</small><strong id="daysComplete">0</strong></div>
@@ -476,6 +480,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
         <li><strong>21 Nov</strong> — full online mock</li>
         <li><strong>28 Nov</strong> — full mock at exam centre</li>
         <li><strong>5 Dec</strong> — diagnostic mock · then <strong>every Fri &amp; Sat from 11 Dec</strong>, 8:00–11:00 AM</li>
+        <li><strong>19 Dec &amp; 9 Jan</strong> — 🏫 real mock at the exam centre, 7:00 AM–4:00 PM</li>
         <li><strong>24 Jan</strong> — final mock (Shab-e-Barat holiday)</li>
       </ul>
       <div class="form-actions">
@@ -525,8 +530,8 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   <div class="phase-grid" id="phaseGrid">
     <div class="phase-card" data-phase="1"><span class="phase-no">1</span><b>Finish the course</b><small><strong>28 Nov – 5 Dec</strong><br>Speaking ✓ · Task 1 ✓ → Task 2 (28–30 Nov) → Reading, 23 videos (1–4 Dec) → diagnostic mock (5 Dec)</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
     <div class="phase-card" data-phase="2"><span class="phase-no">2</span><b>Grammar + vocab sprint</b><small><strong>6 – 10 Dec</strong><br>Grammar course · sentence structure · collocations · error clinic</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
-    <div class="phase-card" data-phase="3"><span class="phase-no">3</span><b>Tests + 2 mocks a week</b><small><strong>11 Dec – 2 Jan</strong><br>1 test daily + grammar every day · mocks every Fri &amp; Sat (8–11 AM) · Victory Day deep clinic</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
-    <div class="phase-card" data-phase="4"><span class="phase-no">4</span><b>Band 7 push</b><small><strong>3 – 27 Jan</strong><br>Advanced grammar · topic vocab · mocks Fri &amp; Sat · final mock 24 Jan</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="3"><span class="phase-no">3</span><b>Tests + 2 mocks a week</b><small><strong>11 Dec – 2 Jan</strong><br>1 test daily + grammar every day · mocks every Fri &amp; Sat (8–11 AM) · 🏫 <b>real mock 19 Dec</b></small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="4"><span class="phase-no">4</span><b>Band 7 push</b><small><strong>3 – 27 Jan</strong><br>Advanced grammar · topic vocab · 🏫 <b>real mock 9 Jan</b> · final mock 24 Jan</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
     <div class="phase-card" data-phase="5"><span class="phase-no">5</span><b>Light &amp; ready</b><small><strong>28 – 29 Jan</strong><br>Error Log only · rest · exam kit · 30 Jan exam 🏁</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
   </div>
 
@@ -1242,12 +1247,34 @@ const mockDays={
     }
     d.setUTCDate(d.getUTCDate()+1);
   }
+  /* Real mock tests at the exam centre (whole day 7:00 AM–4:00 PM) */
+  mockDays["2026-12-19"]={centre:true,title:"Real mock test #1 · exam centre",where:"At the exam centre. Leave home by 7:00 AM with your NID/passport, pencils, eraser and a clear water bottle. Treat it exactly like 30 January: same breakfast, same timing, no phone."};
+  mockDays["2027-01-09"]={centre:true,title:"Real mock test #2 · exam centre",where:"Your second and last real mock at the exam centre. Leave home by 7:00 AM with your NID/passport, pencils, eraser and water. Use everything you fixed since 19 December."};
   mockDays["2026-12-05"].where+=" This is your diagnostic: enter the scores in the Diagnostic panel to set Priority 1–3.";
   mockDays["2027-01-24"]={title:"Final full IELTS mock · Shab-e-Barat holiday",where:"Your last full dress rehearsal before 30 January. Same 5-hour routine: full test, scoring, Error Log."};
 })();
 
 function mockDay(d,i){
   const m=mockDays[d];
+  if(m.centre){
+    return{
+      date:d,phase:phaseFor(d),main:"Mock",focus:m.title,
+      secondary:"Exam centre · 7:00 AM–4:00 PM",
+      target:"Sit it exactly like exam day and save all four scores",type:"mock",centre:true,
+      tasks:[
+        ...morningHabits(d,i).map(t=>({...t,optional:true})),
+        task(d+"-centre","daytime","Mock",m.title+" · 7:00 AM–4:00 PM",540,
+          "Travel, Listening → Reading → Writing → Speaking, travel home.",
+          m.where+"\n\nBring: ID, admit/booking confirmation, pencils, eraser, water. Arrive early, follow the invigilator, and do not check answers between sections.",
+          "high"),
+        {...task(d+"-score","evening","Review","Record scores + first impressions",30,
+          "Save what you know; the full analysis is tomorrow.",
+          "Enter the scores (or your best estimates until results arrive) in Score history. Write down which section felt hardest and why. Rest well — tomorrow is the full analysis day.",
+          "high"),stay:true},
+        ...eveningTail(d,i).map(t=>({...t,optional:true}))
+      ]
+    };
+  }
   const sat=utcDay(d)===6;
   const wf=weekFocus(d);
   const mock=task(d+"-mock","evening","Mock",m.title+" · 8:00–11:00",180,
@@ -1360,7 +1387,7 @@ const KICKOFF={date:"2026-11-28",start:21*60};
 plan[0].tasks=plan[0].tasks.filter(t=>t.id.includes("-deep")).map(t=>({...t,block:"daytime"}));
 
 /* Fri 7:00, Sat 6:00, government holidays 7:00 (minutes from midnight) */
-const deepStart=d=>d===KICKOFF.date ? KICKOFF.start : utcDay(d)===6 ? 360 : isHoliday(d) ? 420 : null;
+const deepStart=d=>d===KICKOFF.date ? KICKOFF.start : mockDays[d]?.centre ? 420 : utcDay(d)===6 ? 360 : isHoliday(d) ? 420 : null;
 
 function rawBand(raw,kind){
   const n=Number(raw);
@@ -1931,7 +1958,7 @@ function renderDay(){
   $("mainTime").textContent=
     day.date===KICKOFF.date ? "🚀 Day 1 · tonight 9:00–10:00 PM" :
     nums.length ? ampm(Math.min(...nums))+" – "+ampm(mainEnd)+
-      (day.type==="mock" ? " · full mock 8:00–11:00 AM" : GOV_HOLIDAYS[day.date] ? " · "+GOV_HOLIDAYS[day.date] : "") :
+      (day.centre ? " · 🏫 real mock at the exam centre" : day.type==="mock" ? " · full mock 8:00–11:00 AM" : GOV_HOLIDAYS[day.date] ? " · "+GOV_HOLIDAYS[day.date] : "") :
     "Today";
   $("mainTasks").innerHTML=mainList.map(t=>renderTask(t,times[t.id])).join("");
   $("routineTasks").innerHTML=routineList.length

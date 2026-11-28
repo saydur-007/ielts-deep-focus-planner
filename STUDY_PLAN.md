@@ -28,6 +28,14 @@ Morning 6:00–7:30: 50 words, a 15-minute speaking video and 30 minutes of read
 | Fri 25 Dec 2026 | Christmas | Already a Friday, so the normal mock day |
 | Sun 24 Jan 2027 | Shab-e-Barat | **Final full mock** (8:00–11:00) |
 
+## 🏫 Real mock tests at the exam centre (7:00 AM–4:00 PM)
+| Date | What |
+|---|---|
+| **Sat 19 Dec 2026** | Real mock #1: treat it exactly like exam day |
+| **Sat 9 Jan 2027** | Real mock #2: the last real rehearsal |
+
+On these days the whole day is the mock. In the evening, only record your scores (the routine is optional). Sunday is a full analysis day.
+
 ---
 
 ## 🛣️ Phases (gradual build-up)
@@ -35,8 +43,8 @@ Morning 6:00–7:30: 50 words, a 15-minute speaking video and 30 minutes of read
 |---|---|---|---|
 | 1 | **Finish the course** | **28 Nov (tonight 9–10 PM) → 5 Dec** | Speaking ✓ · Writing Task 1 ✓ → Task 2 (28–30 Nov) → Reading, 23 videos (1–4 Dec, ~6 a day) → diagnostic mock Sat 5 Dec |
 | 2 | Grammar + vocab sprint | 6 → 10 Dec | Grammar course, sentence structure, collocations, error clinic |
-| 3 | Tests + 2 mocks a week | 11 Dec → 2 Jan | 1 test daily + grammar every day · mocks every Fri & Sat |
-| 4 | Band 7 push | 3 → 27 Jan | Advanced grammar + topic vocab · mocks Fri & Sat · final mock 24 Jan |
+| 3 | Tests + 2 mocks a week | 11 Dec → 2 Jan | 1 test daily + grammar every day · mocks every Fri & Sat · 🏫 real mock 19 Dec |
+| 4 | Band 7 push | 3 → 27 Jan | Advanced grammar + topic vocab · mocks Fri & Sat · 🏫 real mock 9 Jan · final mock 24 Jan |
 | 5 | Light & ready | 28 → 29 Jan | Error Log only · rest · exam kit · **EXAM Sat 30 Jan** |
 
 ## 📚 Weekly grammar + vocabulary focus
@@ -52,7 +60,7 @@ Morning 6:00–7:30: 50 words, a 15-minute speaking video and 30 minutes of read
 | 8 | 17–23 Jan | Cohesion: linking & referencing | Cities, transport, travel |
 | 9 | 24–30 Jan | Error Log revision only | Review the whole notebook |
 
-**Totals:** 16 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, plus 24 Jan) · 50 words a day · grammar every day
+**Totals:** 16 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, including 2 real exam-centre mocks on 19 Dec and 9 Jan, plus 24 Jan) · 50 words a day · grammar every day
 
 ---
 
