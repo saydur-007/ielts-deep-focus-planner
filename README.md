@@ -48,7 +48,7 @@ No package installation or build step is required.
 
 | Dates | Phase |
 | --- | --- |
-| 28 Nov–5 Dec | Finish the 10MS course: Speaking (2 days) → Writing (4 days) → Reading (2 days) + diagnostic |
+| 28 Nov–5 Dec | Finish the 10MS course: Writing Task 2 (28–30 Nov) → Reading, 23 videos (1–4 Dec) → diagnostic mock (5 Dec) |
 | 6–10 Dec | Grammar + vocabulary sprint: grammar course, sentence structure, collocations, error clinic |
 | 11 Dec–2 Jan | One timed test daily + grammar every day; full mocks every Friday and Saturday |
 | 3–27 Jan | Band 7 push: advanced grammar and topic vocabulary; mocks every Fri/Sat; final mock on 24 Jan |

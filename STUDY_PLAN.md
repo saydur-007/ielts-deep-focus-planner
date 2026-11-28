@@ -33,7 +33,7 @@ Morning 6:00–7:30: 50 words, a 15-minute speaking video and 30 minutes of read
 ## 🛣️ Phases (gradual build-up)
 | # | Phase | Dates | What |
 |---|---|---|---|
-| 1 | **Finish the course** | **28 Nov (tonight 8:50 PM) → 5 Dec** | Speaking 2 days → Writing 4 → Reading 2 → diagnostic on 5 Dec |
+| 1 | **Finish the course** | **28 Nov (tonight 9–10 PM) → 5 Dec** | Speaking ✓ · Writing Task 1 ✓ → Task 2 (28–30 Nov) → Reading, 23 videos (1–4 Dec, ~6 a day) → diagnostic mock Sat 5 Dec |
 | 2 | Grammar + vocab sprint | 6 → 10 Dec | Grammar course, sentence structure, collocations, error clinic |
 | 3 | Tests + 2 mocks a week | 11 Dec → 2 Jan | 1 test daily + grammar every day · mocks every Fri & Sat |
 | 4 | Band 7 push | 3 → 27 Jan | Advanced grammar + topic vocab · mocks Fri & Sat · final mock 24 Jan |
@@ -52,15 +52,15 @@ Morning 6:00–7:30: 50 words, a 15-minute speaking video and 30 minutes of read
 | 8 | 17–23 Jan | Cohesion: linking & referencing | Cities, transport, travel |
 | 9 | 24–30 Jan | Error Log revision only | Review the whole notebook |
 
-**Totals:** 15 full mocks (every Fri & Sat from 11 Dec, plus 24 Jan) · 50 words a day · grammar every day
+**Totals:** 16 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, plus 24 Jan) · 50 words a day · grammar every day
 
 ---
 
 ## 📈 Mock Score Tracker
 | # | Date | L | R | W | S | Overall | Top 3 mistakes |
 |---|---|---|---|---|---|---|---|
-| 1 | 11 Dec | | | | | | |
-| 2 | 12 Dec | | | | | | |
+| 1 | 5 Dec | | | | | | |
+| 2 | 11 Dec | | | | | | |
 
 ## ❌ Error Log (the most valuable page in this plan)
 | Date | My sentence | Correct sentence | Rule |

@@ -157,6 +157,18 @@ h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 .summary-item small{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
 .summary-item b{display:block;margin-top:5px;font-size:13px;line-height:1.4}
 
+.main-work{margin-top:20px;border-radius:20px;padding:18px 20px 8px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#4f46e5,#a855f7,#ec4899) border-box;border:2px solid transparent;box-shadow:0 14px 40px #4f46e51f}
+.main-work .eyebrow{color:var(--accent)}
+.main-work .task-main b{font-size:16px}
+.mw-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.mw-head h3{margin:4px 0 0;font-size:20px}
+.mw-count{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:99px;white-space:nowrap}
+.routine-box{margin-top:14px;border:1px solid var(--line);background:var(--soft);border-radius:18px;padding:14px 18px 4px}
+.routine-box .mw-head h3{font-size:15px}
+.routine-box .mw-count{color:var(--muted);background:#fff;border:1px solid var(--line)}
+.routine-box .task-main small{display:none}
+.routine-box .task-wrap{padding:9px 0}
+.routine-empty{color:var(--muted);font-size:13px}
 .go-strip{margin-top:16px;border:1px dashed #fdba74;background:#fff7ed;border-radius:16px;padding:6px 16px}
 .go-strip .eyebrow{color:#c2410c;padding-top:8px}
 .blocks{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:16px}
@@ -169,7 +181,7 @@ h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 
 .task-wrap{border-top:1px solid var(--line);padding:12px 0}
 .task-wrap:first-child{border-top:0}
-.task-row{display:grid;grid-template-columns:20px 74px 1fr 30px;gap:10px;align-items:start}
+.task-row{display:grid;grid-template-columns:20px 96px 1fr 30px;gap:10px;align-items:start}
 .task-row input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);cursor:pointer}
 .task-time{font-size:12px;font-weight:700;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
 .task-main,.info-btn{border:0;background:none;color:var(--ink);cursor:pointer;text-align:left;padding:0;min-width:0}
@@ -349,7 +361,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
       <span class="pill">Grammar + Vocabulary first</span>
     </div>
     <h1><span class="serif">Your</span> <span class="grad">Deep Focus</span> Plan</h1>
-    <p class="hero-copy">Finish the course first, then build up step by step: a grammar + vocabulary sprint, daily tests, and <b>2 full mocks every week</b> (Fri &amp; Sat · 8:00–11:00 AM). Government holidays follow the same 5-hour routine.</p>
+    <p class="hero-copy">Do today's <b>main work</b> first, tick it off, keep the routine. Small steps every day → Band 7.</p>
   </div>
 
   <div class="countdown">
@@ -362,6 +374,56 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   </div>
 </section>
 
+<nav class="nav" aria-label="Daily plan navigation">
+  <div class="nav-side"><button id="prev">← Prev</button></div>
+  <div><small id="dayNo"></small><b id="dateTitle"></b></div>
+  <div class="nav-side"><button id="goToday">Today</button><button id="next">Next →</button></div>
+</nav>
+
+<article class="card">
+  <div class="head">
+    <div>
+      <span class="tag" id="module"></span>
+      <h2 id="focus"></h2>
+      <p id="topic"></p>
+    </div>
+    <div class="day-ring" id="dayRing" aria-label="Day progress"><span id="dayPct">0%</span></div>
+  </div>
+
+  <section class="main-work">
+    <div class="mw-head">
+      <div><p class="eyebrow">⭐ Main work</p><h3 id="mainTime"></h3></div>
+      <span class="mw-count" id="mainCount"></span>
+    </div>
+    <div id="mainTasks"></div>
+  </section>
+
+  <section class="routine-box">
+    <div class="mw-head">
+      <div><p class="eyebrow">Daily routine</p><h3>Small habits, every day</h3></div>
+      <span class="mw-count" id="routineCount"></span>
+    </div>
+    <div id="routineTasks"></div>
+  </section>
+
+  <section class="resources">
+    <div><p class="eyebrow">Today's links</p><h3>Open what you need</h3></div>
+    <div class="links" id="resources"></div>
+  </section>
+
+  <p class="completion"><strong>Done when:</strong><span id="completionGoal"></span></p>
+
+  <details class="review">
+    <summary>Daily checklist</summary>
+    <ul id="reviewItems"></ul>
+  </details>
+
+  <div class="day-actions">
+    <button class="btn" id="moveTasks">Move an unfinished task</button>
+    <button class="btn" id="skipTasks">Skip unfinished tasks</button>
+  </div>
+</article>
+
 <section class="stats" aria-label="Progress">
   <div class="metric"><small>Days complete</small><strong id="daysComplete">0</strong></div>
   <div class="metric"><small>Tasks done</small><strong id="tasksComplete">0/0</strong></div>
@@ -369,15 +431,6 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   <div class="metric"><small>This week</small><strong id="weeklyRate">0%</strong></div>
   <div class="metric"><small>Latest overall</small><strong id="latestBand">—</strong></div>
   <div class="bar" aria-label="Required task progress"><i id="bar"></i></div>
-</section>
-
-<section class="habits" aria-label="Daily habits">
-  <p class="eyebrow">Every single day</p>
-  <span class="chip"><i class="module-Vocabulary">V</i>50 words</span>
-  <span class="chip"><i class="module-Speaking">S</i>15-min video</span>
-  <span class="chip"><i class="module-Reading">R</i>30-min book</span>
-  <span class="chip"><i class="module-Listening">L</i>20-min listening on the go</span>
-  <span class="chip"><i class="module-Writing">W</i>1 page free-hand</span>
 </section>
 
 <section class="motivation" aria-labelledby="motivationHeading">
@@ -395,10 +448,10 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
       <h3>10MS IELTS Course · Munzereen Shahid</h3>
       <p>Finish the videos one skill at a time with hand-written notes.</p>
       <ul>
-        <li>Speaking — 28–29 Nov</li>
-        <li>Academic Writing — 30 Nov–3 Dec</li>
-        <li>Academic Reading — 4–5 Dec</li>
-        <li>Listening diagnostic — 5 Dec</li>
+        <li>Speaking — done ✓</li>
+        <li>Writing Task 1 — done ✓</li>
+        <li>Writing Task 2 — 28–30 Nov</li>
+        <li>Academic Reading, 23 videos — 1–4 Dec</li>
       </ul>
       <a class="btn primary" href="https://app.10minuteschool.com/skills/courses/learn/ielts-course/overview" target="_blank" rel="noopener noreferrer">Open IELTS course ↗</a>
     </article>
@@ -422,7 +475,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
       <ul>
         <li><strong>21 Nov</strong> — full online mock</li>
         <li><strong>28 Nov</strong> — full mock at exam centre</li>
-        <li><strong>Every Fri &amp; Sat from 11 Dec</strong> — full home mocks</li>
+        <li><strong>5 Dec</strong> — diagnostic mock · then <strong>every Fri &amp; Sat from 11 Dec</strong>, 8:00–11:00 AM</li>
         <li><strong>24 Jan</strong> — final mock (Shab-e-Barat holiday)</li>
       </ul>
       <div class="form-actions">
@@ -470,9 +523,9 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   <p class="eyebrow">Roadmap to 30 January</p>
 
   <div class="phase-grid" id="phaseGrid">
-    <div class="phase-card" data-phase="1"><span class="phase-no">1</span><b>Finish the course</b><small><strong>28 Nov – 5 Dec</strong><br>Speaking 2 days → Writing 4 → Reading 2 · diagnostic on 5 Dec</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="1"><span class="phase-no">1</span><b>Finish the course</b><small><strong>28 Nov – 5 Dec</strong><br>Speaking ✓ · Task 1 ✓ → Task 2 (28–30 Nov) → Reading, 23 videos (1–4 Dec) → diagnostic mock (5 Dec)</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
     <div class="phase-card" data-phase="2"><span class="phase-no">2</span><b>Grammar + vocab sprint</b><small><strong>6 – 10 Dec</strong><br>Grammar course · sentence structure · collocations · error clinic</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
-    <div class="phase-card" data-phase="3"><span class="phase-no">3</span><b>Tests + 2 mocks a week</b><small><strong>11 Dec – 2 Jan</strong><br>1 test daily + grammar every day · mocks every Fri &amp; Sat · Victory Day deep clinic</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="3"><span class="phase-no">3</span><b>Tests + 2 mocks a week</b><small><strong>11 Dec – 2 Jan</strong><br>1 test daily + grammar every day · mocks every Fri &amp; Sat (8–11 AM) · Victory Day deep clinic</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
     <div class="phase-card" data-phase="4"><span class="phase-no">4</span><b>Band 7 push</b><small><strong>3 – 27 Jan</strong><br>Advanced grammar · topic vocab · mocks Fri &amp; Sat · final mock 24 Jan</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
     <div class="phase-card" data-phase="5"><span class="phase-no">5</span><b>Light &amp; ready</b><small><strong>28 – 29 Jan</strong><br>Error Log only · rest · exam kit · 30 Jan exam 🏁</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
   </div>
@@ -485,7 +538,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
         <p><b>6:00–7:30 AM:</b> 50 words, 15-min video recording, 30-min book.<br><b>On the go:</b> 20-min listening on the office journey (any time on Fri/Sat holidays).<br><b>6:00–10:00 PM:</b> one 3-hour deep block on a single area, then 1 page free-hand writing and a note recap.</p>
 
         <h3>One area at a time</h3>
-        <p>From 28 Nov to 5 Dec you finish one course area fully before starting the next, then 6–10 Dec is a grammar + vocabulary sprint. Hand-write notes for every video — those notes become your revision book.</p>
+        <p>From 28 Nov to 4 Dec you finish the course (Writing Task 2, then 23 Reading videos, about 6 a day), 5 Dec is your diagnostic mock, then 6–10 Dec is a grammar + vocabulary sprint. Hand-write notes for every video — those notes become your revision book.</p>
       </div>
 
       <div>
@@ -499,63 +552,6 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   </details>
 </section>
 
-<nav class="nav" aria-label="Daily plan navigation">
-  <div class="nav-side"><button id="prev">← Prev</button></div>
-  <div><small id="dayNo"></small><b id="dateTitle"></b></div>
-  <div class="nav-side"><button id="goToday">Today</button><button id="next">Next →</button></div>
-</nav>
-
-<article class="card">
-  <div class="head">
-    <div>
-      <span class="tag" id="module"></span>
-      <h2 id="focus"></h2>
-      <p id="topic"></p>
-    </div>
-    <div class="day-ring" id="dayRing" aria-label="Day progress"><span id="dayPct">0%</span></div>
-  </div>
-
-  <div class="summary-grid" aria-label="Daily summary">
-    <div class="summary-item"><small>Deep focus</small><b id="sumSecondary"></b></div>
-    <div class="summary-item"><small>Planned</small><b id="sumMinutes"></b></div>
-    <div class="summary-item"><small>Today's target</small><b id="sumTarget"></b></div>
-    <div class="summary-item"><small>Phase</small><b id="sumPhase"></b></div>
-  </div>
-
-  <section class="go-strip" id="goBlock">
-    <p class="eyebrow" id="daytimeLabel">On the go</p>
-    <div id="daytimeTasks"></div>
-  </section>
-
-  <div class="blocks">
-    <section class="block morning">
-      <div class="block-head"><div><p class="eyebrow">Morning</p><h3 id="morningTime"></h3></div><span id="morningMin"></span></div>
-      <div id="morningTasks"></div>
-    </section>
-
-    <section class="block evening">
-      <div class="block-head"><div><p class="eyebrow">Evening deep focus</p><h3 id="eveningTime"></h3></div><span id="eveningMin"></span></div>
-      <div id="eveningTasks"></div>
-    </section>
-  </div>
-
-  <section class="resources">
-    <div><p class="eyebrow">Today's links</p><h3>Open what you need</h3></div>
-    <div class="links" id="resources"></div>
-  </section>
-
-  <p class="completion"><strong>Done when:</strong><span id="completionGoal"></span></p>
-
-  <details class="review">
-    <summary>Daily checklist</summary>
-    <ul id="reviewItems"></ul>
-  </details>
-
-  <div class="day-actions">
-    <button class="btn" id="moveTasks">Move an unfinished task</button>
-    <button class="btn" id="skipTasks">Skip unfinished tasks</button>
-  </div>
-</article>
 
 <section class="tools" aria-label="Adaptive planning tools">
   <div class="tool-card">
@@ -1102,20 +1098,45 @@ const courseDays={
   ]}
 };
 
-/* Friday 4 Dec · 7:00–12:00 deep block: both Reading strategy lessons */
-courseDays["2026-12-04"].deep.push(courseDays["reading-2"].deep[0]);
-courseDays["2026-12-04"].focus="Reading · all question types";
-courseDays["2026-12-04"].target="A one-page method for every Reading question type";
-delete courseDays["reading-2"];
-
-/* Saturday 5 Dec · 6:00–11:00: finish Reading, then a diagnostic to close Phase 1 */
-courseDays["2026-12-05"].focus="Reading full test + diagnostic";
-courseDays["2026-12-05"].target="Course finished · Reading + Listening diagnostic scores saved";
-courseDays["2026-12-05"].deep.push(
-  ["Full Listening test · diagnostic (40 questions)",40,"30 minutes + 10 minutes transfer, no pausing.","Use a fresh Cambridge test. Save the raw score: together with today's Reading score it sets your Priority 1–3 in the Diagnostic panel."],
-  ["Set your diagnostic priorities",20,"Enter L/R scores and estimate W/S.","Use your Writing test (3 Dec) and Speaking mock (29 Nov) for the W/S estimates. The planner then ranks your weakest areas."],
-  ["Grammar foundations · tenses & subject–verb agreement",60,"Week 1 grammar focus.","Hand-write the 12 tenses with one IELTS example each. Then find 10 tense or agreement mistakes in your own writing and correct them in the Error Log."]
-);
+/* Speaking and Writing Task 1 are done. Videos are ~25–30 min each.
+   Writing Task 2: 28–30 Nov · Reading (23 videos): 1–4 Dec · diagnostic mock: Sat 5 Dec */
+["2026-11-28","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","reading-2"]
+  .forEach(k=>delete courseDays[k]);
+const readingVideos=(from,to)=>["10MS Reading videos "+from+"–"+to+" of 23",(to-from+1)*28,
+  (to-from+1)+" videos × 25–30 min, with hand notes.",
+  "Watch videos "+from+" to "+to+". Pause after each one and hand-write the method for the question type, one example of a trap, and useful paraphrases. Short 5-minute break between videos."];
+Object.assign(courseDays,{
+  "2026-11-28":{main:"Writing",focus:"Writing Task 2 · first 2 videos",target:"2 Task 2 videos watched with clean hand notes",deep:[
+    ["10MS Writing Task 2 — 2 videos",60,"2 videos × 25–30 min, with hand notes.","Watch the first two Task 2 lessons. Pause after each one and hand-write the essay structure, the introduction formula and useful phrases."]
+  ]},
+  "2026-11-29":{main:"Writing",focus:"Writing Task 2 · essay types & structure",target:"Most of the Task 2 videos done with hand notes",deep:[
+    ["10MS Writing Task 2 videos — continue (~5 videos)",150,"About 5 videos × 25–30 min, with hand notes.","Continue the Task 2 lessons in order. Hand-write a template for each essay type (opinion, discussion, problem–solution, advantages–disadvantages, two-part) plus intro and body-paragraph patterns."],
+    ["Plan 2 Task 2 essays (outlines only)",30,"Position + 2 main ideas + examples.","For 2 different questions, write the position, two main ideas and an example for each in 15 minutes."]
+  ]},
+  "2026-11-30":{main:"Writing",focus:"Writing · finish Task 2 + full writing test",target:"Writing course finished and first full writing test scored",deep:[
+    ["Finish the remaining Task 2 videos",90,"The last ~3 videos, with hand notes.","Finish every Task 2 lesson left (coherence, vocabulary, grammar for writing) and tidy your writing notes into one place."],
+    ["Full Writing test — Task 1 + Task 2 (60 min)",60,"Exam timing: 20 + 40 minutes.","Write both tasks by hand in one sitting with no help."],
+    ["Self-check with band descriptors",30,"Score each criterion, log grammar mistakes.","Check Task Response, Coherence & Cohesion, Lexical Resource and Grammar. Put every grammar mistake in the Error Log."]
+  ]},
+  "2026-12-01":{main:"Reading",focus:"Reading videos 1–6",target:"6 Reading videos done with hand notes",deep:[
+    readingVideos(1,6),
+    ["One-page recap",12,"Summarise today's methods.","Write one page: each question type you learned today and its method in 2 lines."]
+  ]},
+  "2026-12-02":{main:"Reading",focus:"Reading videos 7–12",target:"12 of 23 Reading videos done",deep:[
+    readingVideos(7,12),
+    ["One-page recap",12,"Summarise today's methods.","Write one page: each question type you learned today and its method in 2 lines."]
+  ]},
+  "2026-12-03":{main:"Reading",focus:"Reading videos 13–18",target:"18 of 23 Reading videos done",deep:[
+    readingVideos(13,18),
+    ["One-page recap",12,"Summarise today's methods.","Write one page: each question type you learned today and its method in 2 lines."]
+  ]},
+  "2026-12-04":{main:"Reading",focus:"Reading · last 5 videos + full test",target:"Course finished 🎉 and first Reading test scored",deep:[
+    readingVideos(19,23),
+    ["Full Reading test (60 min, 3 passages)",60,"Exam timing, no pausing.","Use a Cambridge or Puro Puri reading test. Transfer answers inside the 60 minutes."],
+    ["Analyse every wrong answer",60,"Find the evidence and name the trap.","For each mistake: question type, why you chose it, where the real answer was. Add patterns to the Error Log and save your score."],
+    ["Grammar foundations · tenses & agreement",40,"Week 1 grammar focus.","Hand-write the 12 tenses with one IELTS example each, then correct 10 tense or agreement mistakes from your own writing."]
+  ]}
+});
 
 /* Phase 2 · Grammar + vocab sprint (two extra days after the grammar course) */
 courseDays["2026-12-09"]={main:"Grammar",focus:"Grammar · sentence structure & complex sentences",target:"Write simple, compound and complex sentences with zero errors",deep:[
@@ -1211,7 +1232,7 @@ const mockDays={
 
 /* Two full mocks every week: Friday 7:00–12:00 and Saturday 6:00–11:00 */
 (()=>{
-  const d=new Date("2026-12-11T00:00:00Z");
+  const d=new Date("2026-12-05T00:00:00Z");
   let n=1;
   while(d<=new Date("2027-01-23T00:00:00Z")){
     const key=d.toISOString().slice(0,10);
@@ -1221,6 +1242,7 @@ const mockDays={
     }
     d.setUTCDate(d.getUTCDate()+1);
   }
+  mockDays["2026-12-05"].where+=" This is your diagnostic: enter the scores in the Diagnostic panel to set Priority 1–3.";
   mockDays["2027-01-24"]={title:"Final full IELTS mock · Shab-e-Barat holiday",where:"Your last full dress rehearsal before 30 January. Same 5-hour routine: full test, scoring, Error Log."};
 })();
 
@@ -1242,10 +1264,16 @@ function mockDay(d,i){
     "Save scores, log every grammar and vocab mistake.",
     "Enter Listening and Reading raw scores and your estimated Writing and Speaking bands in Score history. Copy every grammar and vocabulary mistake into the Error Log with the correct version.",
     "high");
-  const fix=task(d+"-fix","evening","Review","Fix yesterday's mock mistakes",60,
-    "Rewrite every Error Log item from Friday's mock.",
-    "Go through Friday's Error Log entries. Rewrite each wrong sentence correctly from memory and re-do the Reading/Listening questions you missed.",
-    "high");
+  const prevMock=!!mockDays[dateAt(i-1)];
+  const fix=prevMock
+    ? task(d+"-fix","evening","Review","Fix yesterday's mock mistakes",60,
+        "Rewrite every Error Log item from Friday's mock.",
+        "Go through Friday's Error Log entries. Rewrite each wrong sentence correctly from memory and re-do the Reading/Listening questions you missed.",
+        "high")
+    : task(d+"-fix","evening","Review","Error Log review · this week's tests",60,
+        "Rewrite this week's Writing and Reading mistakes.",
+        "Go through the Error Log entries from this week's Writing test and Reading test. Rewrite each wrong sentence correctly from memory.",
+        "high");
   return{
     date:d,phase:phaseFor(d),main:"Mock",focus:m.title,
     secondary:"Full mock 8:00–11:00 · L → R → W → S",
@@ -1328,10 +1356,8 @@ const plan=Array.from({length:PLAN_DAYS},(_,i)=>{
 });
 
 /* Day 1 starts tonight at 8:50 PM: course videos only, everything else optional */
-const KICKOFF={date:"2026-11-28",start:20*60+50};
-plan[0].tasks=plan[0].tasks.map(t=>
-  t.id.includes("-deep") ? {...t,block:"daytime"} : {...t,optional:true}
-);
+const KICKOFF={date:"2026-11-28",start:21*60};
+plan[0].tasks=plan[0].tasks.filter(t=>t.id.includes("-deep")).map(t=>({...t,block:"daytime"}));
 
 /* Fri 7:00, Sat 6:00, government holidays 7:00 (minutes from midnight) */
 const deepStart=d=>d===KICKOFF.date ? KICKOFF.start : utcDay(d)===6 ? 360 : isHoliday(d) ? 420 : null;
@@ -1465,7 +1491,7 @@ function renderTask(t,start){
     : "";
 
   const time=typeof start==="string" ? start :
-    start!==undefined ? clock(start)+"–"+clock(start+t.duration) :
+    start!==undefined ? clock(start)+"–"+ampm(start+t.duration) :
     isHoliday(plan[selected].date) ? "Daytime" : "Commute";
 
   return `
@@ -1828,6 +1854,7 @@ function bindTasks(){
     x.onchange=()=>{
       done[x.dataset.task]=x.checked;
       write(STORE.done,done);
+      renderCounts();
       renderRing();
       renderProgress();
       renderCalendar();
@@ -1840,6 +1867,19 @@ function bindTasks(){
       if(t) showModal(resolve(t.title),resolve(t.detail)+"\n\nSuccess: "+resolve(t.short));
     };
   });
+}
+
+const ROUTINE_RE=/-(vocab|video|book|listen|hand|recap|rest)$/;
+const ampm=m=>clock(m)+((m%1440)>=720?" PM":" AM");
+let currentLists={main:[],routine:[]};
+
+function renderCounts(){
+  const c=list=>{
+    const req=list.filter(t=>!t.optional);
+    return req.filter(t=>done[t.id]).length+"/"+req.length+" done";
+  };
+  $("mainCount").textContent=c(currentLists.main);
+  $("routineCount").textContent=c(currentLists.routine);
 }
 
 function renderBlock(tasks,start){
@@ -1869,30 +1909,37 @@ function renderDay(){
   $("focus").textContent=resolve(day.focus);
   $("topic").textContent=resolve(day.target);
 
-  $("sumSecondary").textContent=resolve(day.secondary);
-  $("sumMinutes").textContent=Math.floor(minutes(all)/60)+" h "+(minutes(all)%60)+" min";
-  $("sumTarget").textContent=resolve(day.target);
-  $("sumPhase").textContent=day.phase.n+" · "+day.phase.name;
-
   const ds=deepStart(day.date);
-  $("morningTime").textContent=ds!==null ? "Any time today" : "6:00–7:30 AM";
-  $("eveningTime").textContent="6:00–10:00 PM";
-  $("morningMin").textContent=minutes(morning)+" / 90 min";
-  $("eveningMin").textContent=minutes(evening)+" / 240 min";
+  const times={};
+  const stamp=(list,start)=>{let at=start;list.forEach(t=>{times[t.id]=at;at+=t.duration;});};
+  if(ds!==null){
+    stamp(daytime.filter(t=>!t.id.endsWith("-listen")),ds);
+    morning.forEach(t=>times[t.id]="Any time");
+  }else{
+    stamp(morning,BLOCKS.morning.start);
+  }
+  stamp(evening,BLOCKS.evening.start);
+  daytime.filter(t=>t.id.endsWith("-listen")).forEach(t=>times[t.id]=ds!==null?"Any time":"Commute");
 
-  $("morningTasks").innerHTML=ds!==null ? morning.map(t=>renderTask(t,"Any time")).join("") : renderBlock(morning,BLOCKS.morning.start);
-  $("eveningTasks").innerHTML=renderBlock(evening,BLOCKS.evening.start);
-  $("goBlock").hidden=!daytime.length;
-  $("daytimeLabel").textContent=
-    day.date===KICKOFF.date ? "🚀 Day 1 · the journey starts tonight · 8:50 PM" :
-    utcDay(day.date)===5 ? (day.type==="mock"?"Friday deep block · 7:00 AM–12:00 PM · full mock 8:00–11:00":"Friday deep block · 7:00 AM–12:00 PM") :
-    utcDay(day.date)===6 ? (day.type==="mock"?"Saturday deep block · 6:00–11:00 AM · full mock 8:00–11:00":"Saturday deep block · 6:00–11:00 AM") :
-    GOV_HOLIDAYS[day.date] ? GOV_HOLIDAYS[day.date]+" · holiday deep block · 7:00 AM–12:00 PM" :
-    "On the go · office journey";
-  $("daytimeTasks").innerHTML=ds!==null
-    ? renderBlock(daytime.filter(t=>!t.id.endsWith("-listen")),ds)+daytime.filter(t=>t.id.endsWith("-listen")).map(t=>renderTask(t,"Any time")).join("")
-    : daytime.map(t=>renderTask(t)).join("");
-  $("goBlock").classList.toggle("deep-block",ds!==null);
+  const mainList=all.filter(t=>!ROUTINE_RE.test(t.id));
+  const routineList=all.filter(t=>ROUTINE_RE.test(t.id));
+  const nums=mainList.map(t=>times[t.id]).filter(x=>typeof x==="number");
+  const rangeList=(ds!==null?mainList.filter(t=>t.block==="daytime"):mainList).filter(t=>typeof times[t.id]==="number");
+  nums.splice(0,nums.length,...rangeList.map(t=>times[t.id]));
+  const mainEnd=Math.max(...rangeList.map(t=>times[t.id]+t.duration));
+
+  $("mainTime").textContent=
+    day.date===KICKOFF.date ? "🚀 Day 1 · tonight 9:00–10:00 PM" :
+    nums.length ? ampm(Math.min(...nums))+" – "+ampm(mainEnd)+
+      (day.type==="mock" ? " · full mock 8:00–11:00 AM" : GOV_HOLIDAYS[day.date] ? " · "+GOV_HOLIDAYS[day.date] : "") :
+    "Today";
+  $("mainTasks").innerHTML=mainList.map(t=>renderTask(t,times[t.id])).join("");
+  $("routineTasks").innerHTML=routineList.length
+    ? routineList.map(t=>renderTask(t,times[t.id])).join("")
+    : '<p class="routine-empty">Nothing else today — just the main work.</p>';
+  $("routineTasks").closest(".routine-box").hidden=!routineList.length;
+  currentLists={main:mainList,routine:routineList};
+  renderCounts();
 
   $("resources").innerHTML=resourcesFor(day)
     .map(x=>`<a href="${x[1]}" target="_blank" rel="noopener noreferrer">${safe(x[0])}<span>↗</span></a>`)
@@ -1907,7 +1954,7 @@ function renderDay(){
     "<li>Tomorrow's plan checked before bed.</li>";
 
   $("completionGoal").textContent=
-    resolve(day.target)+" — plus your 50 words, video, book, listening and free-hand page.";
+    resolve(day.target)+(currentLists.routine.length ? " — plus your daily routine." : ".");
 
   renderRing();
 
