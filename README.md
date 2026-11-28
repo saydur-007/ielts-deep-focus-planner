@@ -54,7 +54,7 @@ No package installation or build step is required.
 | 3–27 Jan | Band 7 push: advanced grammar and topic vocabulary; mocks every Fri/Sat; final mock on 24 Jan |
 | 28–29 Jan | Light review and exam preparation |
 
-Real mock tests at the exam centre (7:00 AM–4:00 PM): **19 December 2026** and **9 January 2027**.
+Real mock tests at the exam centre (7:00 AM–4:00 PM): **Monday 21 December 2026** and **Monday 11 January 2027** (register via the Google Form 3 days before). Emoji: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT).
 
 The week-by-week grammar and vocabulary plan is in [STUDY_PLAN.md](STUDY_PLAN.md).
 

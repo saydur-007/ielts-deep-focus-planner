@@ -24,7 +24,7 @@ These are office days.
 | 6:30–7:00 AM | Word meanings (memorise this week's topic words) |
 | 7:00–7:30 AM | Speaking |
 | Commute | 20 minutes of listening |
-| **6:00–10:00 PM** | **One deep topic** (max two: the topic + grammar). Finish one topic, then move to the next. A 15-minute recap at the end. |
+| **6:00–10:00 PM** | **One focus** all evening: during the course it's the course, during the grammar sprint it's grammar, then that day's test skill (+ grammar). **30 minutes of writing every day** (except on Writing days and mock days). A 15-minute recap at the end. |
 | **Every Monday** | **1-hour YouTube strategy session** (your downloaded videos) inside the evening |
 
 ---
@@ -37,12 +37,14 @@ These are office days.
 | Sun 24 Jan 2027 | Shab-e-Barat | **Final full mock** (8:00–11:00) |
 
 ## 🏫 Real mock tests at the exam centre (7:00 AM–4:00 PM)
-| Date | What |
-|---|---|
-| **Sat 19 Dec 2026** | Real mock #1: treat it exactly like exam day |
-| **Sat 9 Jan 2027** | Real mock #2: the last real rehearsal |
+| Date | What | Register by |
+|---|---|---|
+| **Mon 21 Dec 2026** | Real mock #1: treat it exactly like exam day | Fri 18 Dec |
+| **Mon 11 Jan 2027** | Real mock #2: the last real rehearsal | Fri 8 Jan |
 
-On these days the whole day is the mock. In the evening, only record your scores (the routine is optional). Sunday is a full analysis day.
+Registration form: https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_H4ZHZxBcbyH-UcKeQ8QIvtrN9AQ/viewform
+
+On these days the whole day is the mock. In the evening, only record your scores. The next day (Tuesday) is a full analysis day.
 
 ---
 
@@ -51,8 +53,8 @@ On these days the whole day is the mock. In the evening, only record your scores
 |---|---|---|---|
 | 1 | **Finish the course** | **28 Nov (tonight 9–10 PM) → 5 Dec** | Speaking ✓ · Writing Task 1 ✓ → Task 2 (28–30 Nov) → Reading, 23 videos (1–4 Dec, ~6 a day) → diagnostic mock Sat 5 Dec |
 | 2 | Grammar + vocab sprint | 6 → 10 Dec | Grammar course, sentence structure, collocations, error clinic |
-| 3 | Tests + 2 mocks a week | 11 Dec → 2 Jan | 1 test daily + grammar every day · mocks every Fri & Sat · 🏫 real mock 19 Dec |
-| 4 | Band 7 push | 3 → 27 Jan | Advanced grammar + topic vocab · mocks Fri & Sat · 🏫 real mock 9 Jan · final mock 24 Jan |
+| 3 | Tests + 2 mocks a week | 11 Dec → 2 Jan | 1 test daily + grammar every day · mocks every Fri & Sat · 🏫 real mock Mon 21 Dec |
+| 4 | Band 7 push | 3 → 27 Jan | Advanced grammar + topic vocab · mocks Fri & Sat · 🏫 real mock Mon 11 Jan · final mock 24 Jan |
 | 5 | Light & ready | 28 → 29 Jan | Error Log only · rest · exam kit · **EXAM Sat 30 Jan** |
 
 ## 📚 Weekly grammar + vocabulary focus
@@ -68,7 +70,7 @@ On these days the whole day is the mock. In the evening, only record your scores
 | 8 | 17–23 Jan | Cohesion: linking & referencing | Cities, transport, travel |
 | 9 | 24–30 Jan | Error Log revision only | Review the whole notebook |
 
-**Totals:** 16 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, including 2 real exam-centre mocks on 19 Dec and 9 Jan, plus 24 Jan) · 30 min of word meanings a day · grammar every day
+**Totals:** 18 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, plus 2 real exam-centre mocks on Mon 21 Dec and Mon 11 Jan, plus 24 Jan) · 30 min of word meanings a day · grammar every day
 
 ---
 

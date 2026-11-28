@@ -44,6 +44,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em}
 }
 @keyframes aurora{to{transform:translate3d(20px,-12px,0) scale(1.06)}}
 .hero-pills{display:flex;gap:8px;flex-wrap:wrap}
+.emo{width:1.3em;height:1.3em;display:inline-block;vertical-align:-.3em;object-fit:contain}
+.eyebrow .emo{width:1.6em;height:1.6em;vertical-align:-.5em;margin-right:4px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;background:#ffffffb3;border:1px solid var(--line);backdrop-filter:blur(6px)}
 .pill-glow{background:var(--ink);color:#fff;border:0}
 .grad{color:var(--accent)}
@@ -414,7 +416,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 <section class="hero">
   <div>
     <div class="hero-pills">
-      <span class="pill pill-glow">🎯 Target · Band 7.0</span>
+      <span class="pill pill-glow"><img class="emo" src="assets/emoji/target.png" alt=""> Target · Band 7.0</span>
       <span class="pill">28 Nov → 30 Jan</span>
       <span class="pill">Grammar + Vocabulary first</span>
     </div>
@@ -444,7 +446,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
   <section class="main-work">
     <div class="mw-head">
-      <div><p class="eyebrow">⭐ Main work</p><h3 id="mainTime"></h3></div>
+      <div><p class="eyebrow"><img class="emo" src="assets/emoji/star.png" alt="">Main work</p><h3 id="mainTime"></h3></div>
       <span class="mw-count" id="mainCount"></span>
     </div>
     <div id="mainTasks"></div>
@@ -452,7 +454,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
   <section class="routine-box">
     <div class="mw-head">
-      <div><p class="eyebrow">Daily routine</p><h3>Small habits, every day</h3></div>
+      <div><p class="eyebrow"><img class="emo" src="assets/emoji/sunrise.png" alt="">Daily routine</p><h3>Small habits, every day</h3></div>
       <span class="mw-count" id="routineCount"></span>
     </div>
     <div id="routineTasks"></div>
@@ -479,7 +481,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 <aside class="right-col">
   <div class="countdown">
     <div>
-      <p class="eyebrow">Countdown</p>
+      <p class="eyebrow"><img class="emo" src="assets/emoji/hourglass_not_done.png" alt="">Countdown</p>
       <small id="countdownText">days until your IELTS exam</small>
       <small class="journey-day" id="journeyDay"></small>
     </div>
@@ -542,7 +544,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
         <li><strong>21 Nov</strong> — full online mock</li>
         <li><strong>28 Nov</strong> — full mock at exam centre</li>
         <li><strong>5 Dec</strong> — diagnostic mock · then <strong>every Fri &amp; Sat from 11 Dec</strong>, 8:00–11:00 AM</li>
-        <li><strong>19 Dec &amp; 9 Jan</strong> — 🏫 real mock at the exam centre, 7:00 AM–4:00 PM</li>
+        <li><strong>Mon 21 Dec &amp; Mon 11 Jan</strong> — <img class="emo" src="assets/emoji/school.png" alt=""> real mock at the exam centre, 7:00 AM–4:00 PM · <a href="https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_H4ZHZxBcbyH-UcKeQ8QIvtrN9AQ/viewform" target="_blank" rel="noopener noreferrer">register here</a> 3 days before</li>
         <li><strong>24 Jan</strong> — final mock (Shab-e-Barat holiday)</li>
       </ul>
       <div class="form-actions">
@@ -592,9 +594,9 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   <div class="phase-grid" id="phaseGrid">
     <div class="phase-card" data-phase="1"><span class="phase-no">1</span><b>Finish the course</b><small><strong>28 Nov – 5 Dec</strong><br>Speaking ✓ · Task 1 ✓ → Task 2 (28–30 Nov) → Reading, 23 videos (1–4 Dec) → diagnostic mock (5 Dec)</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
     <div class="phase-card" data-phase="2"><span class="phase-no">2</span><b>Grammar + vocab sprint</b><small><strong>6 – 10 Dec</strong><br>Grammar course · sentence structure · collocations · error clinic</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
-    <div class="phase-card" data-phase="3"><span class="phase-no">3</span><b>Tests + 2 mocks a week</b><small><strong>11 Dec – 2 Jan</strong><br>1 test daily + grammar every day · mocks every Fri &amp; Sat (8–11 AM) · 🏫 <b>real mock 19 Dec</b></small><i class="phase-bar"></i><span class="phase-pct"></span></div>
-    <div class="phase-card" data-phase="4"><span class="phase-no">4</span><b>Band 7 push</b><small><strong>3 – 27 Jan</strong><br>Advanced grammar · topic vocab · 🏫 <b>real mock 9 Jan</b> · final mock 24 Jan</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
-    <div class="phase-card" data-phase="5"><span class="phase-no">5</span><b>Light &amp; ready</b><small><strong>28 – 29 Jan</strong><br>Error Log only · rest · exam kit · 30 Jan exam 🏁</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="3"><span class="phase-no">3</span><b>Tests + 2 mocks a week</b><small><strong>11 Dec – 2 Jan</strong><br>1 test daily + grammar every day · mocks every Fri &amp; Sat (8–11 AM) · <img class="emo" src="assets/emoji/school.png" alt=""> <b>real mock Mon 21 Dec</b></small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="4"><span class="phase-no">4</span><b>Band 7 push</b><small><strong>3 – 27 Jan</strong><br>Advanced grammar · topic vocab · <img class="emo" src="assets/emoji/school.png" alt=""> <b>real mock Mon 11 Jan</b> · final mock 24 Jan</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="5"><span class="phase-no">5</span><b>Light &amp; ready</b><small><strong>28 – 29 Jan</strong><br>Error Log only · rest · exam kit · 30 Jan exam <img class="emo" src="assets/emoji/chequered_flag.png" alt=""></small><i class="phase-bar"></i><span class="phase-pct"></span></div>
   </div>
 
   <details class="panel">
@@ -1098,10 +1100,16 @@ function onTheGo(d){
 }
 
 /* Evening 6:00–10:00 = one deep topic (max two). Only a short recap at the end. */
-const DEEP_EVENING=225;
+const DEEP_EVENING=195;
 
-function eveningTail(d,i){
+/* skipWrite: days whose main work is already writing (Writing days, mocks, mock analysis) */
+function eveningTail(d,i,skipWrite=false){
+  const topic=handTopics[i%handTopics.length];
   return[
+    ...(skipWrite?[]:[task(d+"-write","evening","Writing","Writing · 30 min",30,
+      "Topic: "+topic,
+      "Topic: "+topic+"\n\nPlan for 3 minutes (position + 2 main ideas), then write by hand for 27 minutes — a full body paragraph or as much of the essay as you can. Underline 3 linking words and circle any grammar you are unsure about.",
+      "high")]),
     task(d+"-recap","evening","Review","Recap + plan tomorrow",15,
       "Re-read today's notes, mark what to revise.",
       "Highlight the 5 most important points from today's notes, add repeated mistakes to the Error Log, and look at tomorrow's topic.",
@@ -1211,7 +1219,7 @@ Object.assign(courseDays,{
     readingVideos(13,18),
     ["One-page recap",12,"Summarise today's methods.","Write one page: each question type you learned today and its method in 2 lines."]
   ]},
-  "2026-12-04":{main:"Reading",focus:"Reading · last 5 videos + full test",target:"Course finished 🎉 and first Reading test scored",deep:[
+  "2026-12-04":{main:"Reading",focus:"Reading · last 5 videos + full test",target:"Course finished and first Reading test scored",deep:[
     readingVideos(19,23),
     ["Full Reading test (60 min, 3 passages)",60,"Exam timing, no pausing.","Use a Cambridge or Puro Puri reading test. Transfer answers inside the 60 minutes."],
     ["Analyse every wrong answer",60,"Find the evidence and name the trap.","For each mistake: question type, why you chose it, where the real answer was. Add patterns to the Error Log and save your score."],
@@ -1235,13 +1243,17 @@ function courseDay(d,i){
   const c=courseDays[d];
   const deep=c.deep.map(x=>[...x]);
   if(!isHoliday(d)){
+    const budget=c.main==="Writing"?DEEP_EVENING+30:DEEP_EVENING;
     const used=()=>deep.reduce((n,x)=>n+x[1],0);
     if(utcDay(d)===1){
-      const over=used()+60-DEEP_EVENING;
-      if(over>0) deep[deep.length-1][1]=Math.max(15,deep.at(-1)[1]-over);
+      const over=used()+60-budget;
+      if(over>0){
+        const big=deep.reduce((a,b)=>b[1]>a[1]?b:a);
+        big[1]-=over;
+      }
       deep.push(youtubeItem(c.main));
-    }else if(used()<DEEP_EVENING){
-      deep.push(practiceItem(c.main,DEEP_EVENING-used()));
+    }else if(budget-used()>=20){
+      deep.push(practiceItem(c.main,budget-used()));
     }
   }
   return{
@@ -1251,7 +1263,7 @@ function courseDay(d,i){
       ...morningHabits(d,i),
       onTheGo(d),
       ...deep.map((x,k)=>task(d+"-deep"+k,"evening",c.main,x[0],x[1],x[2],x[3],"high")),
-      ...eveningTail(d,i)
+      ...eveningTail(d,i,c.main==="Writing")
     ]
   };
 }
@@ -1287,6 +1299,37 @@ function revisionPair(module,n){
   return ["Grammar",pool[n%pool.length]];
 }
 
+function testExtras(d,module,used){
+  const wf=weekFocus(d);
+  const hol=!!GOV_HOLIDAYS[d];
+  const mon=utcDay(d)===1&&!hol;
+  const budget=module==="Writing"?DEEP_EVENING+30:DEEP_EVENING;
+  const out=[];
+  if(mon){
+    out.push(task(d+"-yt","evening",module,...youtubeItem(module),"high"));
+  }else{
+    out.push(task(d+"-revise","evening","Grammar","Grammar · "+wf.grammar,45,
+      "This week's grammar topic · 20 exercises.",
+      "This week's grammar: "+wf.grammar+". Re-read your rule notes, do 20 exercises, and write 5 sentences of your own using the structure.",
+      "high"));
+  }
+  if(!hol){
+    const left=budget-used-(mon?60:45);
+    if(left>=20) out.unshift(task(d+"-more","evening",module,...practiceItem(module,left),"high"));
+  }else{
+    out.push(
+      task(d+"-hol0","evening","Grammar",GOV_HOLIDAYS[d]+" · deep grammar clinic",60,
+        "Holiday = same 5-hour routine.",
+        "Fix the 10 most repeated items in your Error Log: rewrite each wrong sentence correctly from memory, then write 2 new sentences per rule.",
+        "high"),
+      task(d+"-hol1","evening","Writing","Task 2 essay (40 min) + self-check",60,
+        "Write, then check grammar and vocabulary.",
+        "Write one full Task 2 essay by hand in 40 minutes. Spend 20 minutes checking only grammar and vocabulary against this week's focus.",
+        "high"));
+  }
+  return out;
+}
+
 function testDay(d,i,n){
   const module=testRotation[n%testRotation.length];
   const steps=testPlans[module];
@@ -1300,23 +1343,8 @@ function testDay(d,i,n){
       ...morningHabits(d,i),
       onTheGo(d),
       ...steps.map((x,k)=>task(d+"-test"+k,"evening",module,x[0],x[1],x[2],x[3],"high")),
-      ...(GOV_HOLIDAYS[d] ? [] : [utcDay(d)===1 ? youtubeItem(module) : practiceItem(module,60)]
-        .map(x=>task(d+"-more","evening",module,x[0],x[1],x[2],x[3],"high"))),
-      task(d+"-revise","evening","Grammar","Grammar · "+weekFocus(d).grammar,45,
-        "This week's grammar topic · 20 exercises.",
-        "This week's grammar: "+weekFocus(d).grammar+". Re-read your rule notes, do 20 exercises, and write 5 sentences of your own using the structure.",
-        "high"),
-      ...(GOV_HOLIDAYS[d]?[
-        task(d+"-hol0","evening","Grammar",GOV_HOLIDAYS[d]+" · deep grammar clinic",60,
-          "Holiday = same 5-hour routine.",
-          "Fix the 10 most repeated items in your Error Log: rewrite each wrong sentence correctly from memory, then write 2 new sentences per rule.",
-          "high"),
-        task(d+"-hol1","evening","Writing","Task 2 essay (40 min) + self-check",60,
-          "Write, then check grammar and vocabulary.",
-          "Write one full Task 2 essay by hand in 40 minutes. Spend 20 minutes checking only grammar and vocabulary against this week's focus.",
-          "high")
-      ]:[]),
-      ...eveningTail(d,i)
+      ...testExtras(d,module,used),
+      ...eveningTail(d,i,module==="Writing")
     ]
   };
 }
@@ -1337,8 +1365,8 @@ const mockDays={
     d.setUTCDate(d.getUTCDate()+1);
   }
   /* Real mock tests at the exam centre (whole day 7:00 AM–4:00 PM) */
-  mockDays["2026-12-19"]={centre:true,title:"Real mock test #1 · exam centre",where:"At the exam centre. Leave home by 7:00 AM with your NID/passport, pencils, eraser and a clear water bottle. Treat it exactly like 30 January: same breakfast, same timing, no phone."};
-  mockDays["2027-01-09"]={centre:true,title:"Real mock test #2 · exam centre",where:"Your second and last real mock at the exam centre. Leave home by 7:00 AM with your NID/passport, pencils, eraser and water. Use everything you fixed since 19 December."};
+  mockDays["2026-12-21"]={centre:true,title:"Real mock test #1 · exam centre",where:"At the exam centre. Leave home by 7:00 AM with your NID/passport, pencils, eraser and a clear water bottle. Treat it exactly like 30 January: same breakfast, same timing, no phone."};
+  mockDays["2027-01-11"]={centre:true,title:"Real mock test #2 · exam centre",where:"Your second and last real mock at the exam centre. Leave home by 7:00 AM with your NID/passport, pencils, eraser and water. Use everything you fixed since 21 December."};
   mockDays["2026-12-05"].where+=" This is your diagnostic: enter the scores in the Diagnostic panel to set Priority 1–3.";
   mockDays["2027-01-24"]={title:"Final full IELTS mock · Shab-e-Barat holiday",where:"Your last full dress rehearsal before 30 January. Same 5-hour routine: full test, scoring, Error Log."};
 })();
@@ -1360,7 +1388,7 @@ function mockDay(d,i){
           "Save what you know; the full analysis is tomorrow.",
           "Enter the scores (or your best estimates until results arrive) in Score history. Write down which section felt hardest and why. Rest well — tomorrow is the full analysis day.",
           "high"),stay:true},
-        ...eveningTail(d,i).map(t=>({...t,optional:true}))
+        ...eveningTail(d,i,true).map(t=>({...t,optional:true}))
       ]
     };
   }
@@ -1395,8 +1423,8 @@ function mockDay(d,i){
     secondary:"Full mock 8:00–11:00 · L → R → W → S",
     target:"Complete the full test without pausing and log every mistake",type:"mock",
     tasks:sat
-      ? [...morningHabits(d,i),gram,fix,warm,mock,{...score,stay:true},...eveningTail(d,i)]
-      : [...morningHabits(d,i),gram,warm,mock,score,...eveningTail(d,i)]
+      ? [...morningHabits(d,i),gram,fix,warm,mock,{...score,stay:true},...eveningTail(d,i,true)]
+      : [...morningHabits(d,i),gram,warm,mock,score,...eveningTail(d,i,true)]
   };
 }
 
@@ -1420,11 +1448,11 @@ function analysisDay(d,i){
         "Listen back and fix one major problem.",
         "Score fluency, vocabulary, grammar and pronunciation, then re-record your weakest answer.",
         "high"),
-      task(d+"-angr","evening","Grammar","Grammar from the weekend's Error Log",45,
+      task(d+"-angr","evening","Grammar","Grammar from the mock Error Log",45,
         "Fix the grammar mistakes from both mocks.",
-        "Rewrite every grammar mistake from the weekend correctly from memory, then do 15 exercises on the rule you broke most often.",
+        "Rewrite every grammar mistake from the mock(s) correctly from memory, then do 15 exercises on the rule you broke most often.",
         "high"),
-      ...eveningTail(d,i)
+      ...eveningTail(d,i,true)
     ]
   };
 }
@@ -1452,7 +1480,7 @@ function lightDay(d,i,final=false){
   };
 }
 
-const analysisDays=new Set(["2026-12-13","2026-12-20","2026-12-27","2027-01-03","2027-01-10","2027-01-17","2027-01-25"]);
+const analysisDays=new Set(["2026-12-13","2026-12-20","2026-12-22","2027-01-12","2026-12-27","2027-01-03","2027-01-10","2027-01-17","2027-01-25"]);
 
 let testCount=0;
 
@@ -1477,6 +1505,17 @@ const plan=Array.from({length:PLAN_DAYS},(_,i)=>{
 
 /* Day 1 starts tonight at 8:50 PM: course videos only, everything else optional */
 const KICKOFF={date:"2026-11-28",start:21*60};
+
+/* Register for each real mock 3 days before */
+const MOCK_FORM="https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_H4ZHZxBcbyH-UcKeQ8QIvtrN9AQ/viewform";
+const REGISTER={"2026-12-18":"Mon 21 Dec","2027-01-08":"Mon 11 Jan"};
+plan.forEach(p=>{
+  if(!REGISTER[p.date]) return;
+  p.tasks.unshift(task(p.date+"-register","morning","Mock","Register for the real mock · "+REGISTER[p.date],10,
+    "Open the Google Form in Today's links.",
+    "Fill in the registration form for the real mock test at the exam centre on "+REGISTER[p.date]+" (7:00 AM–4:00 PM). The form link is in Today's links.",
+    "high"));
+});
 plan[0].tasks=plan[0].tasks.filter(t=>t.id.includes("-deep")).map(t=>({...t,block:"daytime"}));
 
 /* Fri 7:00, Sat 6:00, government holidays 7:00 (minutes from midnight) */
@@ -1538,6 +1577,13 @@ function taskModule(t){
 
 /* Today's links: the course for the area first, then practice */
 function resourcesFor(day){
+  const base=resourcesForBase(day);
+  return REGISTER[day.date]||mockDays[day.date]?.centre
+    ? [["Real mock registration · Google Form",MOCK_FORM],...base]
+    : base;
+}
+
+function resourcesForBase(day){
   const main=day.main;
   const vocab=["LanGeek · word meanings",resourceLinks.dictionary];
 
@@ -1989,7 +2035,7 @@ function bindTasks(){
   });
 }
 
-const ROUTINE_RE=/-(vocab|video|book|listen|hand|recap|rest)$/;
+const ROUTINE_RE=/-(vocab|video|book|listen|hand|write|recap|rest)$/;
 const ampm=m=>clock(m)+((m%1440)>=720?" PM":" AM");
 let currentLists={main:[],routine:[]};
 
@@ -2048,10 +2094,11 @@ function renderDay(){
   nums.splice(0,nums.length,...rangeList.map(t=>times[t.id]));
   const mainEnd=Math.max(...rangeList.map(t=>times[t.id]+t.duration));
 
-  $("mainTime").textContent=
-    day.date===KICKOFF.date ? "🚀 Day 1 · tonight 9:00–10:00 PM" :
+  const emo=n=>'<img class="emo" src="assets/emoji/'+n+'.png" alt="">';
+  $("mainTime").innerHTML=
+    day.date===KICKOFF.date ? emo("rocket")+" Day 1 · tonight 9:00–10:00 PM" :
     nums.length ? ampm(Math.min(...nums))+" – "+ampm(mainEnd)+
-      (day.centre ? " · 🏫 real mock at the exam centre" : day.type==="mock" ? " · full mock 8:00–11:00 AM" : GOV_HOLIDAYS[day.date] ? " · "+GOV_HOLIDAYS[day.date] : "") :
+      (day.centre ? " · "+emo("school")+" real mock at the exam centre" : day.type==="mock" ? " · full mock 8:00–11:00 AM" : GOV_HOLIDAYS[day.date] ? " · "+GOV_HOLIDAYS[day.date] : "") :
     "Today";
   $("mainTasks").innerHTML=mainList.map(t=>renderTask(t,times[t.id])).join("");
   $("routineTasks").innerHTML=routineList.length
