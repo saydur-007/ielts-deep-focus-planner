@@ -446,7 +446,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
   <section class="main-work">
     <div class="mw-head">
-      <div><p class="eyebrow"><img class="emo" src="assets/emoji/star.png" alt="">Main work</p><h3 id="mainTime"></h3></div>
+      <div><p class="eyebrow"><img class="emo" src="assets/emoji/star.png" alt=""><span id="mainLabel">Deep session</span></p><h3 id="mainTime"></h3></div>
       <span class="mw-count" id="mainCount"></span>
     </div>
     <div id="mainTasks"></div>
@@ -454,7 +454,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
   <section class="routine-box">
     <div class="mw-head">
-      <div><p class="eyebrow"><img class="emo" src="assets/emoji/sunrise.png" alt="">Daily routine</p><h3>Small habits, every day</h3></div>
+      <div><p class="eyebrow"><img class="emo" src="assets/emoji/sunrise.png" alt="">Rapid work</p><h3 id="routineTitle">Morning 6:00–7:30 · quick daily tasks</h3></div>
       <span class="mw-count" id="routineCount"></span>
     </div>
     <div id="routineTasks"></div>
@@ -1205,7 +1205,6 @@ Object.assign(courseDays,{
   "2026-11-30":{main:"Writing",focus:"Writing · finish Task 2 + full writing test",target:"Writing course finished and first full writing test scored",deep:[
     ["Finish the remaining Task 2 videos",90,"The last ~3 videos, with hand notes.","Finish every Task 2 lesson left (coherence, vocabulary, grammar for writing) and tidy your writing notes into one place."],
     ["Full Writing test — Task 1 + Task 2 (60 min)",60,"Exam timing: 20 + 40 minutes.","Write both tasks by hand in one sitting with no help."],
-    ["Self-check with band descriptors",30,"Score each criterion, log grammar mistakes.","Check Task Response, Coherence & Cohesion, Lexical Resource and Grammar. Put every grammar mistake in the Error Log."]
   ]},
   "2026-12-01":{main:"Reading",focus:"Reading videos 1–6",target:"6 Reading videos done with hand notes",deep:[
     readingVideos(1,6),
@@ -1243,7 +1242,7 @@ function courseDay(d,i){
   const c=courseDays[d];
   const deep=c.deep.map(x=>[...x]);
   if(!isHoliday(d)){
-    const budget=c.main==="Writing"?DEEP_EVENING+30:DEEP_EVENING;
+    const budget=DEEP_EVENING;
     const used=()=>deep.reduce((n,x)=>n+x[1],0);
     if(utcDay(d)===1){
       const over=used()+60-budget;
@@ -1263,7 +1262,7 @@ function courseDay(d,i){
       ...morningHabits(d,i),
       onTheGo(d),
       ...deep.map((x,k)=>task(d+"-deep"+k,"evening",c.main,x[0],x[1],x[2],x[3],"high")),
-      ...eveningTail(d,i,c.main==="Writing")
+      ...eveningTail(d,i)
     ]
   };
 }
@@ -1303,7 +1302,7 @@ function testExtras(d,module,used){
   const wf=weekFocus(d);
   const hol=!!GOV_HOLIDAYS[d];
   const mon=utcDay(d)===1&&!hol;
-  const budget=module==="Writing"?DEEP_EVENING+30:DEEP_EVENING;
+  const budget=DEEP_EVENING;
   const out=[];
   if(mon){
     out.push(task(d+"-yt","evening",module,...youtubeItem(module),"high"));
@@ -1344,7 +1343,7 @@ function testDay(d,i,n){
       onTheGo(d),
       ...steps.map((x,k)=>task(d+"-test"+k,"evening",module,x[0],x[1],x[2],x[3],"high")),
       ...testExtras(d,module,used),
-      ...eveningTail(d,i,module==="Writing")
+      ...eveningTail(d,i)
     ]
   };
 }
@@ -1496,7 +1495,7 @@ const plan=Array.from({length:PLAN_DAYS},(_,i)=>{
   return testDay(d,i,testCount++);
 }).map(day=>{
   if(!isHoliday(day.date)||day.type==="light") return day;
-  const keep=new Set(["-hand","-recap"]);
+  const keep=new Set(["-hand","-write","-recap"]);
   day.tasks=day.tasks.map(t=>
     t.block==="evening"&&!t.stay&&![...keep].some(k=>t.id.endsWith(k)) ? {...t,block:"daytime"} : t
   ).filter(t=>!(day.type==="mock"&&t.id.endsWith("-listen")));
@@ -2094,6 +2093,11 @@ function renderDay(){
   nums.splice(0,nums.length,...rangeList.map(t=>times[t.id]));
   const mainEnd=Math.max(...rangeList.map(t=>times[t.id]+t.duration));
 
+  $("mainLabel").textContent=
+    day.date===KICKOFF.date ? "Deep session · tonight" :
+    day.centre ? "Deep session · exam centre" :
+    ds!==null ? "Deep session · morning block" : "Deep session · evening";
+  $("routineTitle").textContent=ds!==null ? "Quick daily tasks · any time" : "Morning 6:00–7:30 · quick daily tasks";
   const emo=n=>'<img class="emo" src="assets/emoji/'+n+'.png" alt="">';
   $("mainTime").innerHTML=
     day.date===KICKOFF.date ? emo("rocket")+" Day 1 · tonight 9:00–10:00 PM" :
