@@ -40,28 +40,27 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em}
 .hero::before{
   content:"";position:absolute;inset:-40px -60px;z-index:-1;pointer-events:none;filter:blur(40px);opacity:.55;
   background:radial-gradient(40% 60% at 15% 30%,#c7d2fe,transparent 70%),radial-gradient(35% 55% at 55% 80%,#f5d0fe,transparent 70%),radial-gradient(30% 50% at 90% 20%,#bae6fd,transparent 70%);
-  animation:aurora 14s ease-in-out infinite alternate
+  display:none
 }
 @keyframes aurora{to{transform:translate3d(20px,-12px,0) scale(1.06)}}
 .hero-pills{display:flex;gap:8px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;background:#ffffffb3;border:1px solid var(--line);backdrop-filter:blur(6px)}
-.pill-glow{background:linear-gradient(135deg,#4f46e5,#a855f7);color:#fff;border:0;box-shadow:0 6px 20px #6d28d955}
-.grad{background:linear-gradient(100deg,#4f46e5 10%,#a855f7 50%,#ec4899 90%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s ease-in-out infinite alternate}
+.pill-glow{background:var(--ink);color:#fff;border:0}
+.grad{color:var(--accent)}
 @keyframes shine{to{background-position:100% 0}}
 .journey-ring{--j:0;width:120px;height:120px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:conic-gradient(from -90deg,#818cf8,#c084fc,#f472b6 calc(var(--j)*1%),#ffffff1a 0);
-  box-shadow:0 0 40px #818cf855;position:relative}
-.journey-ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#0f172a}
+  background:conic-gradient(from -90deg,var(--accent) calc(var(--j)*1%),#e8eaf6 0);position:relative}
+.journey-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
 .journey-ring strong{position:relative}
-.journey-day{color:#a5b4fc!important;font-weight:700;letter-spacing:.06em}
+.journey-day{color:var(--accent)!important;font-weight:700;letter-spacing:.06em}
 .go-strip.deep-block{background:linear-gradient(135deg,#eef2ff,#faf5ff);border:1px solid #c7d2fe;border-radius:16px;padding:14px 16px}
 .go-strip.deep-block .eyebrow{color:var(--accent)}
 h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 .hero-copy{color:var(--muted);margin:8px 0 0;line-height:1.6;max-width:560px}
-.countdown{background:radial-gradient(120% 140% at 100% 0%,#312e81 0%,#0f172a 60%);color:#fff;border-radius:var(--radius);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 20px 50px #1e1b4b40}
+.countdown{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:var(--shadow)}
 .countdown strong{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.04em}
-.countdown small{display:block;color:#cbd5e1;font-size:13px;margin-top:6px}
-.countdown .eyebrow{color:#a5b4fc}
+.countdown small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.countdown .eyebrow{color:var(--accent)}
 
 .stats{
   margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -115,15 +114,16 @@ h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 .phase-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
 .phase-card{--pp:0%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 14px 14px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
 .phase-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.phase-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#4f46e5,#a855f7,#ec4899)}
-.phase-card.current{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 14px 36px #4f46e533;animation:glow 2.6s ease-in-out infinite}
+.phase-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--line)}
+.phase-card.current::before{background:var(--accent)}
+.phase-card.current{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 @keyframes glow{50%{box-shadow:0 0 0 5px var(--accent-soft),0 18px 44px #7c3aed40}}
 .phase-card.past{opacity:.75}
 .phase-no{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--accent-soft);color:var(--accent);margin-bottom:10px}
-.phase-card.current .phase-no{background:linear-gradient(135deg,#4f46e5,#a855f7);color:#fff}
+.phase-card.current .phase-no{background:var(--accent);color:#fff}
 .phase-card small strong{color:var(--ink)}
 .phase-bar{display:block;height:6px;border-radius:99px;background:#eef0f3;margin-top:auto;position:relative;overflow:hidden;top:10px}
-.phase-bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--pp);border-radius:inherit;background:linear-gradient(90deg,#4f46e5,#a855f7);transition:width .5s}
+.phase-bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--pp);border-radius:inherit;background:var(--accent);transition:width .5s}
 .phase-pct{display:block;margin-top:16px;font-size:11px;font-weight:700;color:var(--muted)}
 .phase-card.current::after{content:"Now";position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;color:#fff;background:var(--accent);padding:3px 8px;border-radius:99px}
 .phase-card b{display:block;font-size:14px;margin-bottom:6px;padding-right:40px}
@@ -157,7 +157,7 @@ h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 .summary-item small{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
 .summary-item b{display:block;margin-top:5px;font-size:13px;line-height:1.4}
 
-.main-work{margin-top:20px;border-radius:20px;padding:18px 20px 8px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#4f46e5,#a855f7,#ec4899) border-box;border:2px solid transparent;box-shadow:0 14px 40px #4f46e51f}
+.main-work{margin-top:20px;border-radius:16px;padding:18px 20px 8px;background:#fff;border:1px solid #c7d2fe;box-shadow:inset 4px 0 0 var(--accent)}
 .main-work .eyebrow{color:var(--accent)}
 .main-work .task-main b{font-size:16px}
 .mw-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
@@ -297,8 +297,8 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
 
 /* Laptop layout: title left · today's plan centre · countdown right */
-.shell{max-width:1480px}
-.top3{display:grid;grid-template-columns:290px minmax(0,1fr) 260px;gap:24px;align-items:start}
+.shell{max-width:1760px;padding-left:28px;padding-right:28px}
+.top3{display:grid;grid-template-columns:300px minmax(0,1fr) 260px;gap:28px;align-items:start}
 .left-col,.right-col{position:sticky;top:84px}
 .mid-col{min-width:0}
 .top3 .hero{display:block;margin-top:0}
@@ -306,12 +306,20 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 .top3 h1{font-size:46px;margin:18px 0 12px}
 .right-col .countdown{flex-direction:column-reverse;align-items:stretch;text-align:center;padding:26px 22px;gap:18px}
 .right-col .journey-ring{width:170px;height:170px;margin:0 auto}
-.right-col .countdown strong{font-size:60px}
+.right-col .countdown strong{font-size:56px}
 @media(max-width:1100px){
   .top3{grid-template-columns:1fr}
   .left-col,.right-col{position:static}
   .mid-col{order:-1}
 }
+
+.welcome{position:fixed;inset:0;z-index:100;background:#f8fafc;display:grid;place-items:center;padding:24px;transition:opacity .45s ease,visibility .45s}
+.welcome.hide{opacity:0;visibility:hidden}
+.welcome-inner{text-align:center;max-width:440px}
+.welcome-art{width:min(380px,90vw);height:auto;display:block;margin:0 auto 22px;filter:drop-shadow(0 18px 40px #0f172a14)}
+.welcome h2{font-size:40px;margin:8px 0 6px;letter-spacing:-.03em}
+.welcome-sub{color:var(--muted);margin:0 0 22px;line-height:1.6}
+.welcome .btn.primary{padding:12px 22px;font-size:15px}
 @media(prefers-reduced-motion:reduce){
   .hero::before,.grad,.phase-card.current{animation:none}
 }
@@ -363,6 +371,34 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 </style>
 </head>
 <body>
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-inner">
+    <svg class="welcome-art" viewBox="0 0 320 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="wSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="320" height="200" rx="24" fill="url(#wSky)"/>
+      <circle cx="250" cy="62" r="26" fill="#c7d2fe"/>
+      <circle cx="250" cy="62" r="16" fill="#fff"/>
+      <circle cx="250" cy="62" r="7" fill="#4f46e5"/>
+      <path d="M250 62 L292 30" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+      <rect x="40" y="150" width="240" height="10" rx="5" fill="#e2e8f0"/>
+      <path d="M160 140 C130 124 92 122 62 128 L62 76 C92 70 130 72 160 88 Z" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M160 140 C190 124 228 122 258 128 L258 76 C228 70 190 72 160 88 Z" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M160 88 L160 140" stroke="#0f172a" stroke-width="2.5"/>
+      <path d="M78 92 C100 88 124 89 146 98 M78 104 C100 100 124 101 146 110 M78 116 C100 112 124 113 146 122" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M174 98 C196 89 220 88 242 92" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <text x="210" y="119" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" fill="#4f46e5" text-anchor="middle">7.0</text>
+      <rect x="44" y="40" width="70" height="10" rx="5" fill="#0f172a" transform="rotate(-18 79 45)"/>
+      <path d="M38 62 L46 56 L42 66 Z" fill="#0f172a"/>
+    </svg>
+    <p class="eyebrow" id="welcomeGreeting">Welcome back</p>
+    <h2 id="welcomeTitle">Day 1 of 63</h2>
+    <p class="welcome-sub" id="welcomeSub">Target Band 7.0 · one focused step today.</p>
+    <button class="btn primary" id="welcomeGo" type="button">Start today's work →</button>
+  </div>
+</div>
 
 <header class="top">
   <div class="brand"><b>IELTS</b> Deep Focus</div>
@@ -516,9 +552,9 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
     </article>
 
     <article class="library-card">
-      <span class="resource-label">50 words daily</span>
+      <span class="resource-label">Word meanings · 30 min daily</span>
       <h3>LanGeek Dictionary</h3>
-      <p>Revise yesterday's 50, then learn 50 new words by hand.</p>
+      <p>Revise yesterday's words, then learn new ones on the week's topic by hand.</p>
       <ul>
         <li>Pronunciation + meaning</li>
         <li>Part of speech + one collocation</li>
@@ -566,7 +602,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
     <div class="guide-grid">
       <div>
         <h3>Daily rhythm</h3>
-        <p><b>6:00–7:30 AM:</b> 50 words, 15-min video recording, 30-min book.<br><b>On the go:</b> 20-min listening on the office journey (any time on Fri/Sat holidays).<br><b>6:00–10:00 PM:</b> one 3-hour deep block on a single area, then 1 page free-hand writing and a note recap.</p>
+        <p><b>Sun–Thu 6:00–7:30 AM:</b> Reading 30 min → Word meanings 30 min → Speaking 30 min.<br><b>On the go:</b> 20-min listening on the office journey.<br><b>6:00–10:00 PM:</b> one deep topic all evening (max two: the topic + grammar). Finish one topic, then move to the next. Every Monday includes a 1-hour YouTube strategy session.</p>
 
         <h3>One area at a time</h3>
         <p>From 28 Nov to 4 Dec you finish the course (Writing Task 2, then 23 Reading videos, about 6 a day), 5 Dec is your diagnostic mock, then 6–10 Dec is a grammar + vocabulary sprint. Hand-write notes for every video — those notes become your revision book.</p>
@@ -1033,20 +1069,21 @@ const videoPrompts=[
 
 function morningHabits(d,i,light=false){
   const prompt=videoPrompts[i%videoPrompts.length];
+  const topic=weekFocus(d).vocab;
   return[
-    task(d+"-vocab","morning","Vocabulary",light?"Vocabulary review only":"50 words · LanGeek",45,
-      light?"Revise your starred words — no new words today.":"Topic: "+weekFocus(d).vocab+" · revise yesterday's 50, learn 50 new by hand.",
+    task(d+"-book","morning","Reading","Reading · 30 min",30,
+      light?"Light reading only — something you enjoy.":"Read an English book or long article.",
+      "Read for 25 minutes without a dictionary to build speed. In the last 5 minutes, underline 5 useful phrases and add them to your vocabulary notebook.",
+      "high"),
+    task(d+"-vocab","morning","Vocabulary",light?"Word meanings · review only":"Word meanings · 30 min",30,
+      light?"Revise your starred words — no new words.":"Topic: "+topic+" · memorise meanings by hand.",
       light
-        ?"Read through your hand notebook and say your starred IELTS words aloud. No new words close to the exam."
-        :"Open LanGeek. First 10 minutes: test yourself on yesterday's 50 words (cover the meaning, say each aloud). Next 35 minutes: learn 50 new words and write each by hand — pronunciation, meaning, part of speech, one collocation and a short sentence. Star the 10 most useful for Writing and Speaking.",
+        ?"Read through your notebook and say your starred words aloud with their meanings."
+        :"First 10 minutes: test yourself on yesterday's words (cover the meaning, say it aloud). Next 20 minutes: learn new words on this week's topic ("+topic+") — meaning, part of speech, one collocation and a short sentence, written by hand.",
       "high"),
-    task(d+"-video","morning","Speaking","15-min video recording",15,
+    task(d+"-video","morning","Speaking","Speaking · 30 min",30,
       "Cue card: "+prompt+".",
-      "Prompt: "+prompt+". Take 1 minute to note ideas, then record a 2-minute video without stopping. Watch it back, write one fluency fix and one pronunciation fix by hand, and record once more using 3 of today's new words.",
-      "high"),
-    task(d+"-book","morning","Reading","30-min book reading",30,
-      "Read an English book or long article.",
-      "Read for 20 minutes without a dictionary to build speed. In the last 10 minutes, underline 5 useful phrases and add them to your vocabulary notebook.",
+      "Prompt: "+prompt+". 1 minute to plan, then record 2 minutes without stopping. Listen back, note one fluency fix and one grammar fix, then record again using 3 of today's new words. Use the rest of the time for Part 1 questions on the same topic.",
       "high")
   ];
 }
@@ -1056,23 +1093,36 @@ function onTheGo(d){
   return task(d+"-listen","daytime","Listening",
     holiday?"20-min listening · holiday":"20-min listening · office journey",20,
     holiday?"Fit it in any free time today.":"Use earphones on the way to or from the office.",
-    "Listen to an IELTS section audio, BBC 6 Minute English or a podcast. Focus on numbers, names and spellings. When you can, write down 5 new words or phrases you heard and add them to your notebook.",
-    "high");
+    "Listen to an IELTS section audio, BBC 6 Minute English or a podcast. Focus on numbers, names and spellings.",
+    "normal");
 }
 
+/* Evening 6:00–10:00 = one deep topic (max two). Only a short recap at the end. */
+const DEEP_EVENING=225;
+
 function eveningTail(d,i){
-  const topic=handTopics[i%handTopics.length];
   return[
-    task(d+"-hand","evening","Writing","1 page free-hand writing",30,
-      "Topic: "+topic,
-      "Topic: "+topic+"\n\nWrite one full page by hand, no phone and no dictionary. Spend 3 minutes planning (position + 2 main ideas), then write. Finish by underlining 3 linking words and circling any grammar you are unsure about.",
-      "high"),
-    task(d+"-recap","evening","Review","Hand-note recap + plan tomorrow",30,
-      "Re-read today's notes and mark what to revise.",
-      "Read through today's hand notes, highlight the 5 most important points, add any repeated mistakes to the Error Log, and look at tomorrow's plan so you can start straight away.",
+    task(d+"-recap","evening","Review","Recap + plan tomorrow",15,
+      "Re-read today's notes, mark what to revise.",
+      "Highlight the 5 most important points from today's notes, add repeated mistakes to the Error Log, and look at tomorrow's topic.",
       "normal")
   ];
 }
+
+/* Same-topic practice so the whole evening stays on one topic */
+const practiceText={
+  Reading:["Practise today's question types · 1 timed passage","Apply the methods straight away.","Do one passage in 20 minutes using today's methods, then check every answer and underline the evidence."],
+  Writing:["Apply it · write with today's lesson","Use today's structure in real writing.","Write one Task 2 essay or two body paragraphs using today's lesson, then check grammar and linking words."],
+  Grammar:["Extra exercises + Error Log","Make today's rules automatic.","Do extra exercises on today's rules, then add 5 of your own mistakes to the Error Log with the corrected sentence."],
+  Listening:["Extra Listening practice · weakest section","Stay on Listening.","Do one more section focusing on the question type you lost most marks on today. Check with the transcript."],
+  Speaking:["Extra Speaking practice · Part 3","Stay on Speaking.","Answer 6 Part 3 questions on today's topic, recorded. Extend each answer: opinion → reason → example → contrast."]
+};
+const practiceItem=(module,min)=>[practiceText[module][0],min,practiceText[module][1],practiceText[module][2]];
+
+/* Weekly YouTube strategy hour (every Monday) with your downloaded videos */
+const youtubeItem=(module,min=60)=>["YouTube strategy · "+module+" (weekly hour)",min,
+  "Your downloaded strategy videos for "+module+".",
+  "Watch 1–2 of your downloaded YouTube strategy videos about "+module+". Hand-write the 3 best tips, then try one of them straight away on a short practice question."];
 
 /* ---- Phase 1 & 2: finish one area at a time ---- */
 const courseDays={
@@ -1183,13 +1233,24 @@ courseDays["2026-12-10"]={main:"Grammar",focus:"Grammar + vocab · collocations 
 
 function courseDay(d,i){
   const c=courseDays[d];
+  const deep=c.deep.map(x=>[...x]);
+  if(!isHoliday(d)){
+    const used=()=>deep.reduce((n,x)=>n+x[1],0);
+    if(utcDay(d)===1){
+      const over=used()+60-DEEP_EVENING;
+      if(over>0) deep[deep.length-1][1]=Math.max(15,deep.at(-1)[1]-over);
+      deep.push(youtubeItem(c.main));
+    }else if(used()<DEEP_EVENING){
+      deep.push(practiceItem(c.main,DEEP_EVENING-used()));
+    }
+  }
   return{
     date:d,phase:phaseFor(d),main:c.main,focus:c.focus,
-    secondary:c.main+" · 3-hour block",target:c.target,type:"study",
+    secondary:c.main+" · one deep topic",target:c.target,type:"study",
     tasks:[
       ...morningHabits(d,i),
       onTheGo(d),
-      ...c.deep.map((x,k)=>task(d+"-deep"+k,"evening",c.main,x[0],x[1],x[2],x[3],"high")),
+      ...deep.map((x,k)=>task(d+"-deep"+k,"evening",c.main,x[0],x[1],x[2],x[3],"high")),
       ...eveningTail(d,i)
     ]
   };
@@ -1233,15 +1294,17 @@ function testDay(d,i,n){
   const pair=revisionPair(module,n);
   return{
     date:d,phase:phaseFor(d),main:module,focus:module+" test day",
-    secondary:module+" test + revise "+pair.join(" & "),
+    secondary:module+" deep session + grammar",
     target:"One timed "+module+" test, every mistake explained",type:"study",
     tasks:[
       ...morningHabits(d,i),
       onTheGo(d),
       ...steps.map((x,k)=>task(d+"-test"+k,"evening",module,x[0],x[1],x[2],x[3],"high")),
-      task(d+"-revise","evening","Review","Revise hand notes · "+pair.join(" + "),180-used,
-        "Re-read and practise from two other modules.",
-        "This week's grammar: "+weekFocus(d).grammar+". Do 20 exercises on it, then revise your "+pair[1]+" hand notes. Re-do 2–3 items you got wrong before and test yourself on the key rules without looking.",
+      ...(GOV_HOLIDAYS[d] ? [] : [utcDay(d)===1 ? youtubeItem(module) : practiceItem(module,60)]
+        .map(x=>task(d+"-more","evening",module,x[0],x[1],x[2],x[3],"high"))),
+      task(d+"-revise","evening","Grammar","Grammar · "+weekFocus(d).grammar,45,
+        "This week's grammar topic · 20 exercises.",
+        "This week's grammar: "+weekFocus(d).grammar+". Re-read your rule notes, do 20 exercises, and write 5 sentences of your own using the structure.",
         "high"),
       ...(GOV_HOLIDAYS[d]?[
         task(d+"-hol0","evening","Grammar",GOV_HOLIDAYS[d]+" · deep grammar clinic",60,
@@ -1356,6 +1419,10 @@ function analysisDay(d,i){
       task(d+"-anS","evening","Speaking","Speaking review + re-record",30,
         "Listen back and fix one major problem.",
         "Score fluency, vocabulary, grammar and pronunciation, then re-record your weakest answer.",
+        "high"),
+      task(d+"-angr","evening","Grammar","Grammar from the weekend's Error Log",45,
+        "Fix the grammar mistakes from both mocks.",
+        "Rewrite every grammar mistake from the weekend correctly from memory, then do 15 exercises on the rule you broke most often.",
         "high"),
       ...eveningTail(d,i)
     ]
@@ -1472,7 +1539,7 @@ function taskModule(t){
 /* Today's links: the course for the area first, then practice */
 function resourcesFor(day){
   const main=day.main;
-  const vocab=["LanGeek · 50 words",resourceLinks.dictionary];
+  const vocab=["LanGeek · word meanings",resourceLinks.dictionary];
 
   if(day.type==="mock"){
     return[
@@ -2888,6 +2955,34 @@ function init(){
 }
 
 init();
+</script>
+
+<script>
+/* Opening screen: shown once per browser session */
+(()=>{
+  const el=document.getElementById("welcome");
+  if(!el) return;
+  let seen=false;
+  try{seen=sessionStorage.getItem("ielts-welcome-seen")==="1"}catch(e){}
+  if(seen){el.remove();return;}
+  const total=Math.round((new Date(EXAM+"T00:00:00Z")-new Date(START+"T00:00:00Z"))/86400000);
+  const left=Math.round((new Date(EXAM+"T00:00:00Z")-new Date(today+"T00:00:00Z"))/86400000);
+  const h=new Date().getHours();
+  document.getElementById("welcomeGreeting").textContent=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+  const dayN=Math.min(total,Math.max(1,total-left+1));
+  document.getElementById("welcomeTitle").textContent=left>0?"Day "+dayN+" of "+total:"Exam day";
+  const main=plan[todayIndex()];
+  document.getElementById("welcomeSub").textContent=
+    (left>0?left+" days to your exam · ":"")+"Today: "+resolve(main.focus)+".";
+  const close=()=>{
+    el.classList.add("hide");
+    try{sessionStorage.setItem("ielts-welcome-seen","1")}catch(e){}
+    setTimeout(()=>el.remove(),500);
+  };
+  document.getElementById("welcomeGo").onclick=close;
+  el.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  document.getElementById("welcomeGo").focus();
+})();
 </script>
 </body>
 </html>

@@ -17,7 +17,15 @@
 | 11:00–12:00 | Evening | Mark the mock, then put every grammar and vocab mistake in the Error Log |
 
 ### Sunday to Thursday
-Morning 6:00–7:30: 50 words, a 15-minute speaking video and 30 minutes of reading · 20 minutes of listening on the commute · Evening 6:00–10:00: deep block, **grammar every day**, 1 page of free-hand writing, recap.
+These are office days.
+| Time | What |
+|---|---|
+| 6:00–6:30 AM | Reading |
+| 6:30–7:00 AM | Word meanings (memorise this week's topic words) |
+| 7:00–7:30 AM | Speaking |
+| Commute | 20 minutes of listening |
+| **6:00–10:00 PM** | **One deep topic** (max two: the topic + grammar). Finish one topic, then move to the next. A 15-minute recap at the end. |
+| **Every Monday** | **1-hour YouTube strategy session** (your downloaded videos) inside the evening |
 
 ---
 
@@ -60,7 +68,7 @@ On these days the whole day is the mock. In the evening, only record your scores
 | 8 | 17–23 Jan | Cohesion: linking & referencing | Cities, transport, travel |
 | 9 | 24–30 Jan | Error Log revision only | Review the whole notebook |
 
-**Totals:** 16 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, including 2 real exam-centre mocks on 19 Dec and 9 Jan, plus 24 Jan) · 50 words a day · grammar every day
+**Totals:** 16 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, including 2 real exam-centre mocks on 19 Dec and 9 Jan, plus 24 Jan) · 30 min of word meanings a day · grammar every day
 
 ---
 
@@ -79,7 +87,7 @@ On these days the whole day is the mock. In the evening, only record your scores
 
 ## 🔥 Consistency rules
 1. **Never skip twice in a row.** A bad day is allowed; two bad days start a bad habit.
-2. **50 words every day, no exceptions.** Even on your worst day, do the vocab.
+2. **Word meanings every day, no exceptions.** Even on your worst day, do the vocab.
 3. **Every mistake goes into the Error Log.** Band 7 comes from fixing your own repeated errors.
 4. **Write by hand under real exam timing.**
 5. **Sleep before the Friday and Saturday mocks.** The 6:00 start is part of the training.

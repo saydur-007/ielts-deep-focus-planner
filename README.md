@@ -39,12 +39,12 @@ No package installation or build step is required.
 
 | Block | Time | What happens |
 | --- | --- | --- |
-| Morning | 6:00–7:30 AM (90 minutes) | 50 LanGeek words, 15-minute video recording, 30-minute book reading |
+| Morning (Sun–Thu) | 6:00–7:30 AM (90 minutes) | Reading 30 min → word meanings 30 min → speaking 30 min |
 | On the go | Office journey | 20-minute listening |
 | Friday deep block | 7:00 AM–12:00 PM | Grammar lesson, **full mock 8:00–11:00**, marking + Error Log |
 | Saturday deep block | 6:00–11:00 AM | Grammar lesson, fix Friday's mistakes, **full mock 8:00–11:00** |
 | Government holidays | Same 5-hour routine | Victory Day 16 Dec · Christmas 25 Dec · Shab-e-Barat 24 Jan (final mock) |
-| Evening | 6:00–10:00 PM (240 minutes) | One 3-hour deep block on a single area, 1 page free-hand writing, note recap |
+| Evening (Sun–Thu) | 6:00–10:00 PM (240 minutes) | One deep topic (max two: topic + grammar), 15-minute recap · Monday: 1-hour YouTube strategy session |
 
 | Dates | Phase |
 | --- | --- |
