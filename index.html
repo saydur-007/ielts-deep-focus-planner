@@ -36,11 +36,30 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em}
 .eyebrow{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--muted);text-transform:uppercase;margin:0}
 .eyebrow.accent{color:var(--accent)}
 
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:end}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:end;position:relative;isolation:isolate}
+.hero::before{
+  content:"";position:absolute;inset:-40px -60px;z-index:-1;pointer-events:none;filter:blur(40px);opacity:.55;
+  background:radial-gradient(40% 60% at 15% 30%,#c7d2fe,transparent 70%),radial-gradient(35% 55% at 55% 80%,#f5d0fe,transparent 70%),radial-gradient(30% 50% at 90% 20%,#bae6fd,transparent 70%);
+  animation:aurora 14s ease-in-out infinite alternate
+}
+@keyframes aurora{to{transform:translate3d(20px,-12px,0) scale(1.06)}}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;background:#ffffffb3;border:1px solid var(--line);backdrop-filter:blur(6px)}
+.pill-glow{background:linear-gradient(135deg,#4f46e5,#a855f7);color:#fff;border:0;box-shadow:0 6px 20px #6d28d955}
+.grad{background:linear-gradient(100deg,#4f46e5 10%,#a855f7 50%,#ec4899 90%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.journey-ring{--j:0;width:120px;height:120px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(from -90deg,#818cf8,#c084fc,#f472b6 calc(var(--j)*1%),#ffffff1a 0);
+  box-shadow:0 0 40px #818cf855;position:relative}
+.journey-ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#0f172a}
+.journey-ring strong{position:relative}
+.journey-day{color:#a5b4fc!important;font-weight:700;letter-spacing:.06em}
+.go-strip.deep-block{background:linear-gradient(135deg,#eef2ff,#faf5ff);border:1px solid #c7d2fe;border-radius:16px;padding:14px 16px}
+.go-strip.deep-block .eyebrow{color:var(--accent)}
 h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 .hero-copy{color:var(--muted);margin:8px 0 0;line-height:1.6;max-width:560px}
-.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.countdown strong{font-size:56px;line-height:1;font-weight:800;letter-spacing:-.04em}
+.countdown{background:radial-gradient(120% 140% at 100% 0%,#312e81 0%,#0f172a 60%);color:#fff;border-radius:var(--radius);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 20px 50px #1e1b4b40}
+.countdown strong{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.04em}
 .countdown small{display:block;color:#cbd5e1;font-size:13px;margin-top:6px}
 .countdown .eyebrow{color:#a5b4fc}
 
@@ -94,8 +113,18 @@ h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 
 .roadmap{margin-top:30px}
 .phase-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
-.phase-card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;position:relative}
-.phase-card.current{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.phase-card{--pp:0%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 14px 14px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.phase-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.phase-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#4f46e5,#a855f7,#ec4899)}
+.phase-card.current{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 14px 36px #4f46e533;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 5px var(--accent-soft),0 18px 44px #7c3aed40}}
+.phase-card.past{opacity:.75}
+.phase-no{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--accent-soft);color:var(--accent);margin-bottom:10px}
+.phase-card.current .phase-no{background:linear-gradient(135deg,#4f46e5,#a855f7);color:#fff}
+.phase-card small strong{color:var(--ink)}
+.phase-bar{display:block;height:6px;border-radius:99px;background:#eef0f3;margin-top:auto;position:relative;overflow:hidden;top:10px}
+.phase-bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--pp);border-radius:inherit;background:linear-gradient(90deg,#4f46e5,#a855f7);transition:width .5s}
+.phase-pct{display:block;margin-top:16px;font-size:11px;font-weight:700;color:var(--muted)}
 .phase-card.current::after{content:"Now";position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;color:#fff;background:var(--accent);padding:3px 8px;border-radius:99px}
 .phase-card b{display:block;font-size:14px;margin-bottom:6px;padding-right:40px}
 .phase-card small{color:var(--muted);line-height:1.45;font-size:12px}
@@ -253,6 +282,9 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 .modal-body{color:var(--muted);line-height:1.65;white-space:pre-wrap;margin-top:10px}
 .close{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;cursor:pointer;font-weight:700}
 
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.grad,.phase-card.current{animation:none}
+}
 @media(max-width:900px){
   .hero,.blocks,.resources,.tools,.sync-panel{grid-template-columns:1fr}
   .resource-library{grid-template-columns:1fr 1fr}
@@ -311,17 +343,22 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
 <section class="hero">
   <div>
-    <p class="eyebrow accent">2 Nov → 29 Jan · Band 7 target</p>
-    <h1><span class="serif">Your</span> Deep Focus Plan</h1>
-    <p class="hero-copy">Grammar + vocabulary focus, 2 full mocks every week (Fri 7:00–12:00 · Sat 6:00–11:00), the same routine on government holidays, and daily practice until 30 January.</p>
+    <div class="hero-pills">
+      <span class="pill pill-glow">🎯 Target · Band 7.0</span>
+      <span class="pill">28 Nov → 30 Jan</span>
+      <span class="pill">Grammar + Vocabulary first</span>
+    </div>
+    <h1><span class="serif">Your</span> <span class="grad">Deep Focus</span> Plan</h1>
+    <p class="hero-copy">Finish the course first, then build up step by step: a grammar + vocabulary sprint, daily tests, and <b>2 full mocks every week</b> (Fri &amp; Sat · 8:00–11:00 AM). Government holidays follow the same 5-hour routine.</p>
   </div>
 
   <div class="countdown">
     <div>
       <p class="eyebrow">Countdown</p>
       <small id="countdownText">days until your IELTS exam</small>
+      <small class="journey-day" id="journeyDay"></small>
     </div>
-    <strong id="countdown">—</strong>
+    <div class="journey-ring" id="journeyRing" style="--j:0"><strong id="countdown">—</strong></div>
   </div>
 </section>
 
@@ -358,18 +395,18 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
       <h3>10MS IELTS Course · Munzereen Shahid</h3>
       <p>Finish the videos one skill at a time with hand-written notes.</p>
       <ul>
-        <li>Listening — done ✓</li>
-        <li>Speaking — 2–3 Nov</li>
-        <li>Academic Writing — 4–7 Nov</li>
-        <li>Academic Reading — 8–10 Nov</li>
+        <li>Speaking — 28–29 Nov</li>
+        <li>Academic Writing — 30 Nov–3 Dec</li>
+        <li>Academic Reading — 4–5 Dec</li>
+        <li>Listening diagnostic — 5 Dec</li>
       </ul>
       <a class="btn primary" href="https://app.10minuteschool.com/skills/courses/learn/ielts-course/overview" target="_blank" rel="noopener noreferrer">Open IELTS course ↗</a>
     </article>
 
     <article class="library-card">
-      <span class="resource-label">Grammar sprint · 11–13 Nov</span>
+      <span class="resource-label">Grammar + vocab sprint · 6–10 Dec</span>
       <h3>Complete English Grammar Course</h3>
-      <p>Three focused days to finish the whole course, then fix grammar in your writing.</p>
+      <p>Three days to finish the course, then sentence structure, collocations and an error clinic.</p>
       <ul>
         <li>Tense, verbs, modals, agreement</li>
         <li>Articles, prepositions, conditionals</li>
@@ -381,11 +418,11 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
     <article class="library-card">
       <span class="resource-label">Tests & mocks</span>
       <h3>Daily tests + 2 mocks every week</h3>
-      <p>One module test every day, plus full mocks.</p>
+      <p>One module test daily from 11 Dec, grammar every day, plus 2 full mocks a week.</p>
       <ul>
         <li><strong>21 Nov</strong> — full online mock</li>
         <li><strong>28 Nov</strong> — full mock at exam centre</li>
-        <li><strong>Every Fri &amp; Sat from 4 Dec</strong> — full home mocks</li>
+        <li><strong>Every Fri &amp; Sat from 11 Dec</strong> — full home mocks</li>
         <li><strong>24 Jan</strong> — final mock (Shab-e-Barat holiday)</li>
       </ul>
       <div class="form-actions">
@@ -433,11 +470,11 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   <p class="eyebrow">Roadmap to 30 January</p>
 
   <div class="phase-grid" id="phaseGrid">
-    <div class="phase-card" data-phase="1"><b>1 · Finish the course</b><small>2–10 Nov<br>Speaking 2 days → Writing 4 days → Reading 3 days</small></div>
-    <div class="phase-card" data-phase="2"><b>2 · Grammar sprint</b><small>11–13 Nov<br>Complete the grammar course</small></div>
-    <div class="phase-card" data-phase="3"><b>3 · Daily tests</b><small>14–28 Nov<br>1 test a day · online mock 21 Nov · centre mock 28 Nov</small></div>
-    <div class="phase-card" data-phase="4"><b>4 · Sharpen · Band 7 push</b><small>29 Nov–27 Jan<br>Grammar + vocab focus · 2 mocks every Fri &amp; Sat · final mock 24 Jan</small></div>
-    <div class="phase-card" data-phase="5"><b>5 · Light & ready</b><small>28–29 Jan<br>Light review, rest, exam kit</small></div>
+    <div class="phase-card" data-phase="1"><span class="phase-no">1</span><b>Finish the course</b><small><strong>28 Nov – 5 Dec</strong><br>Speaking 2 days → Writing 4 → Reading 2 · diagnostic on 5 Dec</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="2"><span class="phase-no">2</span><b>Grammar + vocab sprint</b><small><strong>6 – 10 Dec</strong><br>Grammar course · sentence structure · collocations · error clinic</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="3"><span class="phase-no">3</span><b>Tests + 2 mocks a week</b><small><strong>11 Dec – 2 Jan</strong><br>1 test daily + grammar every day · mocks every Fri &amp; Sat · Victory Day deep clinic</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="4"><span class="phase-no">4</span><b>Band 7 push</b><small><strong>3 – 27 Jan</strong><br>Advanced grammar · topic vocab · mocks Fri &amp; Sat · final mock 24 Jan</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="5"><span class="phase-no">5</span><b>Light &amp; ready</b><small><strong>28 – 29 Jan</strong><br>Error Log only · rest · exam kit · 30 Jan exam 🏁</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
   </div>
 
   <details class="panel">
@@ -448,15 +485,15 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
         <p><b>6:00–7:30 AM:</b> 50 words, 15-min video recording, 30-min book.<br><b>On the go:</b> 20-min listening on the office journey (any time on Fri/Sat holidays).<br><b>6:00–10:00 PM:</b> one 3-hour deep block on a single area, then 1 page free-hand writing and a note recap.</p>
 
         <h3>One area at a time</h3>
-        <p>Until 13 Nov you finish one course area fully before starting the next. Hand-write notes for every video — those notes become your revision book.</p>
+        <p>From 28 Nov to 5 Dec you finish one course area fully before starting the next, then 6–10 Dec is a grammar + vocabulary sprint. Hand-write notes for every video — those notes become your revision book.</p>
       </div>
 
       <div>
-        <h3>From 14 Nov: test + revise</h3>
-        <p>Every day: one timed module test, a deep mistake analysis, then revision of two other modules from your hand notes. Listening gets extra test days because it is currently your lowest band.</p>
+        <h3>From 11 Dec: test + grammar every day</h3>
+        <p>Every weekday: one timed module test, a deep mistake analysis, 20 exercises on the week's grammar topic, and revision of one more module. Fridays (7:00–12:00) and Saturdays (6:00–11:00) have a full mock from 8:00 to 11:00, plus a deep grammar lesson and marking.</p>
 
         <h3>Mocks</h3>
-        <p>Do each mock in exam order without pausing. The next day is a full analysis day: classify every lost mark and add it to the Error Log.</p>
+        <p>Do each mock in exam order without pausing. Sunday is a full analysis day: classify every lost mark from both weekend mocks and add it to the Error Log.</p>
       </div>
     </div>
   </details>
@@ -653,7 +690,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 /* =========================================================
    PLAN DATES · exam on Saturday 30 January 2027
    ========================================================= */
-const START="2026-11-02";
+const START="2026-11-28";
 const END="2027-01-29";
 const EXAM="2027-01-30";
 
@@ -852,12 +889,29 @@ let moved=read(STORE.moved,{});
 let skipped=read(STORE.skipped,{});
 
 function phaseFor(d){
-  if(d<="2026-11-10") return {n:1,name:"Finish the course"};
-  if(d<="2026-11-13") return {n:2,name:"Grammar sprint"};
-  if(d<="2026-11-28") return {n:3,name:"Daily tests"};
-  if(d<="2027-01-27") return {n:4,name:"Sharpen · Band 7 push"};
+  if(d<="2026-12-05") return {n:1,name:"Finish the course"};
+  if(d<="2026-12-10") return {n:2,name:"Grammar + vocab sprint"};
+  if(d<="2027-01-02") return {n:3,name:"Tests + 2 mocks a week"};
+  if(d<="2027-01-27") return {n:4,name:"Band 7 push"};
   return {n:5,name:"Light & ready"};
 }
+
+/* Weekly focus: grammar + vocabulary are the core of this plan (weeks run Sun–Sat) */
+const WEEKLY_FOCUS=[
+  ["2026-12-05","Tenses, subject–verb agreement, articles","Education"],
+  ["2026-12-12","Grammar course + sentence structure","Environment"],
+  ["2026-12-19","Relative & noun clauses","Technology"],
+  ["2026-12-26","Conditionals & modals for hedging","Health + Task 1 trends"],
+  ["2027-01-02","Passive voice, nominalisation, reporting verbs","Work & economy"],
+  ["2027-01-09","Comparatives & Task 1 data language","Society, crime, government"],
+  ["2027-01-16","Participle clauses, inversion, cleft sentences","Globalisation, culture, media"],
+  ["2027-01-23","Cohesion · linking words & referencing","Cities, transport, travel"],
+  ["2027-01-30","Error Log revision only","Review your whole notebook"]
+];
+const weekFocus=d=>{
+  const w=WEEKLY_FOCUS.find(x=>d<=x[0])||WEEKLY_FOCUS.at(-1);
+  return {grammar:w[1],vocab:w[2]};
+};
 
 function task(id,block,module,title,duration,short,detail,priority="normal",optional=false){
   return {id,block,module,title,duration,short,detail,priority,optional};
@@ -954,7 +1008,7 @@ function morningHabits(d,i,light=false){
   const prompt=videoPrompts[i%videoPrompts.length];
   return[
     task(d+"-vocab","morning","Vocabulary",light?"Vocabulary review only":"50 words · LanGeek",45,
-      light?"Revise your starred words — no new words today.":"Revise yesterday's 50, then learn 50 new words by hand.",
+      light?"Revise your starred words — no new words today.":"Topic: "+weekFocus(d).vocab+" · revise yesterday's 50, learn 50 new by hand.",
       light
         ?"Read through your hand notebook and say your starred IELTS words aloud. No new words close to the exam."
         :"Open LanGeek. First 10 minutes: test yourself on yesterday's 50 words (cover the meaning, say each aloud). Next 35 minutes: learn 50 new words and write each by hand — pronunciation, meaning, part of speech, one collocation and a short sentence. Star the 10 most useful for Writing and Speaking.",
@@ -995,58 +1049,85 @@ function eveningTail(d,i){
 
 /* ---- Phase 1 & 2: finish one area at a time ---- */
 const courseDays={
-  "2026-11-02":{main:"Speaking",focus:"Speaking videos · Part 1 & Part 2",target:"Half of the 10MS Speaking videos done with clean hand notes",deep:[
+  "2026-11-28":{main:"Speaking",focus:"Speaking videos · Part 1 & Part 2",target:"Half of the 10MS Speaking videos done with clean hand notes",deep:[
     ["10MS Speaking videos — Part 1 & Part 2",120,"Watch every Part 1 and Part 2 lesson with hand notes.","Pause after each lesson and hand-write the answer structure, useful phrases and examples. Keep one page per lesson so you can revise later."],
     ["Practise Part 1 + Part 2 aloud (recorded)",60,"Record 6 Part 1 answers and 2 cue cards.","Use the techniques from today's videos. Record, listen back, and note one improvement for each answer."]
   ]},
-  "2026-11-03":{main:"Speaking",focus:"Speaking videos · Part 3 + speaking mock",target:"Finish the 10MS Speaking course and record a full speaking mock",deep:[
+  "2026-11-29":{main:"Speaking",focus:"Speaking videos · Part 3 + speaking mock",target:"Finish the 10MS Speaking course and record a full speaking mock",deep:[
     ["10MS Speaking videos — Part 3 + fluency/pronunciation",90,"Finish all remaining Speaking lessons with hand notes.","Note how to extend Part 3 answers (opinion → reason → example → contrast) and the pronunciation tips."],
     ["Full Speaking mock (Parts 1–3, recorded)",30,"Do a full 11–14 minute speaking mock.","Use real timing: Part 1 4–5 min, Part 2 one minute to prepare and 2 minutes to speak, Part 3 4–5 min. Do not stop or restart."],
     ["Score the mock + re-record the weakest part",60,"Rate fluency, vocabulary, grammar and pronunciation.","Listen back, give yourself a band for each criterion, write the biggest problem by hand, then record the weakest part again. Save the result in Score history."]
   ]},
-  "2026-11-04":{main:"Writing",focus:"Writing Task 1 · charts & tables",target:"Task 1 overview and comparison technique in your notes",deep:[
+  "2026-11-30":{main:"Writing",focus:"Writing Task 1 · charts & tables",target:"Task 1 overview and comparison technique in your notes",deep:[
     ["10MS Writing videos — Task 1 line, bar, pie, table",120,"Watch the Task 1 chart lessons with hand notes.","Hand-write the 4-paragraph structure, how to write an overview, and useful language for trends and comparisons."],
     ["Write one Task 1 chart (20 min) + compare with a model",60,"Write under time, then compare.","Write in 20 minutes, then compare with a model answer: is your overview clear? Did you compare key features? Rewrite your overview."]
   ]},
-  "2026-11-05":{main:"Writing",focus:"Writing Task 1 · process, map, mixed",target:"Finish all Task 1 lessons and write a process or map",deep:[
+  "2026-12-01":{main:"Writing",focus:"Writing Task 1 · process, map, mixed",target:"Finish all Task 1 lessons and write a process or map",deep:[
     ["10MS Writing videos — process, map, mixed charts",100,"Finish the Task 1 lessons with hand notes.","Note sequencing language for processes and location/change language for maps."],
     ["Write one process or map Task 1 + rewrite",80,"Write in 20 minutes, check, and rewrite.","Check task achievement, coherence, vocabulary and grammar. Rewrite the weakest paragraph."]
   ]},
-  "2026-11-06":{main:"Writing",focus:"Writing Task 2 · essay types & structure",target:"Know the plan for every Task 2 essay type",deep:[
+  "2026-12-02":{main:"Writing",focus:"Writing Task 2 · essay types & structure",target:"Know the plan for every Task 2 essay type",deep:[
     ["10MS Writing videos — Task 2 essay types & structure",120,"Watch the Task 2 lessons with hand notes.","Hand-write a template for opinion, discussion, problem–solution, advantages–disadvantages and two-part questions, plus how to write introductions and body paragraphs."],
     ["Plan 4 Task 2 essays (outlines only)",60,"Practise planning, not full writing.","For 4 different questions: write the position, two main ideas and an example for each in 10–15 minutes."]
   ]},
-  "2026-11-07":{main:"Writing",focus:"Writing · finish course + full writing test",target:"Writing course finished and first full writing test scored",deep:[
+  "2026-12-03":{main:"Writing",focus:"Writing · finish course + full writing test",target:"Writing course finished and first full writing test scored",deep:[
     ["Finish remaining Writing videos",60,"Complete the Writing section of the course.","Finish any lessons left (coherence, vocabulary, grammar for writing) and tidy your writing notes."],
     ["Full Writing test — Task 1 + Task 2 (60 min)",60,"Exam timing: 20 + 40 minutes.","Write both tasks by hand in one sitting with no help."],
     ["Self-check with band descriptors + rewrite",60,"Score each criterion and rewrite the weakest paragraph.","Check Task Response, Coherence & Cohesion, Lexical Resource and Grammar. Log repeated mistakes in the Error Log."]
   ]},
-  "2026-11-08":{main:"Reading",focus:"Reading · skimming, T/F/NG, headings",target:"Clear strategy notes for the hardest question types",deep:[
+  "2026-12-04":{main:"Reading",focus:"Reading · skimming, T/F/NG, headings",target:"Clear strategy notes for the hardest question types",deep:[
     ["10MS Reading videos — skimming, T/F/NG, Y/N/NG, headings",120,"Watch the lessons with hand notes.","Write a one-page method for each question type with an example of a trap."],
     ["Practise those question types on 1 passage",60,"Untimed, find evidence for every answer.","Underline the exact sentence that proves each answer. Note why wrong answers were wrong."]
   ]},
-  "2026-11-09":{main:"Reading",focus:"Reading · completion, matching, MCQ",target:"Strategy notes for all remaining question types",deep:[
+  "reading-2":{main:"Reading",focus:"Reading · completion, matching, MCQ",target:"Strategy notes for all remaining question types",deep:[
     ["10MS Reading videos — completion, matching, MCQ, diagrams",120,"Finish the main Reading lessons with hand notes.","Note word-limit rules, how to scan for names/numbers and how to handle matching information."],
     ["1 passage timed (20 min) + evidence check",60,"Complete under time, then check every answer.","Record your score and the question types you lost marks on."]
   ]},
-  "2026-11-10":{main:"Reading",focus:"Reading · full test",target:"Reading course finished and first full reading test scored",deep:[
+  "2026-12-05":{main:"Reading",focus:"Reading · full test",target:"Reading course finished and first full reading test scored",deep:[
     ["Finish remaining Reading videos",45,"Complete the Reading section of the course.","Finish any lessons left and tidy your reading notes."],
     ["Full Reading test (60 min, 3 passages)",60,"Exam timing, no pausing.","Use a Cambridge or Puro Puri reading test. Transfer answers in the 60 minutes — there is no extra time in Reading."],
     ["Analyse every wrong answer by question type",75,"Find the evidence and name the trap.","For each mistake: question type, why you chose it, where the real answer was. Add patterns to the Error Log and save your score."]
   ]},
-  "2026-11-11":{main:"Grammar",focus:"Grammar · tense, verbs, modals, agreement",target:"First third of the grammar course finished",deep:[
+  "2026-12-06":{main:"Grammar",focus:"Grammar · tense, verbs, modals, agreement",target:"First third of the grammar course finished",deep:[
     ["Grammar videos — tense, verbs, modal verbs, subject–verb agreement",150,"Watch with hand notes and examples.","For each rule write one wrong and one corrected sentence, ideally from your own writing."],
     ["Grammar quiz + 10 IELTS sentences",30,"Test yourself on today's rules.","Do the course exercises, then write 10 IELTS-style sentences using today's grammar."]
   ]},
-  "2026-11-12":{main:"Grammar",focus:"Grammar · articles, prepositions, conditionals",target:"Second third of the grammar course finished",deep:[
+  "2026-12-07":{main:"Grammar",focus:"Grammar · articles, prepositions, conditionals",target:"Second third of the grammar course finished",deep:[
     ["Grammar videos — articles, determiners, prepositions, conjunctions, conditionals",150,"Watch with hand notes and examples.","These cause many band-losing mistakes in Writing. Note the rules you personally get wrong."],
     ["Grammar quiz + 10 IELTS sentences",30,"Test yourself on today's rules.","Do the course exercises, then write 10 IELTS-style sentences using conditionals and linking words."]
   ]},
-  "2026-11-13":{main:"Grammar",focus:"Grammar · voice, narration, punctuation",target:"Grammar course finished and old essays corrected",deep:[
+  "2026-12-08":{main:"Grammar",focus:"Grammar · voice, narration, punctuation",target:"Grammar course finished and old essays corrected",deep:[
     ["Grammar videos — voice, narration, punctuation, complex sentences",120,"Finish the grammar course with hand notes.","Focus on passive voice (useful in Task 1 processes) and complex sentences for Grammatical Range."],
     ["Fix grammar in your writing so far",60,"Correct your Writing test and free-hand pages.","Go through your pages from this week, correct every grammar mistake in a different colour and log repeated ones."]
   ]}
 };
+
+/* Friday 4 Dec · 7:00–12:00 deep block: both Reading strategy lessons */
+courseDays["2026-12-04"].deep.push(courseDays["reading-2"].deep[0]);
+courseDays["2026-12-04"].focus="Reading · all question types";
+courseDays["2026-12-04"].target="A one-page method for every Reading question type";
+delete courseDays["reading-2"];
+
+/* Saturday 5 Dec · 6:00–11:00: finish Reading, then a diagnostic to close Phase 1 */
+courseDays["2026-12-05"].focus="Reading full test + diagnostic";
+courseDays["2026-12-05"].target="Course finished · Reading + Listening diagnostic scores saved";
+courseDays["2026-12-05"].deep.push(
+  ["Full Listening test · diagnostic (40 questions)",40,"30 minutes + 10 minutes transfer, no pausing.","Use a fresh Cambridge test. Save the raw score: together with today's Reading score it sets your Priority 1–3 in the Diagnostic panel."],
+  ["Set your diagnostic priorities",20,"Enter L/R scores and estimate W/S.","Use your Writing test (3 Dec) and Speaking mock (29 Nov) for the W/S estimates. The planner then ranks your weakest areas."],
+  ["Grammar foundations · tenses & subject–verb agreement",60,"Week 1 grammar focus.","Hand-write the 12 tenses with one IELTS example each. Then find 10 tense or agreement mistakes in your own writing and correct them in the Error Log."]
+);
+
+/* Phase 2 · Grammar + vocab sprint (two extra days after the grammar course) */
+courseDays["2026-12-09"]={main:"Grammar",focus:"Grammar · sentence structure & complex sentences",target:"Write simple, compound and complex sentences with zero errors",deep:[
+  ["Sentence structure: simple, compound, complex",90,"Clauses, conjunctions, run-ons and comma splices.","Hand-write the rules for joining clauses (and, but, because, although, which, who). Take 10 sentences from your own writing and rebuild each one as a complex sentence."],
+  ["30 sentence-combining exercises",60,"Join short sentences three different ways.","Take pairs of short sentences and join them with a conjunction, a relative clause and a participle. Check the punctuation every time."],
+  ["One Task 2 body paragraph with 5 complex sentences",30,"Use it in real writing.","Underline every complex sentence and double-check each verb tense."]
+]};
+courseDays["2026-12-10"]={main:"Grammar",focus:"Grammar + vocab · collocations & error clinic",target:"Your top 10 repeated mistakes fixed and 50 collocations learned",deep:[
+  ["Error clinic · your own writing",80,"Find and fix your repeated grammar mistakes.","Go through every essay and free-hand page so far. Put your 10 most repeated mistakes in the Error Log with the corrected sentence and the rule."],
+  ["50 academic collocations",60,"Education, environment, technology, health.","Learn them as chunks ('pose a threat', 'have a detrimental effect', 'bridge the gap') and write each one in your own sentence."],
+  ["Rewrite your weakest essay",40,"Use the fixed rules and new collocations.","Rewrite one old Task 2 essay with zero repeated errors and at least 8 new collocations."]
+]};
 
 function courseDay(d,i){
   const c=courseDays[d];
@@ -1088,8 +1169,9 @@ const testPlans={
 const reviseOrder=["Speaking","Writing","Reading","Listening","Grammar"];
 
 function revisionPair(module,n){
-  const pool=reviseOrder.filter(m=>m!==module);
-  return [pool[(n*2)%pool.length],pool[(n*2+1)%pool.length]];
+  /* Grammar is revised every single day; the second slot rotates */
+  const pool=reviseOrder.filter(m=>m!==module&&m!=="Grammar");
+  return ["Grammar",pool[n%pool.length]];
 }
 
 function testDay(d,i,n){
@@ -1107,27 +1189,35 @@ function testDay(d,i,n){
       ...steps.map((x,k)=>task(d+"-test"+k,"evening",module,x[0],x[1],x[2],x[3],"high")),
       task(d+"-revise","evening","Review","Revise hand notes · "+pair.join(" + "),180-used,
         "Re-read and practise from two other modules.",
-        "Revise your hand notes for "+pair[0]+" and "+pair[1]+". Re-do 2–3 items you got wrong before, and test yourself on the key rules without looking.",
+        "This week's grammar: "+weekFocus(d).grammar+". Do 20 exercises on it, then revise your "+pair[1]+" hand notes. Re-do 2–3 items you got wrong before and test yourself on the key rules without looking.",
         "high"),
+      ...(GOV_HOLIDAYS[d]?[
+        task(d+"-hol0","evening","Grammar",GOV_HOLIDAYS[d]+" · deep grammar clinic",60,
+          "Holiday = same 5-hour routine.",
+          "Fix the 10 most repeated items in your Error Log: rewrite each wrong sentence correctly from memory, then write 2 new sentences per rule.",
+          "high"),
+        task(d+"-hol1","evening","Writing","Task 2 essay (40 min) + self-check",60,
+          "Write, then check grammar and vocabulary.",
+          "Write one full Task 2 essay by hand in 40 minutes. Spend 20 minutes checking only grammar and vocabulary against this week's focus.",
+          "high")
+      ]:[]),
       ...eveningTail(d,i)
     ]
   };
 }
 
 const mockDays={
-  "2026-11-21":{title:"Full IELTS mock · online",where:"Online (Puro Puri or your booked online mock)."},
-  "2026-11-28":{title:"Full IELTS mock · exam centre",where:"At the exam centre. Reach early with your ID, pencils and water — treat it exactly like 30 January."}
 };
 
 /* Two full mocks every week: Friday 7:00–12:00 and Saturday 6:00–11:00 */
 (()=>{
-  const d=new Date("2026-12-04T00:00:00Z");
+  const d=new Date("2026-12-11T00:00:00Z");
   let n=1;
   while(d<=new Date("2027-01-23T00:00:00Z")){
     const key=d.toISOString().slice(0,10);
     const fri=d.getUTCDay()===5;
     if(fri||d.getUTCDay()===6){
-      mockDays[key]={title:"Full IELTS mock #"+(n++)+" · "+(fri?"Fri 7:00–12:00":"Sat 6:00–11:00"),where:"At home with a full Cambridge or Puro Puri test. Phone away, exam timing. After the test: mark it, put every grammar and vocabulary mistake in the Error Log, then do one deep grammar lesson."};
+      mockDays[key]={title:"Full IELTS mock #"+(n++)+" · "+(fri?"Friday":"Saturday"),where:"At home with a full Cambridge or Puro Puri test. Phone away, exam timing. After the test: mark it, put every grammar and vocabulary mistake in the Error Log, then do one deep grammar lesson."};
     }
     d.setUTCDate(d.getUTCDate()+1);
   }
@@ -1136,22 +1226,33 @@ const mockDays={
 
 function mockDay(d,i){
   const m=mockDays[d];
+  const sat=utcDay(d)===6;
+  const wf=weekFocus(d);
+  const mock=task(d+"-mock","evening","Mock",m.title+" · 8:00–11:00",180,
+    "Listening 30 · Reading 60 · Writing 60 · Speaking 15 · transfer.",
+    m.where+"\n\n8:00–11:00 AM: Listening, Reading and Writing in exam order with real timing and no breaks, then a recorded 11–14 minute Speaking test. Do not check answers until the end.",
+    "high");
+  const gram=task(d+"-gram","evening","Grammar","Deep lesson · "+wf.grammar,45,
+    "This week's grammar topic: theory, then 30 exercises.",
+    "Topic: "+wf.grammar+".\n\nRead the rule and hand-write it with 3 examples. Do 30 exercises. Then write 5 sentences about this week's vocab topic ("+wf.vocab+") using the structure.",
+    "high");
+  const warm=task(d+"-warm","evening","Vocabulary","Warm-up · flashcards + water",15,
+    "Get your brain in English before 8:00.","Review 30 starred words aloud, set up your desk, phone in another room.","normal");
+  const score=task(d+"-score","evening","Review","Mark the mock + Error Log",60,
+    "Save scores, log every grammar and vocab mistake.",
+    "Enter Listening and Reading raw scores and your estimated Writing and Speaking bands in Score history. Copy every grammar and vocabulary mistake into the Error Log with the correct version.",
+    "high");
+  const fix=task(d+"-fix","evening","Review","Fix yesterday's mock mistakes",60,
+    "Rewrite every Error Log item from Friday's mock.",
+    "Go through Friday's Error Log entries. Rewrite each wrong sentence correctly from memory and re-do the Reading/Listening questions you missed.",
+    "high");
   return{
     date:d,phase:phaseFor(d),main:"Mock",focus:m.title,
-    secondary:"Listening → Reading → Writing → Speaking",
-    target:"Complete the full test without pausing and record the scores",type:"mock",
-    tasks:[
-      ...morningHabits(d,i),
-      task(d+"-mock","daytime","Mock",m.title,180,
-        "Listening 30 · Reading 60 · Writing 60 · Speaking 15.",
-        m.where+"\n\nDo all four modules in exam order with real timing and no breaks between L, R and W. Do not check answers until the end.",
-        "high"),
-      task(d+"-score","evening","Review","Record scores + first look at mistakes",60,
-        "Save the result in Score history.",
-        "Enter Listening and Reading raw scores and your estimated Writing and Speaking bands. Write down your first impressions: which section felt hardest and why. Keep the full analysis for tomorrow.",
-        "high"),
-      ...eveningTail(d,i)
-    ]
+    secondary:"Full mock 8:00–11:00 · L → R → W → S",
+    target:"Complete the full test without pausing and log every mistake",type:"mock",
+    tasks:sat
+      ? [...morningHabits(d,i),gram,fix,warm,mock,{...score,stay:true},...eveningTail(d,i)]
+      : [...morningHabits(d,i),gram,warm,mock,score,...eveningTail(d,i)]
   };
 }
 
@@ -1203,7 +1304,7 @@ function lightDay(d,i,final=false){
   };
 }
 
-const analysisDays=new Set(["2026-11-22","2026-11-29","2026-12-06","2026-12-13","2026-12-20","2026-12-27","2027-01-03","2027-01-10","2027-01-17","2027-01-25"]);
+const analysisDays=new Set(["2026-12-13","2026-12-20","2026-12-27","2027-01-03","2027-01-10","2027-01-17","2027-01-25"]);
 
 let testCount=0;
 
@@ -1217,7 +1318,23 @@ const plan=Array.from({length:PLAN_DAYS},(_,i)=>{
   if(d==="2027-01-29") return lightDay(d,i,true);
 
   return testDay(d,i,testCount++);
+}).map(day=>{
+  if(!isHoliday(day.date)||day.type==="light") return day;
+  const keep=new Set(["-hand","-recap"]);
+  day.tasks=day.tasks.map(t=>
+    t.block==="evening"&&!t.stay&&![...keep].some(k=>t.id.endsWith(k)) ? {...t,block:"daytime"} : t
+  ).filter(t=>!(day.type==="mock"&&t.id.endsWith("-listen")));
+  return day;
 });
+
+/* Day 1 starts tonight at 8:50 PM: course videos only, everything else optional */
+const KICKOFF={date:"2026-11-28",start:20*60+50};
+plan[0].tasks=plan[0].tasks.map(t=>
+  t.id.includes("-deep") ? {...t,block:"daytime"} : {...t,optional:true}
+);
+
+/* Fri 7:00, Sat 6:00, government holidays 7:00 (minutes from midnight) */
+const deepStart=d=>d===KICKOFF.date ? KICKOFF.start : utcDay(d)===6 ? 360 : isHoliday(d) ? 420 : null;
 
 function rawBand(raw,kind){
   const n=Number(raw);
@@ -1294,7 +1411,7 @@ function resourcesFor(day){
     ];
   }
 
-  if(day.date<"2026-11-14" && ["Speaking","Writing","Reading"].includes(main)){
+  if(day.date<"2026-12-06" && ["Speaking","Writing","Reading"].includes(main)){
     return[
       ["10MS IELTS Course · "+main,resourceLinks[main.toLowerCase()]],
       ["Complete IELTS Package · Drive",resourceLinks.completePackage],
@@ -1347,7 +1464,8 @@ function renderTask(t,start){
     ? " · moved to "+moved[t.id].target
     : "";
 
-  const time=start!==undefined ? clock(start)+"–"+clock(start+t.duration) :
+  const time=typeof start==="string" ? start :
+    start!==undefined ? clock(start)+"–"+clock(start+t.duration) :
     isHoliday(plan[selected].date) ? "Daytime" : "Commute";
 
   return `
@@ -1756,20 +1874,25 @@ function renderDay(){
   $("sumTarget").textContent=resolve(day.target);
   $("sumPhase").textContent=day.phase.n+" · "+day.phase.name;
 
-  $("morningTime").textContent="6:00–7:30 AM";
+  const ds=deepStart(day.date);
+  $("morningTime").textContent=ds!==null ? "Any time today" : "6:00–7:30 AM";
   $("eveningTime").textContent="6:00–10:00 PM";
   $("morningMin").textContent=minutes(morning)+" / 90 min";
   $("eveningMin").textContent=minutes(evening)+" / 240 min";
 
-  $("morningTasks").innerHTML=renderBlock(morning,BLOCKS.morning.start);
+  $("morningTasks").innerHTML=ds!==null ? morning.map(t=>renderTask(t,"Any time")).join("") : renderBlock(morning,BLOCKS.morning.start);
   $("eveningTasks").innerHTML=renderBlock(evening,BLOCKS.evening.start);
   $("goBlock").hidden=!daytime.length;
   $("daytimeLabel").textContent=
-    utcDay(day.date)===5 ? "Friday deep block · 7:00 AM–12:00 PM" :
-    utcDay(day.date)===6 ? "Saturday deep block · 6:00–11:00 AM" :
-    GOV_HOLIDAYS[day.date] ? GOV_HOLIDAYS[day.date]+" holiday · same 5-hour routine" :
+    day.date===KICKOFF.date ? "🚀 Day 1 · the journey starts tonight · 8:50 PM" :
+    utcDay(day.date)===5 ? (day.type==="mock"?"Friday deep block · 7:00 AM–12:00 PM · full mock 8:00–11:00":"Friday deep block · 7:00 AM–12:00 PM") :
+    utcDay(day.date)===6 ? (day.type==="mock"?"Saturday deep block · 6:00–11:00 AM · full mock 8:00–11:00":"Saturday deep block · 6:00–11:00 AM") :
+    GOV_HOLIDAYS[day.date] ? GOV_HOLIDAYS[day.date]+" · holiday deep block · 7:00 AM–12:00 PM" :
     "On the go · office journey";
-  $("daytimeTasks").innerHTML=daytime.map(t=>renderTask(t)).join("");
+  $("daytimeTasks").innerHTML=ds!==null
+    ? renderBlock(daytime.filter(t=>!t.id.endsWith("-listen")),ds)+daytime.filter(t=>t.id.endsWith("-listen")).map(t=>renderTask(t,"Any time")).join("")
+    : daytime.map(t=>renderTask(t)).join("");
+  $("goBlock").classList.toggle("deep-block",ds!==null);
 
   $("resources").innerHTML=resourcesFor(day)
     .map(x=>`<a href="${x[1]}" target="_blank" rel="noopener noreferrer">${safe(x[0])}<span>↗</span></a>`)
@@ -1788,8 +1911,16 @@ function renderDay(){
 
   renderRing();
 
+  const nowPhase=today<START ? 0 : plan[todayIndex()].phase.n;
   document.querySelectorAll("#phaseGrid [data-phase]").forEach(c=>{
-    c.classList.toggle("current",Number(c.dataset.phase)===plan[todayIndex()].phase.n);
+    const n=Number(c.dataset.phase);
+    const idx=plan.map((p,i)=>p.phase.n===n?i:-1).filter(i=>i>=0);
+    const pct=idx.length ? Math.round(idx.filter(i=>dayComplete(i)).length/idx.length*100) : 0;
+    c.classList.toggle("current",n===nowPhase);
+    c.classList.toggle("past",n<nowPhase);
+    c.style.setProperty("--pp",pct+"%");
+    const label=c.querySelector(".phase-pct");
+    if(label) label.textContent=pct+"% done · "+idx.length+" days";
   });
 
   $("prev").disabled=selected===0;
@@ -1859,6 +1990,9 @@ function renderProgress(){
 
   const left=Math.round((new Date(EXAM+"T00:00:00Z")-new Date(today+"T00:00:00Z"))/86400000);
   $("countdown").textContent=Math.max(0,left);
+  const totalDays=Math.round((new Date(EXAM+"T00:00:00Z")-new Date(START+"T00:00:00Z"))/86400000);
+  $("journeyRing").style.setProperty("--j",Math.min(100,Math.max(0,(totalDays-left)/totalDays*100)).toFixed(1));
+  $("journeyDay").textContent="Day "+Math.min(totalDays,Math.max(1,totalDays-left+1))+" of "+totalDays;
   $("countdownText").textContent=
     left>1 ? "days until your IELTS exam · 30 Jan" :
     left===1 ? "day to go — rest well tonight" :

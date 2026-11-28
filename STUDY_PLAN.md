@@ -7,59 +7,60 @@
 
 ## ⏰ Routines
 
-### Friday (7:00–12:00) · Saturday (6:00–11:00) · Government holidays (same 5-hour block)
-| Time | What |
-|---|---|
-| 0:00–0:15 | Vocab warm-up: review flashcards |
-| 0:15–3:00 | **Full mock test** (Listening 30m → Reading 60m → Writing 60m, timed, no breaks) |
-| 3:00–3:15 | Break |
-| 3:15–4:15 | **Mock review:** mark it, then copy every grammar and vocab mistake into the Error Log |
-| 4:15–5:00 | **Deep lesson:** this week's grammar topic (theory, then 30+ exercises) |
+### Friday (7:00–12:00) · Saturday (6:00–11:00) · Government holidays (7:00–12:00)
+| Friday | Saturday | What |
+|---|---|---|
+| 7:00–7:45 | 6:00–6:45 | **Deep grammar lesson** (this week's topic: theory, then 30 exercises) |
+| — | 6:45–7:45 | Fix Friday's mock mistakes from the Error Log |
+| 7:45–8:00 | 7:45–8:00 | Warm-up: flashcards and water, phone in another room |
+| **8:00–11:00** | **8:00–11:00** | **Full mock test:** Listening → Reading → Writing → Speaking |
+| 11:00–12:00 | Evening | Mark the mock, then put every grammar and vocab mistake in the Error Log |
 
-On Saturday, also do a 15-minute recorded Speaking test (Part 1/2/3) after the mock.
-
-### Every other day (~1.5 hours, time to be confirmed)
-| Block | What |
-|---|---|
-| 20 min | **Vocab:** 15 new words (learned as collocations with your own example sentence) + spaced review |
-| 30 min | **Grammar:** this week's topic, with exercises |
-| 40 min | **Skill rotation:** Sun Listening · Mon Reading · Tue Writing Task 1 · Wed Writing Task 2 · Thu Speaking |
+### Sunday to Thursday
+Morning 6:00–7:30: 50 words, a 15-minute speaking video and 30 minutes of reading · 20 minutes of listening on the commute · Evening 6:00–10:00: deep block, **grammar every day**, 1 page of free-hand writing, recap.
 
 ---
 
 ## 🗓️ Bangladesh government holidays in this period
 | Date | Holiday | Plan |
 |---|---|---|
-| Wed 16 Dec 2026 | Victory Day | 5-hour deep day: grammar error clinic + 2 Writing Task 2 essays |
+| Wed 16 Dec 2026 | Victory Day | 5-hour deep block: Writing test + grammar clinic + Task 2 essay |
 | Fri 25 Dec 2026 | Christmas | Already a Friday, so the normal mock day |
-| Sun 24 Jan 2027 | Shab-e-Barat | **Final full mock** (the last one before the exam) |
+| Sun 24 Jan 2027 | Shab-e-Barat | **Final full mock** (8:00–11:00) |
 
 ---
 
-## 📚 Week by week (weeks run Sunday to Saturday; Fri + Sat = 2 mocks)
+## 🛣️ Phases (gradual build-up)
+| # | Phase | Dates | What |
+|---|---|---|---|
+| 1 | **Finish the course** | **28 Nov (tonight 8:50 PM) → 5 Dec** | Speaking 2 days → Writing 4 → Reading 2 → diagnostic on 5 Dec |
+| 2 | Grammar + vocab sprint | 6 → 10 Dec | Grammar course, sentence structure, collocations, error clinic |
+| 3 | Tests + 2 mocks a week | 11 Dec → 2 Jan | 1 test daily + grammar every day · mocks every Fri & Sat |
+| 4 | Band 7 push | 3 → 27 Jan | Advanced grammar + topic vocab · mocks Fri & Sat · final mock 24 Jan |
+| 5 | Light & ready | 28 → 29 Jan | Error Log only · rest · exam kit · **EXAM Sat 30 Jan** |
 
-| Week | Dates | Grammar (deep lesson) | Vocabulary topic | Mocks |
-|---|---|---|---|---|
-| 0 | Sat 28 Nov | Kick-off: set up your flashcard deck, Error Log and Score Tracker | — | — |
-| 1 | 29 Nov–5 Dec | Tenses (present perfect vs past simple), subject–verb agreement, articles | Education + Academic Word List (AWL) 1–2 | #1 diagnostic, #2 |
-| 2 | 6–12 Dec | Sentence types: simple/compound/complex, conjunctions, run-ons and comma splices | Environment + collocations | #3, #4 |
-| 3 | 13–19 Dec | Relative and noun clauses (Victory Day = error clinic) | Technology + paraphrasing | #5, #6 |
-| 4 | 20–26 Dec | Conditionals (0–3, mixed), modals for hedging | Health + Task 1 trend words | #7, #8 |
-| 5 | 27 Dec–2 Jan | Passive voice, nominalisation, reporting verbs | Work & economy + AWL 3–4 | #9, #10 |
-| 6 | 3–9 Jan | Comparatives, data language for Task 1 (rise, proportion, approximately) | Society, crime, government | #11, #12 |
-| 7 | 10–16 Jan | Participle clauses, inversion, cleft sentences (band 7 range) | Globalisation, culture, media | #13, #14 |
-| 8 | 17–23 Jan | Cohesion: linking words, referencing, avoiding overuse | Cities, transport, travel | #15, #16 |
-| 9 | 24–30 Jan | **Taper:** revise the Error Log only | Review the whole deck | #17 on 24 Jan · light Fri 29 Jan · **EXAM Sat 30 Jan** |
+## 📚 Weekly grammar + vocabulary focus
+| Week | Dates | Grammar | Vocabulary |
+|---|---|---|---|
+| 1 | 28 Nov–5 Dec | Tenses, subject–verb agreement, articles | Education |
+| 2 | 6–12 Dec | Grammar course + sentence structure | Environment |
+| 3 | 13–19 Dec | Relative & noun clauses | Technology |
+| 4 | 20–26 Dec | Conditionals & modals for hedging | Health + Task 1 trends |
+| 5 | 27 Dec–2 Jan | Passive, nominalisation, reporting verbs | Work & economy |
+| 6 | 3–9 Jan | Comparatives & Task 1 data language | Society, crime, government |
+| 7 | 10–16 Jan | Participle clauses, inversion, cleft sentences | Globalisation, culture, media |
+| 8 | 17–23 Jan | Cohesion: linking & referencing | Cities, transport, travel |
+| 9 | 24–30 Jan | Error Log revision only | Review the whole notebook |
 
-**Totals:** 17 full mocks · ~900 words · 8 grammar units
+**Totals:** 15 full mocks (every Fri & Sat from 11 Dec, plus 24 Jan) · 50 words a day · grammar every day
 
 ---
 
 ## 📈 Mock Score Tracker
 | # | Date | L | R | W | S | Overall | Top 3 mistakes |
 |---|---|---|---|---|---|---|---|
-| 1 | 4 Dec | | | | | | |
-| 2 | 5 Dec | | | | | | |
+| 1 | 11 Dec | | | | | | |
+| 2 | 12 Dec | | | | | | |
 
 ## ❌ Error Log (the most valuable page in this plan)
 | Date | My sentence | Correct sentence | Rule |
@@ -70,7 +71,7 @@ On Saturday, also do a 15-minute recorded Speaking test (Part 1/2/3) after the m
 
 ## 🔥 Consistency rules
 1. **Never skip twice in a row.** A bad day is allowed; two bad days start a bad habit.
-2. **15 words every day, no exceptions.** Even on your worst day, do the vocab.
+2. **50 words every day, no exceptions.** Even on your worst day, do the vocab.
 3. **Every mistake goes into the Error Log.** Band 7 comes from fixing your own repeated errors.
 4. **Write by hand under real exam timing.**
 5. **Sleep before the Friday and Saturday mocks.** The 6:00 start is part of the training.

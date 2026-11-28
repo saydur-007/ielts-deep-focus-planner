@@ -1,6 +1,6 @@
 # IELTS Deep Focus Planner
 
-A responsive, single-page IELTS study planner for a **Band 7.0** target with a grammar and vocabulary focus. It provides a deep-focus schedule from **2 November 2026 to 29 January 2027**, ahead of the **30 January 2027** exam, with two full mock tests every week, with task tracking, diagnostic priorities, practice-score history, an IELTS error log, calendar navigation, offline storage, JSON backups, and optional Firebase synchronization across browsers and devices.
+A responsive, single-page IELTS study planner for a **Band 7.0** target with a grammar and vocabulary focus. It provides a deep-focus schedule from **28 November 2026 to 29 January 2027**, ahead of the **30 January 2027** exam, with two full mock tests every week, with task tracking, diagnostic priorities, practice-score history, an IELTS error log, calendar navigation, offline storage, JSON backups, and optional Firebase synchronization across browsers and devices.
 
 
 
@@ -41,17 +41,17 @@ No package installation or build step is required.
 | --- | --- | --- |
 | Morning | 6:00–7:30 AM (90 minutes) | 50 LanGeek words, 15-minute video recording, 30-minute book reading |
 | On the go | Office journey | 20-minute listening |
-| Friday deep block | 7:00 AM–12:00 PM | Full mock test, scoring, Error Log, deep grammar lesson |
-| Saturday deep block | 6:00–11:00 AM | Full mock test, scoring, Error Log, deep grammar lesson |
+| Friday deep block | 7:00 AM–12:00 PM | Grammar lesson, **full mock 8:00–11:00**, marking + Error Log |
+| Saturday deep block | 6:00–11:00 AM | Grammar lesson, fix Friday's mistakes, **full mock 8:00–11:00** |
 | Government holidays | Same 5-hour routine | Victory Day 16 Dec · Christmas 25 Dec · Shab-e-Barat 24 Jan (final mock) |
 | Evening | 6:00–10:00 PM (240 minutes) | One 3-hour deep block on a single area, 1 page free-hand writing, note recap |
 
 | Dates | Phase |
 | --- | --- |
-| 2–10 Nov | Finish the 10MS course: Speaking (2 days) → Writing (4 days) → Reading (3 days) |
-| 11–13 Nov | Complete English Grammar Course |
-| 14–28 Nov | One timed module test daily plus mixed revision; full mocks on 21 Nov (online) and 28 Nov (exam centre) |
-| 29 Nov–27 Jan | Band 7 push: grammar + vocabulary focus, daily tests, 2 full mocks every Friday and Saturday from 4 Dec, final mock on 24 Jan, Sunday analysis days |
+| 28 Nov–5 Dec | Finish the 10MS course: Speaking (2 days) → Writing (4 days) → Reading (2 days) + diagnostic |
+| 6–10 Dec | Grammar + vocabulary sprint: grammar course, sentence structure, collocations, error clinic |
+| 11 Dec–2 Jan | One timed test daily + grammar every day; full mocks every Friday and Saturday |
+| 3–27 Jan | Band 7 push: advanced grammar and topic vocabulary; mocks every Fri/Sat; final mock on 24 Jan |
 | 28–29 Jan | Light review and exam preparation |
 
 The week-by-week grammar and vocabulary plan is in [STUDY_PLAN.md](STUDY_PLAN.md).
