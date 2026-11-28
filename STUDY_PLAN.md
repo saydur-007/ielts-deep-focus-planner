@@ -7,14 +7,12 @@
 
 ## ⏰ Routines
 
-### Friday (7:00–12:00) · Saturday (6:00–11:00) · Government holidays (7:00–12:00)
-| Friday | Saturday | What |
-|---|---|---|
-| 7:00–7:45 | 6:00–6:45 | **Deep grammar lesson** (this week's topic: theory, then 30 exercises) |
-| — | 6:45–7:45 | Fix Friday's mock mistakes from the Error Log |
-| 7:45–8:00 | 7:45–8:00 | Warm-up: flashcards and water, phone in another room |
-| **8:00–11:00** | **8:00–11:00** | **Full mock test:** Listening → Reading → Writing → Speaking |
-| 11:00–12:00 | Evening | Mark the mock, then put every grammar and vocab mistake in the Error Log |
+### Friday · Saturday · Government holidays
+| Time | What |
+|---|---|
+| 6:00–7:30 AM | **Morning session** (same as every day): Reading → Word meanings → Speaking |
+| **8:00–11:00 AM** | **Full mock test:** Listening → Reading → Writing → Speaking |
+| **6:00–10:00 PM** | **Evening session:** mark the mock + Error Log, fix today's mistakes, deep grammar lesson, new words from the mock, recap |
 
 ### Sunday to Thursday
 These are office days.
@@ -32,11 +30,11 @@ These are office days.
 ## 🗓️ Bangladesh government holidays in this period
 | Date | Holiday | Plan |
 |---|---|---|
-| Wed 16 Dec 2026 | Victory Day | 5-hour deep block: Writing test + grammar clinic + Task 2 essay |
+| Wed 16 Dec 2026 | Victory Day | Holiday routine: morning session, mock 8:00–11:00, evening session |
 | Fri 25 Dec 2026 | Christmas | Already a Friday, so the normal mock day |
-| Sun 24 Jan 2027 | Shab-e-Barat | **Final full mock** (8:00–11:00) |
+| Sun 24 Jan 2027 | Shab-e-Barat | Holiday routine: **final full mock** 8:00–11:00 |
 
-## 🏫 Real mock tests at the exam centre (7:00 AM–4:00 PM)
+## 🏫 Real mock tests at the exam centre (5:00–8:00 PM)
 | Date | What | Register by |
 |---|---|---|
 | **Mon 21 Dec 2026** | Real mock #1: treat it exactly like exam day | Fri 18 Dec |
@@ -44,7 +42,7 @@ These are office days.
 
 Registration form: https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_H4ZHZxBcbyH-UcKeQ8QIvtrN9AQ/viewform
 
-On these days the whole day is the mock. In the evening, only record your scores. The next day (Tuesday) is a full analysis day.
+On these days: morning session as usual, 30 minutes of listening practice, then the real mock from 5:00 to 8:00 PM. **No evening session.** The next day (Tuesday) is a full analysis day.
 
 ---
 
@@ -70,7 +68,7 @@ On these days the whole day is the mock. In the evening, only record your scores
 | 8 | 17–23 Jan | Cohesion: linking & referencing | Cities, transport, travel |
 | 9 | 24–30 Jan | Error Log revision only | Review the whole notebook |
 
-**Totals:** 18 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, plus 2 real exam-centre mocks on Mon 21 Dec and Mon 11 Jan, plus 24 Jan) · 30 min of word meanings a day · grammar every day
+**Totals:** 19 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, Victory Day 16 Dec, plus 2 real exam-centre mocks on Mon 21 Dec and Mon 11 Jan, plus 24 Jan) · 30 min of word meanings a day · grammar every day
 
 ---
 
@@ -92,4 +90,4 @@ On these days the whole day is the mock. In the evening, only record your scores
 2. **Word meanings every day, no exceptions.** Even on your worst day, do the vocab.
 3. **Every mistake goes into the Error Log.** Band 7 comes from fixing your own repeated errors.
 4. **Write by hand under real exam timing.**
-5. **Sleep before the Friday and Saturday mocks.** The 6:00 start is part of the training.
+5. **Sleep before the Friday and Saturday mocks.** The morning session starts at 6:00 and the mock at 8:00.

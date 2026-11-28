@@ -41,9 +41,8 @@ No package installation or build step is required.
 | --- | --- | --- |
 | Morning (Sun–Thu) | 6:00–7:30 AM (90 minutes) | Reading 30 min → word meanings 30 min → speaking 30 min |
 | On the go | Office journey | 20-minute listening |
-| Friday deep block | 7:00 AM–12:00 PM | Grammar lesson, **full mock 8:00–11:00**, marking + Error Log |
-| Saturday deep block | 6:00–11:00 AM | Grammar lesson, fix Friday's mistakes, **full mock 8:00–11:00** |
-| Government holidays | Same 5-hour routine | Victory Day 16 Dec · Christmas 25 Dec · Shab-e-Barat 24 Jan (final mock) |
+| Fri / Sat / holidays | 6:00–7:30 AM · 8:00–11:00 AM · 6:00–10:00 PM | Morning session · **full mock** · evening session (marking, fixing, grammar, new words) |
+| Government holidays | Same as Fri/Sat | Victory Day 16 Dec · Christmas 25 Dec · Shab-e-Barat 24 Jan (final mock) |
 | Evening (Sun–Thu) | 6:00–10:00 PM (240 minutes) | One deep topic (max two: topic + grammar), 15-minute recap · Monday: 1-hour YouTube strategy session |
 
 | Dates | Phase |
@@ -54,7 +53,7 @@ No package installation or build step is required.
 | 3–27 Jan | Band 7 push: advanced grammar and topic vocabulary; mocks every Fri/Sat; final mock on 24 Jan |
 | 28–29 Jan | Light review and exam preparation |
 
-Real mock tests at the exam centre (7:00 AM–4:00 PM): **Monday 21 December 2026** and **Monday 11 January 2027** (register via the Google Form 3 days before). Emoji: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT).
+Real mock tests at the exam centre (7:00 AM–4:00 PM): **Monday 21 December 2026** and **Monday 11 January 2027**, 5:00–8:00 PM, no evening session that day (register via the Google Form 3 days before). Emoji: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT).
 
 The week-by-week grammar and vocabulary plan is in [STUDY_PLAN.md](STUDY_PLAN.md).
 

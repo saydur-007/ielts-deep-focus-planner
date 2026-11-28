@@ -165,6 +165,10 @@ h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 .mw-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
 .mw-head h3{margin:4px 0 0;font-size:20px}
 .mw-count{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:99px;white-space:nowrap}
+.mock-box{margin-top:14px;border-radius:16px;padding:18px 20px 8px;background:#fff;border:1px solid #fde68a;box-shadow:inset 4px 0 0 #f59e0b}
+.mock-box .eyebrow{color:#b45309}
+.mock-box .mw-count{color:#b45309;background:#fffbeb}
+.mock-box .task-main b{font-size:16px}
 .routine-box{margin-top:14px;border:1px solid var(--line);background:var(--soft);border-radius:18px;padding:14px 18px 4px}
 .routine-box .mw-head h3{font-size:15px}
 .routine-box .mw-count{color:var(--muted);background:#fff;border:1px solid var(--line)}
@@ -452,6 +456,14 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
     <div id="routineTasks"></div>
   </section>
 
+  <section class="mock-box" id="mockBox">
+    <div class="mw-head">
+      <div><p class="eyebrow"><img class="emo" src="assets/emoji/target.png" alt=""><span id="mockLabel">Mock test</span></p><h3>8:00 – 11:00 AM</h3></div>
+      <span class="mw-count" id="mockCount"></span>
+    </div>
+    <div id="mockTasks"></div>
+  </section>
+
   <section class="main-work">
     <div class="mw-head">
       <div><p class="eyebrow"><img class="emo" src="assets/emoji/star.png" alt=""><span id="mainLabel">Deep session</span></p><h3 id="mainTime"></h3></div>
@@ -545,7 +557,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
         <li><strong>21 Nov</strong> — full online mock</li>
         <li><strong>28 Nov</strong> — full mock at exam centre</li>
         <li><strong>5 Dec</strong> — diagnostic mock · then <strong>every Fri &amp; Sat from 11 Dec</strong>, 8:00–11:00 AM</li>
-        <li><strong>Mon 21 Dec &amp; Mon 11 Jan</strong> — <img class="emo" src="assets/emoji/school.png" alt=""> real mock at the exam centre, 7:00 AM–4:00 PM · <a href="https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_H4ZHZxBcbyH-UcKeQ8QIvtrN9AQ/viewform" target="_blank" rel="noopener noreferrer">register here</a> 3 days before</li>
+        <li><strong>Mon 21 Dec &amp; Mon 11 Jan</strong> — <img class="emo" src="assets/emoji/school.png" alt=""> real mock at the exam centre, 5:00–8:00 PM · <a href="https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_H4ZHZxBcbyH-UcKeQ8QIvtrN9AQ/viewform" target="_blank" rel="noopener noreferrer">register here</a> 3 days before</li>
         <li><strong>24 Jan</strong> — final mock (Shab-e-Barat holiday)</li>
       </ul>
       <div class="form-actions">
@@ -613,7 +625,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
       <div>
         <h3>From 11 Dec: test + grammar every day</h3>
-        <p>Every weekday: one timed module test, a deep mistake analysis, 20 exercises on the week's grammar topic, and revision of one more module. Fridays (7:00–12:00) and Saturdays (6:00–11:00) have a full mock from 8:00 to 11:00, plus a deep grammar lesson and marking.</p>
+        <p>Every weekday: one timed module test, a deep mistake analysis, 20 exercises on the week's grammar topic, and revision of one more module. Fridays, Saturdays and holidays: morning session 6:00–7:30, full mock 8:00–11:00, then the evening session 6:00–10:00 (marking, fixing mistakes, grammar, new words).</p>
 
         <h3>Mocks</h3>
         <p>Do each mock in exam order without pausing. Sunday is a full analysis day: classify every lost mark from both weekend mocks and add it to the Error Log.</p>
@@ -1361,67 +1373,63 @@ const mockDays={
     }
     d.setUTCDate(d.getUTCDate()+1);
   }
-  /* Real mock tests at the exam centre (whole day 7:00 AM–4:00 PM) */
-  mockDays["2026-12-21"]={centre:true,title:"Real mock test #1 · exam centre",where:"At the exam centre. Leave home by 7:00 AM with your NID/passport, pencils, eraser and a clear water bottle. Treat it exactly like 30 January: same breakfast, same timing, no phone."};
-  mockDays["2027-01-11"]={centre:true,title:"Real mock test #2 · exam centre",where:"Your second and last real mock at the exam centre. Leave home by 7:00 AM with your NID/passport, pencils, eraser and water. Use everything you fixed since 21 December."};
+  /* Real mock tests at the exam centre (5:00–8:00 PM) */
+  mockDays["2026-12-21"]={centre:true,title:"Real mock test #1 · exam centre",where:"At the exam centre, 5:00–8:00 PM. Arrive by 4:30 PM with your NID/passport, pencils, eraser and a clear water bottle. Treat it exactly like 30 January."};
+  mockDays["2027-01-11"]={centre:true,title:"Real mock test #2 · exam centre",where:"Your second and last real mock at the exam centre, 5:00–8:00 PM. Arrive by 4:30 PM with your NID/passport, pencils, eraser and water. Use everything you fixed since 21 December."};
+  mockDays["2026-12-16"]={title:"Full IELTS mock · Victory Day",where:"Holiday = same routine as Friday/Saturday. At home with a full Cambridge or Puro Puri test, phone away, exam timing."};
   mockDays["2026-12-05"].where+=" This is your diagnostic: enter the scores in the Diagnostic panel to set Priority 1–3.";
   mockDays["2027-01-24"]={title:"Final full IELTS mock · Shab-e-Barat holiday",where:"Your last full dress rehearsal before 30 January. Same 5-hour routine: full test, scoring, Error Log."};
 })();
 
 function mockDay(d,i){
   const m=mockDays[d];
+  const wf=weekFocus(d);
   if(m.centre){
     return{
       date:d,phase:phaseFor(d),main:"Mock",focus:m.title,
-      secondary:"Exam centre · 7:00 AM–4:00 PM",
+      secondary:"Exam centre · 5:00–8:00 PM",
       target:"Sit it exactly like exam day and save all four scores",type:"mock",centre:true,
       tasks:[
-        ...morningHabits(d,i).map(t=>({...t,optional:true})),
-        task(d+"-centre","daytime","Mock",m.title+" · 7:00 AM–4:00 PM",540,
-          "Travel, Listening → Reading → Writing → Speaking, travel home.",
-          m.where+"\n\nBring: ID, admit/booking confirmation, pencils, eraser, water. Arrive early, follow the invigilator, and do not check answers between sections.",
+        ...morningHabits(d,i),
+        task(d+"-listen","daytime","Listening","Listening practice · 30 min",30,
+          "One section under exam timing, then check with the transcript.",
+          "Do one IELTS Listening section under exam timing and check every answer with the transcript. Keep it light — the real mock is this evening.",
           "high"),
-        {...task(d+"-score","evening","Review","Record scores + first impressions",30,
-          "Save what you know; the full analysis is tomorrow.",
-          "Enter the scores (or your best estimates until results arrive) in Score history. Write down which section felt hardest and why. Rest well — tomorrow is the full analysis day.",
-          "high"),stay:true},
-        ...eveningTail(d,i,true).map(t=>({...t,optional:true}))
+        task(d+"-centre","evening","Mock",m.title+" · 5:00–8:00 PM",180,
+          "At the exam centre · no evening session today.",
+          m.where+"\n\nBring: ID, booking confirmation, pencils, eraser and water. Arrive early, follow the invigilator, and do not check answers between sections. No evening session today — the full analysis is tomorrow.",
+          "high")
       ]
     };
   }
-  const sat=utcDay(d)===6;
-  const wf=weekFocus(d);
-  const mock=task(d+"-mock","evening","Mock",m.title+" · 8:00–11:00",180,
-    "Listening 30 · Reading 60 · Writing 60 · Speaking 15 · transfer.",
-    m.where+"\n\n8:00–11:00 AM: Listening, Reading and Writing in exam order with real timing and no breaks, then a recorded 11–14 minute Speaking test. Do not check answers until the end.",
-    "high");
-  const gram=task(d+"-gram","evening","Grammar","Deep lesson · "+wf.grammar,45,
-    "This week's grammar topic: theory, then 30 exercises.",
-    "Topic: "+wf.grammar+".\n\nRead the rule and hand-write it with 3 examples. Do 30 exercises. Then write 5 sentences about this week's vocab topic ("+wf.vocab+") using the structure.",
-    "high");
-  const warm=task(d+"-warm","evening","Vocabulary","Warm-up · flashcards + water",15,
-    "Get your brain in English before 8:00.","Review 30 starred words aloud, set up your desk, phone in another room.","normal");
-  const score=task(d+"-score","evening","Review","Mark the mock + Error Log",60,
-    "Save scores, log every grammar and vocab mistake.",
-    "Enter Listening and Reading raw scores and your estimated Writing and Speaking bands in Score history. Copy every grammar and vocabulary mistake into the Error Log with the correct version.",
-    "high");
-  const prevMock=!!mockDays[dateAt(i-1)];
-  const fix=prevMock
-    ? task(d+"-fix","evening","Review","Fix yesterday's mock mistakes",60,
-        "Rewrite every Error Log item from Friday's mock.",
-        "Go through Friday's Error Log entries. Rewrite each wrong sentence correctly from memory and re-do the Reading/Listening questions you missed.",
-        "high")
-    : task(d+"-fix","evening","Review","Error Log review · this week's tests",60,
-        "Rewrite this week's Writing and Reading mistakes.",
-        "Go through the Error Log entries from this week's Writing test and Reading test. Rewrite each wrong sentence correctly from memory.",
-        "high");
   return{
     date:d,phase:phaseFor(d),main:"Mock",focus:m.title,
-    secondary:"Full mock 8:00–11:00 · L → R → W → S",
+    secondary:"Full mock 8:00–11:00 AM · L → R → W → S",
     target:"Complete the full test without pausing and log every mistake",type:"mock",
-    tasks:sat
-      ? [...morningHabits(d,i),gram,fix,warm,mock,{...score,stay:true},...eveningTail(d,i,true)]
-      : [...morningHabits(d,i),gram,warm,mock,score,...eveningTail(d,i,true)]
+    tasks:[
+      ...morningHabits(d,i),
+      task(d+"-mock","daytime","Mock",m.title,180,
+        "Listening 30 · Reading 60 · Writing 60 · Speaking 15 · transfer.",
+        m.where+"\n\n8:00–11:00 AM: Listening, Reading and Writing in exam order with real timing and no breaks, then a recorded 11–14 minute Speaking test. Do not check answers until the evening.",
+        "high"),
+      task(d+"-score","evening","Review","Mark the mock + Error Log",60,
+        "Save scores, log every grammar and vocab mistake.",
+        "Enter Listening and Reading raw scores and your estimated Writing and Speaking bands in Score history. Copy every grammar and vocabulary mistake into the Error Log with the correct version.",
+        "high"),
+      task(d+"-fix","evening","Review","Fix today's mistakes",60,
+        "Rewrite every wrong sentence, redo missed questions.",
+        "Rewrite each wrong sentence correctly from memory. Re-do every Listening and Reading question you missed and find the exact evidence.",
+        "high"),
+      task(d+"-gram","evening","Grammar","Deep lesson · "+wf.grammar,60,
+        "This week's grammar topic: theory, then 30 exercises.",
+        "Topic: "+wf.grammar+".\n\nRead the rule and hand-write it with 3 examples. Do 30 exercises. Then write 5 sentences about this week's vocab topic ("+wf.vocab+") using the structure.",
+        "high"),
+      task(d+"-words","evening","Vocabulary","New words from the mock",30,
+        "Every unknown word from today's test.",
+        "List every word or phrase you didn't know in today's Listening and Reading. Write the meaning, part of speech and one sentence for each, and add them to tomorrow's word-meaning session.",
+        "high"),
+      ...eveningTail(d,i,true)
+    ]
   };
 }
 
@@ -1492,21 +1500,31 @@ const plan=Array.from({length:PLAN_DAYS},(_,i)=>{
 
   return testDay(d,i,testCount++);
 }).map(day=>{
-  if(!isHoliday(day.date)||day.type==="light") return day;
-  const keep=new Set(["-hand","-write","-recap"]);
-  day.tasks=day.tasks.map(t=>
-    t.block==="evening"&&!t.stay&&![...keep].some(k=>t.id.endsWith(k)) ? {...t,block:"daytime"} : t
-  ).filter(t=>!(day.type==="mock"&&t.id.endsWith("-listen")));
+  if(!isHoliday(day.date)||day.type!=="study") return day;
+  /* Holiday study day (e.g. Fri 4 Dec): fill the 8:00–11:00 block, the rest stays in the evening */
+  let used=0;
+  day.tasks=day.tasks.map(t=>{
+    if(t.block!=="evening"||/-(write|recap)$/.test(t.id)) return t;
+    if(used+t.duration<=180){used+=t.duration;return {...t,block:"daytime"};}
+    return t;
+  });
+  /* keep the evening session full with the same topic */
+  const evTotal=day.tasks.filter(t=>t.block==="evening").reduce((n,t)=>n+t.duration,0);
+  const gap=240-evTotal-15;
+  if(gap>=20&&practiceText[day.main]){
+    const at=day.tasks.findIndex(t=>/-(write|recap)$/.test(t.id));
+    day.tasks.splice(at<0?day.tasks.length:at,0,task(day.date+"-more","evening",day.main,...practiceItem(day.main,gap),"high"));
+  }
   return day;
 });
 
 /* Weekday evenings fill 6:00–10:00 PM: spare minutes go to the recap */
 plan.forEach(p=>{
-  if(isHoliday(p.date)||p.type==="light") return;
+  if(p.type==="light") return;
   const ev=p.tasks.filter(t=>t.block==="evening");
   const recap=ev.find(t=>t.id.endsWith("-recap"));
   const total=ev.reduce((n,t)=>n+t.duration,0);
-  if(recap&&total<240) recap.duration+=240-total;
+  if(recap&&total<240) recap.duration+=Math.min(15,240-total);
 });
 
 /* Day 1 starts tonight at 8:50 PM: course videos only, everything else optional */
@@ -1517,15 +1535,14 @@ const MOCK_FORM="https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_
 const REGISTER={"2026-12-18":"Mon 21 Dec","2027-01-08":"Mon 11 Jan"};
 plan.forEach(p=>{
   if(!REGISTER[p.date]) return;
-  p.tasks.unshift(task(p.date+"-register","morning","Mock","Register for the real mock · "+REGISTER[p.date],10,
+  const recap=p.tasks.find(t=>t.id.endsWith("-recap"));
+  if(recap) recap.duration=Math.max(15,recap.duration-10);
+  p.tasks.unshift(task(p.date+"-register","evening","Mock","Register for the real mock · "+REGISTER[p.date],10,
     "Open the Google Form in Today's links.",
-    "Fill in the registration form for the real mock test at the exam centre on "+REGISTER[p.date]+" (7:00 AM–4:00 PM). The form link is in Today's links.",
+    "Fill in the registration form for the real mock test at the exam centre on "+REGISTER[p.date]+" (5:00–8:00 PM). The form link is in Today's links.",
     "high"));
 });
-plan[0].tasks=plan[0].tasks.filter(t=>t.id.includes("-deep")).map(t=>({...t,block:"daytime"}));
-
-/* Fri 7:00, Sat 6:00, government holidays 7:00 (minutes from midnight) */
-const deepStart=d=>d===KICKOFF.date ? KICKOFF.start : mockDays[d]?.centre ? 420 : utcDay(d)===6 ? 360 : isHoliday(d) ? 420 : null;
+plan[0].tasks=plan[0].tasks.filter(t=>t.id.includes("-deep")).map(t=>({...t,block:"evening"}));
 
 function rawBand(raw,kind){
   const n=Number(raw);
@@ -2043,7 +2060,7 @@ function bindTasks(){
 
 const ROUTINE_RE=/-(vocab|video|book|listen|hand|write|recap|rest)$/;
 const ampm=m=>clock(m)+((m%1440)>=720?" PM":" AM");
-let currentLists={main:[],routine:[]};
+let currentLists={main:[],routine:[],mock:[]};
 
 function renderCounts(){
   const c=list=>{
@@ -2052,6 +2069,7 @@ function renderCounts(){
   };
   $("mainCount").textContent=c(currentLists.main);
   $("routineCount").textContent=c(currentLists.routine);
+  $("mockCount").textContent=c(currentLists.mock);
 }
 
 function renderBlock(tasks,start){
@@ -2081,48 +2099,41 @@ function renderDay(){
   $("focus").textContent=resolve(day.focus);
   $("topic").textContent=resolve(day.target);
 
-  const ds=deepStart(day.date);
+  const isKick=day.date===KICKOFF.date;
   const times={};
   const stamp=(list,start)=>{let at=start;list.forEach(t=>{times[t.id]=at;at+=t.duration;});};
-  if(ds!==null){
-    stamp(daytime.filter(t=>!t.id.endsWith("-listen")),ds);
-    morning.forEach(t=>times[t.id]="Any time");
-  }else{
-    stamp(morning,BLOCKS.morning.start);
-  }
-  stamp(evening,BLOCKS.evening.start);
-  daytime.filter(t=>t.id.endsWith("-listen")).forEach(t=>times[t.id]=ds!==null?"Any time":"Commute");
+  const blockList=daytime.filter(t=>!t.id.endsWith("-listen"));
+  stamp(morning,BLOCKS.morning.start);
+  stamp(blockList,480);
+  stamp(evening,isKick?21*60:day.centre?17*60:BLOCKS.evening.start);
+  daytime.filter(t=>t.id.endsWith("-listen")).forEach(t=>times[t.id]=isHoliday(day.date)||day.centre?"Any time":"Commute");
 
   const MORNING_RE=/-(vocab|video|book|listen)$/;
-  const mainList=all.filter(t=>!MORNING_RE.test(t.id));
   const routineList=all.filter(t=>MORNING_RE.test(t.id));
-  const nums=mainList.map(t=>times[t.id]).filter(x=>typeof x==="number");
-  const rangeList=(ds!==null?mainList.filter(t=>t.block==="daytime"):mainList.filter(t=>t.block==="evening")).filter(t=>typeof times[t.id]==="number");
-  nums.splice(0,nums.length,...rangeList.map(t=>times[t.id]));
-  const mainEnd=Math.max(...rangeList.map(t=>times[t.id]+t.duration));
+  const mockList=blockList;
+  const mainList=evening.filter(t=>!MORNING_RE.test(t.id));
 
+  $("routineLabel").textContent="Morning session";
+  $("routineTitle").textContent="6:00 – 7:30 AM";
+  $("mockLabel").textContent=(day.type==="mock"?"Mock test":"Deep block")+(GOV_HOLIDAYS[day.date]?" · "+GOV_HOLIDAYS[day.date]:"");
   $("mainLabel").textContent=
-    day.date===KICKOFF.date ? "Deep work · tonight" :
-    day.centre ? "Deep work · exam centre" :
-    ds!==null ? "Deep work · morning block" : "Evening session · deep work";
-  $("routineLabel").textContent=ds!==null ? "Quick tasks" : "Morning session";
-  $("routineTitle").textContent=ds!==null ? "Any time today" : "6:00 – 7:30 AM";
-  /* weekdays: morning first, evening second · Fri/Sat/holidays: deep block first */
-  const mwEl=document.querySelector(".main-work"), rbEl=document.querySelector(".routine-box");
-  if(ds!==null) mwEl.after(rbEl); else mwEl.before(rbEl);
+    isKick ? "Deep work · tonight" :
+    day.centre ? "Real mock · exam centre" : "Evening session · deep work";
   const emo=n=>'<img class="emo" src="assets/emoji/'+n+'.png" alt="">';
+  const evNums=mainList.map(t=>times[t.id]).filter(x=>typeof x==="number");
   $("mainTime").innerHTML=
-    day.date===KICKOFF.date ? emo("rocket")+" Day 1 · tonight 9:00–10:00 PM" :
-    ds===null && day.type!=="light" ? "6:00 – 10:00 PM" :
-    nums.length ? ampm(Math.min(...nums))+" – "+ampm(mainEnd)+
-      (day.centre ? " · "+emo("school")+" real mock at the exam centre" : day.type==="mock" ? " · full mock 8:00–11:00 AM" : GOV_HOLIDAYS[day.date] ? " · "+GOV_HOLIDAYS[day.date] : "") :
-    "Today";
+    isKick ? emo("rocket")+" 9:00 – 10:00 PM" :
+    day.centre ? emo("school")+" 5:00 – 8:00 PM" :
+    day.type!=="light" ? "6:00 – 10:00 PM" :
+    evNums.length ? ampm(Math.min(...evNums))+" – "+ampm(Math.max(...mainList.map(t=>times[t.id]+t.duration))) : "Evening";
+
+  $("routineTasks").innerHTML=routineList.map(t=>renderTask(t,times[t.id])).join("");
+  $("mockTasks").innerHTML=mockList.map(t=>renderTask(t,times[t.id])).join("");
   $("mainTasks").innerHTML=mainList.map(t=>renderTask(t,times[t.id])).join("");
-  $("routineTasks").innerHTML=routineList.length
-    ? routineList.map(t=>renderTask(t,times[t.id])).join("")
-    : '<p class="routine-empty">Nothing else today — just the main work.</p>';
   $("routineTasks").closest(".routine-box").hidden=!routineList.length;
-  currentLists={main:mainList,routine:routineList};
+  $("mockBox").hidden=!mockList.length;
+  $("mainTasks").closest(".main-work").hidden=!mainList.length;
+  currentLists={main:mainList,routine:routineList,mock:mockList};
   renderCounts();
 
   $("resources").innerHTML=resourcesFor(day)
