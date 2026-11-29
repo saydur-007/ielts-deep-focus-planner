@@ -68,6 +68,23 @@ On these days: morning session as usual, 30 minutes of listening practice, then 
 | 8 | 17–23 Jan | Cohesion: linking & referencing | Cities, transport, travel |
 | 9 | 24–30 Jan | Error Log revision only | Review the whole notebook |
 
+## 🗣️ Weekly Speaking themes (morning 7:00–7:30)
+Sun, Tue, Thu: Part 1 · Mon, Wed: Part 2 cue card · Fri: Part 3 on that week's Part 2 topics · Sat: Part 1 + Part 2 mock with Claude in voice mode (save the feedback PDF). Each day also has one personal-fix reminder.
+
+| Week | Dates | Themes |
+|---|---|---|
+| 1 | 28 Nov–5 Dec | Weather / Shopping / Travel |
+| 2 | 6–12 Dec | Work / Technology / Hobbies |
+| 3 | 13–19 Dec | Food / Health / Sport |
+| 4 | 20–26 Dec | Hometown / Transport / Environment |
+| 5 | 27 Dec–2 Jan | Family / Friends / Festivals |
+| 6 | 3–9 Jan | Education / Books / Learning |
+| 7 | 10–16 Jan | Media / News / Advertising |
+| 8 | 17–23 Jan | Money / Jobs / Future plans |
+| 9 | 24–30 Jan | Final mixed revision |
+
+Reading follows the same 7 topics every week: Sun Environment · Mon Health & Science · Tue Cambridge IELTS · Wed Technology · Thu History & Culture · Fri Cambridge IELTS (T/F/NG) · Sat Review. All prompt text is in `MORNING_PROMPTS` in `index.html`.
+
 **Totals:** 19 full mocks (diagnostic 5 Dec, every Fri & Sat from 11 Dec, Victory Day 16 Dec, plus 2 real exam-centre mocks on Mon 21 Dec and Mon 11 Jan, plus 24 Jan) · 30 min of word meanings a day · grammar every day
 
 ---

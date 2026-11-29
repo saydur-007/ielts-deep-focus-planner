@@ -1054,52 +1054,213 @@ const handTopics=[
   "Describe how you have prepared for IELTS and what you would tell a friend starting today."
 ];
 
-/* Short cue cards for the daily 15-minute video */
-const videoPrompts=[
-  "Describe a book you enjoyed reading",
-  "Describe a place in Bangladesh you like to visit",
-  "Describe a skill you learned recently",
-  "Describe a person who inspires you",
-  "Describe a memorable journey",
-  "Describe a piece of technology you use every day",
-  "Describe a time you helped someone",
-  "Describe your favourite festival",
-  "Describe a goal you want to achieve",
-  "Describe a teacher who influenced you",
-  "Describe a time you were very busy",
-  "Describe a website or app you use often",
-  "Describe a family celebration",
-  "Describe a difficult decision you made",
-  "Describe a park or garden you like",
-  "Describe a habit you want to change",
-  "Describe a time you learned something from a mistake",
-  "Describe an interesting conversation you had",
-  "Describe your ideal home",
-  "Describe a sport you enjoy watching",
-  "Describe a time you were proud of yourself",
-  "Describe a local market or shop",
-  "Describe a film that made you think",
-  "Describe a good piece of advice you received"
-];
+/* =========================================================
+   MORNING PROMPTS · edit text here, no logic below needs changing
+   reading:  one entry per weekday (0 = Sun … 6 = Sat), same every week
+   speaking: one entry per plan week (W1 28 Nov–5 Dec, then Sun–Sat weeks, W9 24–30 Jan)
+             p1 = Part 1 questions · p2 = cue card · p3 = discussion questions
+   fixes:    personal-fix reminders, one per day in rotation
+   ========================================================= */
+const MORNING_PROMPTS={
+  reading:[
+    {topic:"Environment",
+     prompt:"Read one article on mangroves or climate change (BBC Future / National Geographic). Skim 5 min, read 15 min, write 5 new words with spelling, then say a 3-sentence summary aloud.",
+     success:"5 words + summary spoken."},
+    {topic:"Health & Science",
+     prompt:"Read one article on sleep, food or the brain. Find 3 sentences that are paraphrased later in the text.",
+     success:"5 words + 3 paraphrases."},
+    {topic:"Cambridge IELTS",
+     prompt:"Do one reading passage in exactly 20 minutes. Check answers, then find where each wrong answer came from.",
+     success:"Score noted + every wrong answer explained."},
+    {topic:"Technology",
+     prompt:"Read one article on AI, automation or the internet. Find 3 groups of synonyms (e.g. big / large / significant).",
+     success:"5 words + 3 synonym groups."},
+    {topic:"History & Culture",
+     prompt:"Read one article on an old civilisation or the history of an invention. Write each paragraph's main idea in 3–5 words.",
+     success:"A heading for every paragraph."},
+    {topic:"Cambridge IELTS (T/F/NG)",
+     prompt:"Do one passage with True/False/Not Given in 20 minutes. For each Not Given, explain why it isn't False.",
+     success:"Score + T/F/NG reasons written."},
+    {topic:"Review",
+     prompt:"Re-read this week's new words, make one sentence with each, and mark the 5 hardest.",
+     success:"Every word used in a sentence."}
+  ],
+
+  /* How each speaking day works. {themes} etc. are filled in from the week below. */
+  speakingFormat:{
+    p1:{label:"Part 1",
+        how:"Answer each question in 2–3 sentences: Answer + Detail + Reason. Record yourself, listen back, then answer again.",
+        success:"All 3 questions answered with Answer + Detail + Reason."},
+    p2:{label:"Part 2",
+        how:"1 minute to make notes, then speak for 2 minutes without stopping. Record it and check you covered every point.",
+        success:"Spoke for 2 minutes and covered all 4 points."},
+    p3:{label:"Part 3",
+        how:"Discuss each question for 45–60 seconds: give your opinion, a reason, an example, and the other side.",
+        success:"Every question answered with opinion + reason + example."},
+    mock:{label:"Mock",
+        how:"Full Part 1 + Part 2 mock with Claude in voice mode. Ask Claude to act as the examiner, then ask for band feedback and save the feedback PDF.",
+        success:"Part 1 + Part 2 done and the feedback PDF saved."}
+  },
+
+  speaking:[
+    {themes:["Weather","Shopping","Travel"],
+     sun:["What's the weather usually like in your hometown?","Do you prefer hot weather or cold weather? Why?","Has the weather ever changed your plans?"],
+     mon:{card:"Describe a time when the weather affected your plans.",points:["when it was","what you had planned","what the weather was like","and explain how you felt about it"]},
+     tue:["Do you enjoy shopping? Why or why not?","Do you prefer shopping online or in shops?","What was the last thing you bought?"],
+     wed:{card:"Describe something you bought recently that you were happy with.",points:["what it was","where you bought it","why you bought it","and explain why you were happy with it"]},
+     thu:["Do you like travelling?","How do you usually travel long distances?","Where would you like to travel in the future?"],
+     fri:["How does the weather affect people's mood?","Is the weather in your country changing? Why?","Why do people buy things they don't really need?","Will online shopping replace shops in the future?"],
+     sat:{p1:["What kind of places do you like to visit?","Do you prefer to travel alone or with others?","What's your favourite season?"],
+          card:"Describe a memorable trip you took.",points:["where you went","who you went with","what you did there","and explain why it was memorable"]}},
+
+    {themes:["Work","Technology","Hobbies"],
+     sun:["Do you work or are you a student?","What do you like most about your job?","Would you like to change your job in the future?"],
+     mon:{card:"Describe a job you would like to do in the future.",points:["what the job is","what skills it needs","how you would get this job","and explain why you would like to do it"]},
+     tue:["How often do you use your phone?","Which app do you use most?","Has technology made your life easier?"],
+     wed:{card:"Describe a piece of technology you find useful.",points:["what it is","when you got it","how you use it","and explain why you find it useful"]},
+     thu:["What do you do in your free time?","Did you have a hobby as a child?","Do you think hobbies are important for adults?"],
+     fri:["Should people choose a job for money or for passion?","How will technology change the way people work?","Why do some older people find new technology difficult?","Is it good for children to have smartphones?"],
+     sat:{p1:["Do you prefer working in the morning or the evening?","What was the first phone you owned?","Do you spend more free time indoors or outdoors?"],
+          card:"Describe a hobby you would like to start.",points:["what it is","how you would learn it","what equipment you would need","and explain why you want to start it"]}},
+
+    {themes:["Food","Health","Sport"],
+     sun:["What's your favourite food?","Do you often cook at home?","Is there a food you didn't like as a child but like now?"],
+     mon:{card:"Describe a meal you enjoyed with other people.",points:["where it was","who you were with","what you ate","and explain why you enjoyed it"]},
+     tue:["What do you do to stay healthy?","Do you get enough sleep?","Is it easy to eat healthily in your country?"],
+     wed:{card:"Describe a healthy habit you have.",points:["what it is","when you started it","how it helps you","and explain why you keep doing it"]},
+     thu:["Do you like playing sports?","Which sport is most popular in your country?","Did you play sports at school?"],
+     fri:["How have people's eating habits changed in recent years?","Should fast food have a higher tax?","Who is responsible for people's health, the government or the individual?","Why is it hard for people to change bad habits?"],
+     sat:{p1:["Do you eat breakfast every day?","How often do you exercise?","Do you prefer watching sports or playing them?"],
+          card:"Describe a sports event you watched.",points:["what it was","where you watched it","who you watched it with","and explain how you felt about it"]}},
+
+    {themes:["Hometown","Transport","Environment"],
+     sun:["Where is your hometown?","What do you like most about it?","How has your hometown changed in recent years?"],
+     mon:{card:"Describe a place in your hometown that you like to visit.",points:["where it is","what it looks like","how often you go there","and explain why you like it"]},
+     tue:["How do you usually get to work?","Is public transport good in your city?","Do you prefer travelling by bus or by train?"],
+     wed:{card:"Describe a journey that took longer than you expected.",points:["where you were going","how you travelled","why it took so long","and explain how you felt about it"]},
+     thu:["Is pollution a problem where you live?","Do you recycle at home?","Do you like spending time in nature?"],
+     fri:["Why do so many young people move from villages to cities?","What makes a city a good place to live?","How can governments reduce traffic jams?","Should drivers pay to enter city centres?"],
+     sat:{p1:["Would you like to live in your hometown in the future?","What do you do while you travel?","Are there many parks near your home?"],
+          card:"Describe a natural place you visited.",points:["where it is","when you went there","what you did there","and explain why you liked it"]}},
+
+    {themes:["Family","Friends","Festivals"],
+     sun:["How many people are there in your family?","Who are you closest to in your family?","Do you spend a lot of time with your family?"],
+     mon:{card:"Describe a family member you admire.",points:["who this person is","what they do","how often you see them","and explain why you admire them"]},
+     tue:["Do you have many close friends?","How do you usually spend time with your friends?","Is it easy to make new friends as an adult?"],
+     wed:{card:"Describe a friend you have known for a long time.",points:["who this friend is","how you met","what you do together","and explain why your friendship has lasted"]},
+     thu:["What is the most important festival in your country?","How do you usually celebrate Eid?","Do you prefer big celebrations or quiet ones?"],
+     fri:["How have families in your country changed over the last 30 years?","Should grandparents help to raise children?","Are online friends real friends?","What makes a friendship last a long time?"],
+     sat:{p1:["Do you look like anyone in your family?","Where do you usually meet your friends?","What do you eat during festivals?"],
+          card:"Describe a festival you enjoyed.",points:["what the festival was","where you celebrated it","what you did","and explain why you enjoyed it"]}},
+
+    {themes:["Education","Books","Learning"],
+     sun:["What did you study at university or school?","Did you enjoy your school days?","Which subject was the hardest for you?"],
+     mon:{card:"Describe a teacher who influenced you.",points:["who the teacher was","what subject they taught","what they did","and explain how they influenced you"]},
+     tue:["Do you like reading?","What kind of books do you read?","Do you prefer paper books or e-books?"],
+     wed:{card:"Describe a book you enjoyed reading.",points:["what the book was","when you read it","what it was about","and explain why you enjoyed it"]},
+     thu:["Are you learning anything new at the moment?","Do you prefer learning alone or with other people?","Is it easier to learn as a child or as an adult?"],
+     fri:["Should university education be free for everyone?","What makes a good teacher?","Will e-books replace printed books?","Why do fewer young people read for pleasure today?"],
+     sat:{p1:["Would you like to study again in the future?","Did you read much as a child?","What's the best way to learn new words?"],
+          card:"Describe a skill you learned recently.",points:["what the skill is","how you learned it","how long it took","and explain why you learned it"]}},
+
+    {themes:["Media","News","Advertising"],
+     sun:["Do you watch much TV?","What kind of films do you like?","How much time do you spend on social media?"],
+     mon:{card:"Describe a film or TV programme you watched recently.",points:["what it was","when you watched it","what it was about","and explain whether you would recommend it"]},
+     tue:["How do you usually get the news?","Do you still read newspapers?","What kind of news interests you most?"],
+     wed:{card:"Describe a piece of news that surprised you.",points:["what the news was","how you heard about it","who was involved","and explain why it surprised you"]},
+     thu:["Do you notice many adverts in your daily life?","Have you ever bought something because of an advert?","Do you think there are too many adverts on TV?"],
+     fri:["Has social media changed the way people get news?","Should governments control fake news?","Do films have a strong influence on young people?","Can people trust the news they read online?"],
+     sat:{p1:["Do you prefer watching films at home or in the cinema?","Do you talk about the news with friends?","Do you like adverts that are funny?"],
+          card:"Describe an advertisement you remember well.",points:["what it advertised","where you saw it","what happened in it","and explain why you remember it"]}},
+
+    {themes:["Money","Jobs","Future plans"],
+     sun:["Do you usually save money?","What do you spend most of your money on?","Did you get pocket money as a child?"],
+     mon:{card:"Describe something expensive you saved money to buy.",points:["what it was","how long you saved","how you saved the money","and explain how you felt when you bought it"]},
+     tue:["What job did you want to do as a child?","Is it common to change jobs in your country?","Would you prefer to work in a team or alone?"],
+     wed:{card:"Describe a person you know who has an interesting job.",points:["who this person is","what their job is","how you know them","and explain why you think the job is interesting"]},
+     thu:["What are your plans for next year?","Would you like to live abroad one day?","Do you usually make plans or take things as they come?"],
+     fri:["Should children learn how to manage money at school?","Is it better to save money or enjoy it now?","Why are some jobs paid much more than others?","Will robots take many people's jobs in the future?"],
+     sat:{p1:["Do you prefer paying by cash or by card?","What do you like about your current job?","Where do you see yourself in five years?"],
+          card:"Describe a goal you want to achieve in the future.",points:["what the goal is","when you decided on it","what you are doing to achieve it","and explain why it is important to you"]}},
+
+    {themes:["Final mixed revision"],
+     sun:["What do you like about your hometown?","What do you do in your free time?","How do you usually get to work?"],
+     mon:{card:"Describe a person who inspires you.",points:["who this person is","how you know them","what they have done","and explain why they inspire you"]},
+     tue:["What's the weather like today?","What's your favourite food?","Which app do you use most?"],
+     wed:{card:"Describe a memorable day in your life.",points:["when it was","where you were","what happened","and explain why it was memorable"]},
+     thu:["Do you prefer reading books or watching films?","How do you usually spend time with friends?","Where would you like to travel next?"],
+     fri:["Is technology making people less social?","Should university education be free?","How can cities be made greener?","Is it better to save money or enjoy it now?"],
+     sat:{p1:["Do you work or are you a student?","Do you like your hometown?","What do you usually do at the weekend?"],
+          card:"Describe something you did that made you proud.",points:["what you did","when you did it","who you were with","and explain why you felt proud"]}}
+  ],
+
+  fixes:[
+    "“it gives” not “it give”: add -s after he / she / it.",
+    "Use the past tense for past events (went, bought, was).",
+    "Use he / she correctly: check who you are talking about.",
+    "Add the plural -s (two friends, many books).",
+    "Don't repeat the question: start your answer directly.",
+    "Fewer “uh”: pause silently or use “Well, …”"
+  ],
+
+  lightNote:"Light day: go slowly and keep it relaxed. Revise, don't push."
+};
+
+/* Plan week 1–9 for a date: W1 = 28 Nov–5 Dec, then Sun–Sat weeks */
+function planWeek(d){
+  if(d<="2026-12-05") return 1;
+  const days=Math.floor((new Date(d+"T00:00:00Z")-new Date("2026-12-06T00:00:00Z"))/86400000);
+  return Math.min(MORNING_PROMPTS.speaking.length,2+Math.floor(days/7));
+}
+
+function morningPrompts(d,i){
+  const P=MORNING_PROMPTS,wd=utcDay(d),wk=planWeek(d);
+  const w=P.speaking[wk-1],F=P.speakingFormat;
+  const fix="Personal fix today: "+P.fixes[i%P.fixes.length];
+  const qs=list=>list.map((q,n)=>(n+1)+". "+q).join("\n");
+  const card=c=>c.card+"\nYou should say:\n"+c.points.map(p=>"• "+p).join("\n");
+  const theme=n=>w.themes[Math.min(n,w.themes.length-1)];
+  const day=["sun","mon","tue","wed","thu","fri","sat"][wd];
+  let kind,topic,body;
+  if(day==="sat"){kind="mock";topic="Part 1 + Part 2 mock";body="Part 1\n"+qs(w.sat.p1)+"\n\nPart 2\n"+card(w.sat);}
+  else if(day==="fri"){kind="p3";topic=w.themes.length>1?theme(0)+" & "+theme(1):theme(0);body=qs(w.fri);}
+  else if(day==="mon"||day==="wed"){kind="p2";topic=theme(day==="mon"?0:1);body=card(w[day]);}
+  else{kind="p1";topic=theme({sun:0,tue:1,thu:2}[day]);body=qs(w[day]);}
+  const f=F[kind];
+  const label=kind==="mock"?topic:f.label+": "+topic;
+  return{
+    reading:P.reading[wd],
+    speaking:{
+      title:label,
+      short:"Week "+wk+" · "+w.themes.join(" / "),
+      prompt:"Week "+wk+" · "+w.themes.join(" / ")+"\n\n"+body+"\n\n"+f.how+"\n\n"+fix,
+      success:f.success
+    }
+  };
+}
 
 function morningHabits(d,i,light=false){
-  const prompt=videoPrompts[i%videoPrompts.length];
+  const mp=morningPrompts(d,i);
+  const rd=mp.reading,sp=mp.speaking;
   const topic=weekFocus(d).vocab;
+  const lightNote=light?"\n\n"+MORNING_PROMPTS.lightNote:"";
+  const reading=task(d+"-book","morning","Reading","Reading · 30 min — "+rd.topic,30,
+    rd.topic,rd.prompt+lightNote,"high");
+  reading.prompt=rd.prompt+lightNote;
+  reading.success=rd.success;
+  const speaking=task(d+"-video","morning","Speaking","Speaking · 30 min — "+sp.title,30,
+    sp.short,sp.prompt+lightNote,"high");
+  speaking.prompt=sp.prompt+lightNote;
+  speaking.success=sp.success;
   return[
-    task(d+"-book","morning","Reading","Reading · 30 min",30,
-      light?"Light reading only — something you enjoy.":"Read an English book or long article.",
-      "Read for 25 minutes without a dictionary to build speed. In the last 5 minutes, underline 5 useful phrases and add them to your vocabulary notebook.",
-      "high"),
+    reading,
     task(d+"-vocab","morning","Vocabulary",light?"Word meanings · review only":"Word meanings · 30 min",30,
       light?"Revise your starred words — no new words.":"Topic: "+topic+" · memorise meanings by hand.",
       light
         ?"Read through your notebook and say your starred words aloud with their meanings."
         :"First 10 minutes: test yourself on yesterday's words (cover the meaning, say it aloud). Next 20 minutes: learn new words on this week's topic ("+topic+") — meaning, part of speech, one collocation and a short sentence, written by hand.",
       "high"),
-    task(d+"-video","morning","Speaking","Speaking · 30 min",30,
-      "Cue card: "+prompt+".",
-      "Prompt: "+prompt+". 1 minute to plan, then record 2 minutes without stopping. Listen back, note one fluency fix and one grammar fix, then record again using 3 of today's new words. Use the rest of the time for Part 1 questions on the same topic.",
-      "high")
+    speaking
   ];
 }
 
@@ -2053,7 +2214,9 @@ function bindTasks(){
   document.querySelectorAll("[data-info]").forEach(b=>{
     b.onclick=()=>{
       const t=tasksFor(selected).find(x=>x.id===b.dataset.info);
-      if(t) showModal(resolve(t.title),resolve(t.detail)+"\n\nSuccess: "+resolve(t.short));
+      if(t) showModal(resolve(t.title),t.prompt
+        ? "Prompt\n"+t.prompt+"\n\nSuccess\n"+t.success
+        : resolve(t.detail)+"\n\nSuccess: "+resolve(t.short));
     };
   });
 }
