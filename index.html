@@ -187,7 +187,7 @@ h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0}
 
 .task-wrap{border-top:1px solid var(--line);padding:12px 0}
 .task-wrap:first-child{border-top:0}
-.task-row{display:grid;grid-template-columns:20px 96px 1fr 30px;gap:10px;align-items:start}
+.task-row{display:grid;grid-template-columns:20px 96px 1fr 30px 30px;gap:10px;align-items:start}
 .task-row input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent);cursor:pointer}
 .task-time{font-size:12px;font-weight:700;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
 .task-main,.info-btn{border:0;background:none;color:var(--ink);cursor:pointer;text-align:left;padding:0;min-width:0}
@@ -367,12 +367,106 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   .head h2{font-size:24px}
   .day-ring{width:60px;height:60px}
   .day-ring span{width:46px;height:46px;font-size:13px}
-  .task-row{grid-template-columns:20px 1fr 30px}
+  .task-row{grid-template-columns:20px 1fr 30px 30px}
   .task-time{grid-column:2;padding:0}
   .task-main{grid-column:2}
   .info-btn{grid-column:3;grid-row:1}
+  .focus-btn{grid-column:4;grid-row:1}
   .score-summary{grid-template-columns:1fr}
   .completion{flex-direction:column}
+}
+/* ===== Focus + reminders layer ===== */
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.top-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.top-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#remindToggle[aria-pressed="false"]{border-color:#fca5a5;color:var(--red)}
+
+.alerts{display:grid;gap:10px;margin-bottom:14px}
+.alerts:empty{display:none}
+.alert{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:16px;padding:14px 18px;border:1px solid;font-size:14px;line-height:1.45}
+.alert b{display:block;font-size:15px}
+.alert .alert-actions{display:flex;gap:6px;flex-wrap:wrap}
+.alert.red{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d;box-shadow:inset 5px 0 0 var(--red)}
+.alert.amber{background:#fffbeb;border-color:#fcd34d;color:#78350f;box-shadow:inset 5px 0 0 #f59e0b}
+.alert.blue{background:var(--accent-soft);border-color:#c7d2fe;color:#312e81;box-shadow:inset 5px 0 0 var(--accent)}
+.alert.red.pulse{animation:alertPulse 2.4s ease-in-out infinite}
+@keyframes alertPulse{50%{box-shadow:inset 5px 0 0 var(--red),0 0 0 4px #fecaca}}
+
+.now-bar{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;
+  background:var(--ink);color:#fff;border-radius:var(--radius);padding:20px 24px;box-shadow:0 14px 34px #0f172a2e}
+.now-bar .eyebrow{color:#a5b4fc}
+.now-bar.is-now .eyebrow::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:8px;vertical-align:1px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.now-main{min-width:0;flex:1 1 320px}
+.now-bar h2{margin:6px 0 4px;font-size:clamp(20px,2.4vw,26px);line-height:1.2}
+.now-sub{margin:0;color:#cbd5e1;font-size:14px;line-height:1.5}
+.now-progress{height:6px;background:#ffffff26;border-radius:99px;margin-top:12px;overflow:hidden}
+.now-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#818cf8,#4ade80);transition:width .6s}
+.now-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.now-clock{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.now-clock small{display:block;font-size:12px;font-weight:600;color:#cbd5e1;text-align:right;letter-spacing:0}
+.now-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.now-bar .btn{background:#ffffff14;border-color:#ffffff33;color:#fff}
+.now-bar .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
+.now-bar.done-day{background:linear-gradient(135deg,#065f46,#047857)}
+.now-bar.late{background:linear-gradient(135deg,#7f1d1d,#b91c1c)}
+
+.task-wrap.is-now{background:#eef2ff;border-radius:12px;margin:0 -10px;padding-left:10px;padding-right:10px;box-shadow:inset 4px 0 0 var(--accent)}
+.task-wrap.is-now .task-time::after{content:"NOW";display:block;margin-top:4px;font-size:10px;font-weight:800;color:#fff;background:var(--accent);border-radius:99px;padding:2px 7px;width:max-content}
+.task-wrap.is-late .task-time{color:var(--red)}
+.task-wrap.is-late .task-time::after{content:"LATE";display:block;margin-top:4px;font-size:10px;font-weight:800;color:var(--red);border:1px solid #fca5a5;border-radius:99px;padding:1px 6px;width:max-content}
+.focus-btn{color:var(--accent);border-color:#c7d2fe;font-size:11px}
+.focus-btn:hover{background:var(--accent);color:#fff}
+
+/* Focus layout: only today's plan */
+.calm-more{display:none}
+body.calm .left-col,body.calm .right-col{display:none}
+body.calm .top3{grid-template-columns:minmax(0,900px);justify-content:center}
+body.calm .shell>:not(.top3):not(.calm-more){display:none}
+body.calm .calm-more{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:22px auto 0;color:var(--muted);font-size:13px}
+body.calm .resources,body.calm .review,body.calm .day-actions{opacity:.9}
+
+/* Full-screen focus timer */
+.focus-mode{position:fixed;inset:0;z-index:90;background:radial-gradient(80% 70% at 50% 0%,#1e1b4b,#0f172a 70%);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
+.focus-mode[hidden]{display:none}
+.fm-inner{width:min(640px,100%);text-align:center}
+.fm-top{display:flex;gap:10px;justify-content:center;align-items:center;color:#a5b4fc;font-size:13px;font-weight:700}
+.focus-mode h2{font-size:clamp(24px,4vw,36px);margin:14px 0 6px;line-height:1.2}
+.fm-short{color:#cbd5e1;margin:0 auto;max-width:520px;line-height:1.6}
+.fm-ring{--f:0;width:min(280px,70vw);aspect-ratio:1;border-radius:50%;margin:28px auto;display:grid;place-items:center;
+  background:conic-gradient(#818cf8 calc(var(--f)*1%),#ffffff1a 0);position:relative}
+.fm-ring::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#0f172a}
+.fm-ring>div{position:relative}
+.fm-ring strong{display:block;font-size:clamp(48px,9vw,72px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.fm-ring small{color:#a5b4fc;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.focus-mode.finished .fm-ring{background:conic-gradient(#4ade80 100%,#0000 0);animation:alertPulseDark 1.6s infinite}
+@keyframes alertPulseDark{50%{box-shadow:0 0 0 14px #4ade8033}}
+.focus-mode.paused .fm-ring strong{opacity:.5}
+.fm-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.focus-mode .btn{background:#ffffff14;border-color:#ffffff33;color:#fff;padding:12px 20px;font-size:15px}
+.focus-mode .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
+.fm-how{margin:22px auto 0;max-width:560px;text-align:left;background:#ffffff0d;border-radius:14px;padding:12px 16px}
+.fm-how summary{cursor:pointer;font-weight:700;color:#e0e7ff}
+.fm-how div{white-space:pre-wrap;color:#cbd5e1;line-height:1.6;margin-top:8px;font-size:14px}
+.fm-next{color:#94a3b8;font-size:13px;margin:18px 0 0}
+.fm-exit{margin-top:18px;background:none;border:0;color:#94a3b8;cursor:pointer;font-weight:700;text-decoration:underline}
+
+/* Pop-up reminders inside the page */
+.toasts{position:fixed;right:18px;bottom:18px;z-index:120;display:grid;gap:10px;width:min(380px,calc(100vw - 36px))}
+.toast{background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 20px 50px #0f172a59;display:grid;grid-template-columns:1fr auto;gap:4px 12px;animation:toastIn .3s ease}
+.toast.strong{background:linear-gradient(135deg,#4f46e5,#7c3aed)}
+.toast b{font-size:15px}
+.toast p{grid-column:1;margin:0;color:#e2e8f0;font-size:13px;line-height:1.45}
+.toast button{grid-row:1/3;grid-column:2;align-self:start;background:#ffffff26;border:0;color:#fff;border-radius:99px;width:28px;height:28px;cursor:pointer}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.alert.red.pulse,.now-bar.is-now .eyebrow::before,.focus-mode.finished .fm-ring,.toast{animation:none}}
+@media(max-width:600px){
+  .top{flex-wrap:wrap}
+  .top-actions .exam{display:none}
+  .top-btn span{display:none}
+  .now-side{align-items:flex-start;width:100%}
+  .now-actions{justify-content:flex-start}
+  .now-clock small{text-align:left}
 }
 </style>
 </head>
@@ -408,7 +502,12 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 
 <header class="top">
   <div class="brand"><b>IELTS</b> Deep Focus</div>
-  <div class="exam"><strong>Exam · Sat 30 Jan 2027</strong> · Target Band 7</div>
+  <div class="top-actions">
+    <div class="exam"><strong>Exam · Sat 30 Jan 2027</strong> · Target Band 7</div>
+    <button class="top-btn" id="remindToggle" type="button" aria-pressed="false" title="Notifications and sound when each session and task starts">🔔 <span>Reminders off</span></button>
+    <button class="top-btn" id="soundToggle" type="button" aria-pressed="true" title="Chime with reminders and when the focus timer ends">🔊</button>
+    <button class="top-btn" id="calmToggle" type="button" aria-pressed="true" title="Show only today's plan">🎯 <span>Focus layout</span></button>
+  </div>
 </header>
 
 <main class="shell">
@@ -421,7 +520,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   <div>
     <div class="hero-pills">
       <span class="pill pill-glow"><img class="emo" src="assets/emoji/target.png" alt=""> Target · Band 7.0</span>
-      <span class="pill">7 Dec → 30 Jan</span>
+      <span class="pill">19 Dec → 30 Jan</span>
       <span class="pill">Grammar + Vocabulary first</span>
     </div>
     <h1><span class="serif">Your</span> <span class="grad">Deep Focus</span> Plan</h1>
@@ -432,6 +531,21 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 </section>
 </aside>
 <div class="mid-col">
+<div class="alerts" id="alerts" aria-live="polite"></div>
+
+<section class="now-bar" id="nowBar" aria-live="polite">
+  <div class="now-main">
+    <p class="eyebrow" id="nowLabel">Now</p>
+    <h2 id="nowTitle">—</h2>
+    <p class="now-sub" id="nowSub"></p>
+    <div class="now-progress" id="nowProgress" hidden><i id="nowProgressBar"></i></div>
+  </div>
+  <div class="now-side">
+    <strong class="now-clock" id="nowClock"></strong>
+    <div class="now-actions" id="nowActions"></div>
+  </div>
+</section>
+
 <nav class="nav" aria-label="Daily plan navigation">
   <div class="nav-side"><button id="prev">← Prev</button></div>
   <div><small id="dayNo"></small><b id="dateTitle"></b></div>
@@ -531,16 +645,16 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
       <ul>
         <li>Speaking — done ✓</li>
         <li>Writing Task 1 — done ✓</li>
-        <li>Writing Task 2 — 7–9 Dec</li>
-        <li>Academic Reading, 23 videos — 10, 14, 15 and 17 Dec</li>
+        <li>Writing Task 2 — 19–20 Dec</li>
+        <li>Academic Reading, 23 videos — 21–24 Dec</li>
       </ul>
       <a class="btn primary" href="https://app.10minuteschool.com/skills/courses/learn/ielts-course/overview" target="_blank" rel="noopener noreferrer">Open IELTS course ↗</a>
     </article>
 
     <article class="library-card">
-      <span class="resource-label">Grammar + vocab sprint · 23–30 Dec</span>
+      <span class="resource-label">Grammar + vocab sprint · 26–29 Dec</span>
       <h3>Complete English Grammar Course</h3>
-      <p>Three days to finish the course, then sentence structure, collocations and an error clinic.</p>
+      <p>Two days to finish the course (26–27 Dec), then sentence structure, collocations and an error clinic (28–29 Dec).</p>
       <ul>
         <li>Tense, verbs, modals, agreement</li>
         <li>Articles, prepositions, conditionals</li>
@@ -554,8 +668,8 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
       <h3>Daily tests + 2 mocks every week</h3>
       <p>Timed module tests on regular practice days, plus two full mocks each Friday and Saturday.</p>
       <ul>
-        <li><strong>Fri 11 Dec</strong> — diagnostic mock · then <strong>every Fri &amp; Sat</strong>, 8:00–11:00 AM</li>
-        <li><strong>Mon 21 Dec &amp; Mon 11 Jan</strong> — <img class="emo" src="assets/emoji/school.png" alt=""> real mock at the exam centre, 5:00–8:00 PM · <a href="https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_H4ZHZxBcbyH-UcKeQ8QIvtrN9AQ/viewform" target="_blank" rel="noopener noreferrer">register here</a> 3 days before</li>
+        <li><strong>Fri 25 Dec</strong> — diagnostic mock · then <strong>every Fri &amp; Sat</strong> from 2 Jan, 8:00–11:00 AM</li>
+        <li><strong>Thu 31 Dec &amp; Mon 11 Jan</strong> — <img class="emo" src="assets/emoji/school.png" alt=""> real mock at the exam centre, 5:00–8:00 PM · <a href="https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_H4ZHZxBcbyH-UcKeQ8QIvtrN9AQ/viewform" target="_blank" rel="noopener noreferrer">register here</a> 3 days before</li>
         <li><strong>24 Jan</strong> — final mock (Shab-e-Barat holiday)</li>
       </ul>
       <div class="form-actions">
@@ -603,9 +717,9 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   <p class="eyebrow">Roadmap to 30 January</p>
 
   <div class="phase-grid" id="phaseGrid">
-    <div class="phase-card" data-phase="1"><span class="phase-no">1</span><b>Finish the course</b><small><strong>7–17 Dec</strong><br>Task 2 (7–9 Dec) · Reading, 23 videos (10, 14, 15 and 17 Dec) · diagnostic mock (11 Dec)</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
-    <div class="phase-card" data-phase="2"><span class="phase-no">2</span><b>Grammar + vocab sprint</b><small><strong>18–30 Dec</strong><br>Grammar sprint on 23, 24 and 28–30 Dec · regular mocks and reviews</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
-    <div class="phase-card" data-phase="3"><span class="phase-no">3</span><b>Tests + 2 mocks a week</b><small><strong>31 Dec – 2 Jan</strong><br>Timed module practice + grammar · Friday and Saturday mocks (8–11 AM)</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="1"><span class="phase-no">1</span><b>Finish the course</b><small><strong>19–24 Dec</strong><br>Task 2 (19–20 Dec) · Reading, 23 videos (21–24 Dec)</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="2"><span class="phase-no">2</span><b>Grammar + vocab sprint</b><small><strong>25–30 Dec</strong><br>Diagnostic mock 25 Dec · grammar sprint 26–29 Dec · test day 30 Dec</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
+    <div class="phase-card" data-phase="3"><span class="phase-no">3</span><b>Real mock #1</b><small><strong>31 Dec – 2 Jan</strong><br><img class="emo" src="assets/emoji/school.png" alt=""> <b>real mock Thu 31 Dec</b> · full analysis 1 Jan · mock Sat 2 Jan</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
     <div class="phase-card" data-phase="4"><span class="phase-no">4</span><b>Band 7 push</b><small><strong>3 – 27 Jan</strong><br>Advanced grammar · topic vocab · <img class="emo" src="assets/emoji/school.png" alt=""> <b>real mock Mon 11 Jan</b> · final mock 24 Jan</small><i class="phase-bar"></i><span class="phase-pct"></span></div>
     <div class="phase-card" data-phase="5"><span class="phase-no">5</span><b>Light &amp; ready</b><small><strong>28 – 29 Jan</strong><br>Error Log only · rest · exam kit · 30 Jan exam <img class="emo" src="assets/emoji/chequered_flag.png" alt=""></small><i class="phase-bar"></i><span class="phase-pct"></span></div>
   </div>
@@ -618,7 +732,7 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
         <p><b>Sun–Thu 6:00–7:30 AM:</b> Reading 30 min → Word meanings 30 min → Speaking 30 min.<br><b>On the go:</b> 20-min listening on the office journey.<br><b>6:00–10:00 PM:</b> one deep topic all evening (max two: the topic + grammar). Finish one topic, then move to the next. Regular Monday evenings include a 1-hour YouTube strategy session.</p>
 
         <h3>One area at a time</h3>
-        <p>Start at 8:00 PM on Monday 7 Dec with two Writing Task 2 videos. Finish the Writing lessons, then work through the 23 Reading videos on 10, 14, 15 and 17 Dec. Use the 11 Dec mock to set your baseline. The grammar and vocabulary sprint runs on 23, 24 and 28–30 Dec. Hand-write notes for every video — those notes become your revision book.</p>
+        <p>Fresh start on Saturday 19 Dec after being sick: finish Writing Task 2 on 19–20 Dec, then the 23 Reading videos on 21–24 Dec. Use the 25 Dec mock to set your baseline. The grammar and vocabulary sprint runs on 26–29 Dec, and the real mock at the exam centre is on Thu 31 Dec. Hand-write notes for every video — those notes become your revision book.</p>
       </div>
 
       <div>
@@ -738,6 +852,14 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
   <div class="calendar-scroll"><div class="grid" id="grid"></div></div>
 </section>
 
+<nav class="calm-more" aria-label="More of the planner">
+  <span>Need more?</span>
+  <button class="btn small" type="button" data-open-section=".tools">Scores &amp; priorities</button>
+  <button class="btn small" type="button" data-open-section="#errorPanel">Error Log</button>
+  <button class="btn small" type="button" data-open-section=".calendar">Calendar</button>
+  <button class="btn small" type="button" data-open-section=".roadmap">Roadmap</button>
+</nav>
+
 <section class="data-tools" aria-label="Planner data tools">
   <strong>Data backup:</strong>
   <button class="btn" id="exportData">Export JSON</button>
@@ -748,6 +870,25 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 </section>
 
 </main>
+
+<div class="focus-mode" id="focusMode" hidden role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+  <div class="fm-inner">
+    <div class="fm-top"><span class="badge" id="fmModule"></span><span id="fmSlot"></span></div>
+    <h2 id="fmTitle"></h2>
+    <p class="fm-short" id="fmShort"></p>
+    <div class="fm-ring" id="fmRing"><div><strong id="fmClock">00:00</strong><small id="fmState">Focus</small></div></div>
+    <div class="fm-actions">
+      <button class="btn" type="button" id="fmPause">Pause</button>
+      <button class="btn" type="button" id="fmPlus">+5 min</button>
+      <button class="btn primary" type="button" id="fmDone">✓ Done</button>
+    </div>
+    <details class="fm-how"><summary>How to do it</summary><div id="fmDetail"></div></details>
+    <p class="fm-next" id="fmNext"></p>
+    <button class="fm-exit" type="button" id="fmExit">Exit focus · Esc</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="assertive"></div>
 
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="modal-inner">
@@ -766,9 +907,10 @@ dialog::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
 /* =========================================================
    PLAN DATES · exam on Saturday 30 January 2027
    ========================================================= */
-const START="2026-12-07";
+const START="2026-12-19";   /* restart after being sick */
+const KICKOFF_DAY=null;      /* no evening-only kickoff: day 1 is a full Saturday */
 const KICKOFF_START=20*60;
-const DIAGNOSTIC_MOCK="2026-12-11";
+const DIAGNOSTIC_MOCK="2026-12-25";
 const END="2027-01-29";
 const EXAM="2027-01-30";
 
@@ -967,21 +1109,19 @@ let moved=read(STORE.moved,{});
 let skipped=read(STORE.skipped,{});
 
 function phaseFor(d){
-  if(d<="2026-12-17") return {n:1,name:"Finish the course"};
+  if(d<="2026-12-24") return {n:1,name:"Finish the course"};
   if(d<="2026-12-30") return {n:2,name:"Grammar + vocab sprint"};
-  if(d<="2027-01-02") return {n:3,name:"Tests + 2 mocks a week"};
+  if(d<="2027-01-02") return {n:3,name:"Real mock #1"};
   if(d<="2027-01-27") return {n:4,name:"Band 7 push"};
   return {n:5,name:"Light & ready"};
 }
 
 /* Weekly focus: grammar + vocabulary are the core of this plan (weeks run Sun–Sat) */
 const WEEKLY_FOCUS=[
-  ["2026-12-12","Grammar course + sentence structure","Environment"],
-  ["2026-12-19","Relative & noun clauses","Technology"],
-  ["2026-12-26","Conditionals & modals for hedging","Health + Task 1 trends"],
-  ["2027-01-02","Passive voice, nominalisation, reporting verbs","Work & economy"],
-  ["2027-01-09","Comparatives & Task 1 data language","Society, crime, government"],
-  ["2027-01-16","Participle clauses, inversion, cleft sentences","Globalisation, culture, media"],
+  ["2026-12-26","Relative & noun clauses","Environment & technology"],
+  ["2027-01-02","Conditionals & modals for hedging","Health + Task 1 trends"],
+  ["2027-01-09","Passive voice, nominalisation, reporting verbs","Work, economy & society"],
+  ["2027-01-16","Comparatives, Task 1 data language, participle clauses","Globalisation, culture, media"],
   ["2027-01-23","Cohesion · linking words & referencing","Cities, transport, travel"],
   ["2027-01-30","Error Log revision only","Review your whole notebook"]
 ];
@@ -995,7 +1135,7 @@ function task(id,block,module,title,duration,short,detail,priority="normal",opti
 }
 
 /* Bangladesh government holidays inside the plan (same 5-hour routine as Fri/Sat) */
-const GOV_HOLIDAYS={"2026-12-16":"Victory Day","2026-12-25":"Christmas Day","2027-01-24":"Shab-e-Barat"};
+const GOV_HOLIDAYS={"2026-12-25":"Christmas Day","2027-01-24":"Shab-e-Barat"};
 const isHoliday=d=>[5,6].includes(utcDay(d))||d in GOV_HOLIDAYS;
 
 /* Morning 6:00–7:30 and evening 6:00–10:00, in minutes from midnight */
@@ -1056,7 +1196,7 @@ const handTopics=[
 /* =========================================================
    MORNING PROMPTS · edit text here, no logic below needs changing
    reading:  one entry per weekday (0 = Sun … 6 = Sat), same every week
-   speaking: one entry per plan week (W1 7–12 Dec, then Sun–Sat weeks, W8 24–30 Jan)
+   speaking: one entry per plan week (W1 19–26 Dec, then Sun–Sat weeks, W6 24–30 Jan)
              p1 = Part 1 questions · p2 = cue card · p3 = discussion questions
    fixes:    personal-fix reminders, one per day in rotation
    ========================================================= */
@@ -1112,16 +1252,6 @@ const MORNING_PROMPTS={
      sat:{p1:["Do you prefer working in the morning or the evening?","What was the first phone you owned?","Do you spend more free time indoors or outdoors?"],
           card:"Describe a hobby you would like to start.",points:["what it is","how you would learn it","what equipment you would need","and explain why you want to start it"]}},
 
-    {themes:["Food","Health","Sport"],
-     sun:["What's your favourite food?","Do you often cook at home?","Is there a food you didn't like as a child but like now?"],
-     mon:{card:"Describe a meal you enjoyed with other people.",points:["where it was","who you were with","what you ate","and explain why you enjoyed it"]},
-     tue:["What do you do to stay healthy?","Do you get enough sleep?","Is it easy to eat healthily in your country?"],
-     wed:{card:"Describe a healthy habit you have.",points:["what it is","when you started it","how it helps you","and explain why you keep doing it"]},
-     thu:["Do you like playing sports?","Which sport is most popular in your country?","Did you play sports at school?"],
-     fri:["How have people's eating habits changed in recent years?","Should fast food have a higher tax?","Who is responsible for people's health, the government or the individual?","Why is it hard for people to change bad habits?"],
-     sat:{p1:["Do you eat breakfast every day?","How often do you exercise?","Do you prefer watching sports or playing them?"],
-          card:"Describe a sports event you watched.",points:["what it was","where you watched it","who you watched it with","and explain how you felt about it"]}},
-
     {themes:["Hometown","Transport","Environment"],
      sun:["Where is your hometown?","What do you like most about it?","How has your hometown changed in recent years?"],
      mon:{card:"Describe a place in your hometown that you like to visit.",points:["where it is","what it looks like","how often you go there","and explain why you like it"]},
@@ -1131,16 +1261,6 @@ const MORNING_PROMPTS={
      fri:["Why do so many young people move from villages to cities?","What makes a city a good place to live?","How can governments reduce traffic jams?","Should drivers pay to enter city centres?"],
      sat:{p1:["Would you like to live in your hometown in the future?","What do you do while you travel?","Are there many parks near your home?"],
           card:"Describe a natural place you visited.",points:["where it is","when you went there","what you did there","and explain why you liked it"]}},
-
-    {themes:["Family","Friends","Festivals"],
-     sun:["How many people are there in your family?","Who are you closest to in your family?","Do you spend a lot of time with your family?"],
-     mon:{card:"Describe a family member you admire.",points:["who this person is","what they do","how often you see them","and explain why you admire them"]},
-     tue:["Do you have many close friends?","How do you usually spend time with your friends?","Is it easy to make new friends as an adult?"],
-     wed:{card:"Describe a friend you have known for a long time.",points:["who this friend is","how you met","what you do together","and explain why your friendship has lasted"]},
-     thu:["What is the most important festival in your country?","How do you usually celebrate Eid?","Do you prefer big celebrations or quiet ones?"],
-     fri:["How have families in your country changed over the last 30 years?","Should grandparents help to raise children?","Are online friends real friends?","What makes a friendship last a long time?"],
-     sat:{p1:["Do you look like anyone in your family?","Where do you usually meet your friends?","What do you eat during festivals?"],
-          card:"Describe a festival you enjoyed.",points:["what the festival was","where you celebrated it","what you did","and explain why you enjoyed it"]}},
 
     {themes:["Education","Books","Learning"],
      sun:["What did you study at university or school?","Did you enjoy your school days?","Which subject was the hardest for you?"],
@@ -1297,60 +1417,56 @@ const youtubeItem=(module,min=60)=>["YouTube strategy · "+module+" (weekly hour
 const readingVideos=(from,to)=>["10MS Reading videos "+from+"–"+to+" of 23",(to-from+1)*27,
   (to-from+1)+" videos × 25–30 min, with hand notes.",
   "Watch videos "+from+" to "+to+". Pause after each one and hand-write the method for the question type, one example of a trap, and useful paraphrases."];
+/* Restart after being sick: everything from 7–17 Dec moves to 19–29 Dec */
 const courseDays={
-  [START]:{main:"Writing",focus:"Writing Task 2 · first 2 videos",target:"2 Task 2 videos watched with clean hand notes",deep:[
-    ["10MS Writing Task 2 — 2 videos",60,"2 videos × 25–30 min, with hand notes.","Watch the first two Task 2 lessons. Pause after each one and hand-write the essay structure, the introduction formula and useful phrases."]
-  ]},
-  "2026-12-08":{main:"Writing",focus:"Writing Task 2 · essay types & structure",target:"Most of the Task 2 videos done with hand notes",deep:[
-    ["10MS Writing Task 2 videos — continue (~5 videos)",150,"About 5 videos × 25–30 min, with hand notes.","Continue the Task 2 lessons in order. Hand-write a template for each essay type (opinion, discussion, problem–solution, advantages–disadvantages, two-part) plus intro and body-paragraph patterns."],
+  "2026-12-19":{main:"Writing",focus:"Writing Task 2 · essay types & structure",target:"Most of the Task 2 videos done with hand notes",deep:[
+    ["10MS Writing Task 2 — videos 1–6",180,"6 videos × 25–30 min, with hand notes.","Start the Task 2 lessons in order. Pause after each one and hand-write the essay structure, the introduction formula, and a template for each essay type (opinion, discussion, problem–solution, advantages–disadvantages, two-part)."],
+    ["10MS Writing Task 2 — videos 7–8",60,"2 more videos, with hand notes.","Continue in order. Hand-write intro and body-paragraph patterns and useful phrases."],
     ["Plan 2 Task 2 essays (outlines only)",30,"Position + 2 main ideas + examples.","For 2 different questions, write the position, two main ideas and an example for each in 15 minutes."]
   ]},
-  "2026-12-09":{main:"Writing",focus:"Writing · finish Task 2 + full writing test",target:"Writing course finished and first full writing test scored",deep:[
-    ["Finish the remaining Task 2 videos",90,"The last ~3 videos, with hand notes.","Finish every Task 2 lesson left (coherence, vocabulary, grammar for writing) and tidy your writing notes into one place."],
-    ["Full Writing test — Task 1 + Task 2 (60 min)",60,"Exam timing: 20 + 40 minutes.","Write both tasks by hand in one sitting with no help."],
+  "2026-12-20":{main:"Writing",focus:"Writing · finish Task 2 + full writing test",target:"Writing course finished and first full writing test scored",deep:[
+    ["Finish the remaining Task 2 videos",90,"The last videos, with hand notes.","Finish every Task 2 lesson left (coherence, vocabulary, grammar for writing) and tidy your writing notes into one place."],
+    ["Full Writing test — Task 1 + Task 2 (60 min)",60,"Exam timing: 20 + 40 minutes.","Write both tasks by hand in one sitting with no help."]
   ]},
-  "2026-12-10":{main:"Reading",focus:"Reading videos 1–6",target:"6 Reading videos done with hand notes",deep:[
-    readingVideos(1,6)
+  "2026-12-21":{main:"Reading",focus:"Reading videos 1–5",target:"5 Reading videos done with hand notes",deep:[
+    readingVideos(1,5)
   ]},
-  "2026-12-14":{main:"Reading",focus:"Reading videos 7–10",target:"10 of 23 Reading videos done",deep:[
-    readingVideos(7,10)
+  "2026-12-22":{main:"Reading",focus:"Reading videos 6–11",target:"11 of 23 Reading videos done",deep:[
+    readingVideos(6,11)
   ]},
-  "2026-12-15":{main:"Reading",focus:"Reading videos 11–16",target:"16 of 23 Reading videos done",deep:[
-    readingVideos(11,16)
+  "2026-12-23":{main:"Reading",focus:"Reading videos 12–17",target:"17 of 23 Reading videos done",deep:[
+    readingVideos(12,17)
   ]},
-  "2026-12-17":{main:"Reading",focus:"Reading videos 17–23",target:"Reading course finished with hand-written strategy notes",deep:[
-    readingVideos(17,23)
+  "2026-12-24":{main:"Reading",focus:"Reading videos 18–23",target:"Reading course finished with hand-written strategy notes",deep:[
+    readingVideos(18,23)
   ]},
-  "2026-12-23":{main:"Grammar",focus:"Grammar · tense, verbs, modals, agreement",target:"First third of the grammar course finished",deep:[
+  /* Saturday = holiday routine, so two parts of the grammar course fit (8–11 AM + evening) */
+  "2026-12-26":{main:"Grammar",focus:"Grammar · tenses to conditionals (parts 1 + 2)",target:"Two thirds of the grammar course finished",deep:[
     ["Grammar videos — tense, verbs, modal verbs, subject–verb agreement",150,"Watch with hand notes and examples.","For each rule write one wrong and one corrected sentence, ideally from your own writing."],
-    ["Grammar quiz + 10 IELTS sentences",30,"Test yourself on today's rules.","Do the course exercises, then write 10 IELTS-style sentences using today's grammar."]
-  ]},
-  "2026-12-24":{main:"Grammar",focus:"Grammar · articles, prepositions, conditionals",target:"Second third of the grammar course finished",deep:[
+    ["Grammar quiz + 10 IELTS sentences",30,"Test yourself on part 1.","Do the course exercises, then write 10 IELTS-style sentences using today's grammar."],
     ["Grammar videos — articles, determiners, prepositions, conjunctions, conditionals",150,"Watch with hand notes and examples.","These cause many band-losing mistakes in Writing. Note the rules you personally get wrong."],
-    ["Grammar quiz + 10 IELTS sentences",30,"Test yourself on today's rules.","Do the course exercises, then write 10 IELTS-style sentences using conditionals and linking words."]
+    ["Grammar quiz + 10 IELTS sentences",30,"Test yourself on part 2.","Do the course exercises, then write 10 IELTS-style sentences using conditionals and linking words."]
   ]},
-  "2026-12-28":{main:"Grammar",focus:"Grammar · voice, narration, punctuation",target:"Grammar course finished and old essays corrected",deep:[
+  "2026-12-27":{main:"Grammar",focus:"Grammar · voice, narration, punctuation",target:"Grammar course finished and old essays corrected",deep:[
     ["Grammar videos — voice, narration, punctuation, complex sentences",120,"Finish the grammar course with hand notes.","Focus on passive voice (useful in Task 1 processes) and complex sentences for Grammatical Range."],
-    ["Fix grammar in your writing so far",60,"Correct your Writing test and free-hand pages.","Go through your pages from this week, correct every grammar mistake in a different colour and log repeated ones."]
+    ["Fix grammar in your writing so far",60,"Correct your Writing test, essay outlines and free-hand pages.","Go through your pages from this week, correct every grammar mistake in a different colour and log repeated ones."]
+  ]},
+  "2026-12-28":{main:"Grammar",focus:"Grammar · sentence structure & complex sentences",target:"Write simple, compound and complex sentences with zero errors",deep:[
+    ["Sentence structure: simple, compound, complex",60,"Clauses, conjunctions, run-ons and comma splices.","Hand-write the rules for joining clauses (and, but, because, although, which, who). Take 10 sentences from your own writing and rebuild each one as a complex sentence."],
+    ["15 sentence-combining exercises",35,"Join short sentences three different ways.","Take pairs of short sentences and join them with a conjunction, a relative clause and a participle. Check the punctuation every time."],
+    ["One Task 2 body paragraph with 5 complex sentences",30,"Use it in real writing.","Underline every complex sentence and double-check each verb tense."]
+  ]},
+  "2026-12-29":{main:"Grammar",focus:"Grammar + vocab · collocations & error clinic",target:"Your top 10 repeated mistakes fixed and 50 collocations learned",deep:[
+    ["Error clinic · your own writing",80,"Find and fix your repeated grammar mistakes.","Go through every essay and free-hand page so far. Put your 10 most repeated mistakes in the Error Log with the corrected sentence and the rule."],
+    ["50 academic collocations",60,"Education, environment, technology, health.","Learn them as chunks ('pose a threat', 'have a detrimental effect', 'bridge the gap') and write each one in your own sentence."],
+    ["Rewrite your weakest essay",40,"Use the fixed rules and new collocations.","Rewrite one old Task 2 essay with zero repeated errors and at least 8 new collocations."]
   ]}
 };
-
-/* Phase 2 · Grammar + vocab sprint (two extra days after the grammar course) */
-courseDays["2026-12-29"]={main:"Grammar",focus:"Grammar · sentence structure & complex sentences",target:"Write simple, compound and complex sentences with zero errors",deep:[
-  ["Sentence structure: simple, compound, complex",90,"Clauses, conjunctions, run-ons and comma splices.","Hand-write the rules for joining clauses (and, but, because, although, which, who). Take 10 sentences from your own writing and rebuild each one as a complex sentence."],
-  ["30 sentence-combining exercises",60,"Join short sentences three different ways.","Take pairs of short sentences and join them with a conjunction, a relative clause and a participle. Check the punctuation every time."],
-  ["One Task 2 body paragraph with 5 complex sentences",30,"Use it in real writing.","Underline every complex sentence and double-check each verb tense."]
-]};
-courseDays["2026-12-30"]={main:"Grammar",focus:"Grammar + vocab · collocations & error clinic",target:"Your top 10 repeated mistakes fixed and 50 collocations learned",deep:[
-  ["Error clinic · your own writing",80,"Find and fix your repeated grammar mistakes.","Go through every essay and free-hand page so far. Put your 10 most repeated mistakes in the Error Log with the corrected sentence and the rule."],
-  ["50 academic collocations",60,"Education, environment, technology, health.","Learn them as chunks ('pose a threat', 'have a detrimental effect', 'bridge the gap') and write each one in your own sentence."],
-  ["Rewrite your weakest essay",40,"Use the fixed rules and new collocations.","Rewrite one old Task 2 essay with zero repeated errors and at least 8 new collocations."]
-]};
 
 function courseDay(d,i){
   const c=courseDays[d];
   const deep=c.deep.map(x=>[...x]);
-  const kickoff=d===START;
+  const kickoff=d===KICKOFF_DAY;
   if(!kickoff&&!isHoliday(d)){
     const budget=c.main==="Writing"?DEEP_EVENING+30:DEEP_EVENING;
     const used=()=>deep.reduce((n,x)=>n+x[1],0);
@@ -1469,15 +1585,14 @@ const mockDays={
   while(d<=new Date("2027-01-23T00:00:00Z")){
     const key=d.toISOString().slice(0,10);
     const fri=d.getUTCDay()===5;
-    if(fri||d.getUTCDay()===6){
+    if((fri||d.getUTCDay()===6)&&!courseDays[key]&&key!=="2027-01-01"){
       mockDays[key]={title:"Full IELTS mock #"+(n++)+" · "+(fri?"Friday":"Saturday"),where:"At home with a full Cambridge or Puro Puri test. Phone away, exam timing. After the test: mark it, put every grammar and vocabulary mistake in the Error Log, then do one deep grammar lesson."};
     }
     d.setUTCDate(d.getUTCDate()+1);
   }
   /* Real mock tests at the exam centre (5:00–8:00 PM) */
-  mockDays["2026-12-21"]={centre:true,title:"Real mock test #1 · exam centre",where:"At the exam centre, 5:00–8:00 PM. Arrive by 4:30 PM with your NID/passport, pencils, eraser and a clear water bottle. Treat it exactly like 30 January."};
-  mockDays["2027-01-11"]={centre:true,title:"Real mock test #2 · exam centre",where:"Your second and last real mock at the exam centre, 5:00–8:00 PM. Arrive by 4:30 PM with your NID/passport, pencils, eraser and water. Use everything you fixed since 21 December."};
-  mockDays["2026-12-16"]={title:"Full IELTS mock · Victory Day",where:"Holiday = same routine as Friday/Saturday. At home with a full Cambridge or Puro Puri test, phone away, exam timing."};
+  mockDays["2026-12-31"]={centre:true,title:"Real mock test #1 · exam centre",where:"At the exam centre, 5:00–8:00 PM. Arrive by 4:30 PM with your NID/passport, pencils, eraser and a clear water bottle. Treat it exactly like 30 January."};
+  mockDays["2027-01-11"]={centre:true,title:"Real mock test #2 · exam centre",where:"Your second and last real mock at the exam centre, 5:00–8:00 PM. Arrive by 4:30 PM with your NID/passport, pencils, eraser and water. Use everything you fixed since 31 December."};
   mockDays[DIAGNOSTIC_MOCK].title="Full IELTS mock #1 · diagnostic";
   mockDays[DIAGNOSTIC_MOCK].where+=" Enter the scores in the Diagnostic panel to set Priority 1–3.";
   mockDays["2027-01-24"]={title:"Final full IELTS mock · Shab-e-Barat holiday",where:"Your last full dress rehearsal before 30 January. Same 5-hour routine: full test, scoring, Error Log."};
@@ -1587,7 +1702,7 @@ function lightDay(d,i,final=false){
   };
 }
 
-const analysisDays=new Set(["2026-12-13","2026-12-20","2026-12-22","2027-01-12","2026-12-27","2027-01-03","2027-01-10","2027-01-17","2027-01-25"]);
+const analysisDays=new Set(["2027-01-01","2027-01-03","2027-01-10","2027-01-12","2027-01-17","2027-01-25"]);
 
 let testCount=0;
 
@@ -1606,7 +1721,7 @@ const plan=Array.from({length:PLAN_DAYS},(_,i)=>{
 
   return testDay(d,i,testCount++);
 }).map(day=>{
-  if(!isHoliday(day.date)||day.type!=="study") return day;
+  if(!isHoliday(day.date)||!["study","review"].includes(day.type)) return day;
   /* On a holiday study day, fill the 8:00–11:00 block before the evening session. */
   let used=0;
   day.tasks=day.tasks.map(t=>{
@@ -1635,7 +1750,7 @@ plan.forEach(p=>{
 
 /* Register for each real mock 3 days before */
 const MOCK_FORM="https://docs.google.com/forms/d/e/1FAIpQLSemeOw_ZbMsilYksQVS6y_H4ZHZxBcbyH-UcKeQ8QIvtrN9AQ/viewform";
-const REGISTER={"2026-12-18":"Mon 21 Dec","2027-01-08":"Mon 11 Jan"};
+const REGISTER={"2026-12-28":"Thu 31 Dec","2027-01-08":"Mon 11 Jan"};
 plan.forEach(p=>{
   if(!REGISTER[p.date]) return;
   const recap=p.tasks.find(t=>t.id.endsWith("-recap"));
@@ -1786,7 +1901,7 @@ function renderTask(t,start){
     isHoliday(plan[selected].date) ? "Daytime" : "Commute";
 
   return `
-    <div class="task-wrap">
+    <div class="task-wrap" data-row="${safe(t.id)}">
       <div class="task-row">
         <input type="checkbox" data-task="${safe(t.id)}" aria-label="Complete ${safe(title)}" ${done[t.id]?"checked":""}>
         <span class="task-time">${safe(time)}</span>
@@ -1799,6 +1914,7 @@ function renderTask(t,start){
           <small>${safe(short)}</small>
         </button>
         <button class="info-btn" type="button" data-info="${safe(t.id)}" aria-label="How to do ${safe(title)}">i</button>
+        <button class="info-btn focus-btn" type="button" data-focus="${safe(t.id)}" aria-label="Start focus timer for ${safe(title)}" title="Start focus timer">▶</button>
       </div>
     </div>
   `;
@@ -2137,7 +2253,12 @@ function bindTasks(){
       renderRing();
       renderProgress();
       renderCalendar();
+      window.dispatchEvent(new Event("planner:update"));
     };
+  });
+
+  document.querySelectorAll("[data-focus]").forEach(b=>{
+    b.onclick=()=>startFocus(b.dataset.focus,selected);
   });
 
   document.querySelectorAll("[data-info]").forEach(b=>{
@@ -2173,6 +2294,18 @@ function renderBlock(tasks,start){
   }).join("");
 }
 
+/* Start minute of every task on day i (strings for untimed tasks such as the commute listening) */
+function dayTimes(i){
+  const day=plan[i],all=tasksFor(i),times={};
+  const stamp=(list,start)=>{let at=start;list.forEach(t=>{times[t.id]=at;at+=t.duration;});};
+  stamp(all.filter(t=>t.block==="morning"),BLOCKS.morning.start);
+  stamp(all.filter(t=>t.block==="daytime"&&!t.id.endsWith("-listen")),480);
+  stamp(all.filter(t=>t.block==="evening"),day.date===KICKOFF_DAY?KICKOFF_START:day.centre?17*60:BLOCKS.evening.start);
+  all.filter(t=>t.block==="daytime"&&t.id.endsWith("-listen"))
+    .forEach(t=>times[t.id]=isHoliday(day.date)||day.centre?"Any time":"Commute");
+  return times;
+}
+
 function renderDay(){
   const day=plan[selected];
   const all=tasksFor(selected);
@@ -2191,14 +2324,9 @@ function renderDay(){
   $("focus").textContent=resolve(day.focus);
   $("topic").textContent=resolve(day.target);
 
-  const isKick=day.date===START;
-  const times={};
-  const stamp=(list,start)=>{let at=start;list.forEach(t=>{times[t.id]=at;at+=t.duration;});};
+  const isKick=day.date===KICKOFF_DAY;
+  const times=dayTimes(selected);
   const blockList=daytime.filter(t=>!t.id.endsWith("-listen"));
-  stamp(morning,BLOCKS.morning.start);
-  stamp(blockList,480);
-  stamp(evening,isKick?KICKOFF_START:day.centre?17*60:BLOCKS.evening.start);
-  daytime.filter(t=>t.id.endsWith("-listen")).forEach(t=>times[t.id]=isHoliday(day.date)||day.centre?"Any time":"Commute");
 
   const MORNING_RE=/-(vocab|video|book|listen)$/;
   const routineList=all.filter(t=>MORNING_RE.test(t.id));
@@ -2264,6 +2392,7 @@ function renderDay(){
   renderProgress();
   renderMonths();
   renderCalendar();
+  window.dispatchEvent(new Event("planner:update"));
 }
 
 function renderRing(){
@@ -3121,6 +3250,451 @@ function init(){
 }
 
 init();
+</script>
+
+<script>
+"use strict";
+/* =========================================================
+   FOCUS + REMINDERS
+   · Now bar: the task you should be doing right now
+   · Focus mode: one task, full screen, with a countdown
+   · Reminders: notification + chime at each session/task start
+   · Alerts: registration deadlines, tomorrow's mock, missed days
+   Device-only settings (not synced): ielts-ui-v1, ielts-focus-v1
+   ========================================================= */
+const UI_KEY="ielts-ui-v1",FOCUS_KEY="ielts-focus-v1",FIRED_KEY="ielts-reminders-fired-v1",DISMISS_KEY="ielts-alerts-dismissed-v1";
+const ui={calm:true,remind:false,sound:true,...read(UI_KEY,{})};
+const saveUi=()=>writeLocal(UI_KEY,ui);
+const BASE_TITLE=document.title;
+
+/* ---------- time helpers (Dhaka) ---------- */
+function dhakaNow(){
+  const parts=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:PLANNER_TIME_ZONE,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"})
+    .formatToParts(new Date()).map(p=>[p.type,p.value]));
+  return{date:parts.year+"-"+parts.month+"-"+parts.day,min:Number(parts.hour)*60+Number(parts.minute),sec:Number(parts.second)};
+}
+const planIndexOf=d=>plan.findIndex(p=>p.date===d);
+const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h?h+" h"+(r?" "+r+" min":""):r+" min";};
+const mmss=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0");return h?h+":"+String(m).padStart(2,"0")+":"+x:m+":"+x;};
+const isOpen=t=>!done[t.id]&&!skipped[t.id]&&!moved[t.id];
+
+/* Timed tasks of day i, in order */
+function timeline(i){
+  const times=dayTimes(i);
+  return tasksFor(i)
+    .filter(t=>typeof times[t.id]==="number")
+    .map(t=>({t,start:times[t.id],end:times[t.id]+t.duration}))
+    .sort((a,b)=>a.start-b.start);
+}
+const blockName=t=>t.block==="morning"?"Morning session":t.block==="daytime"?(plan.find(p=>t.id.startsWith(p.date))?.type==="mock"?"Mock test":"Deep block"):"Evening session";
+
+/* ---------- sound ---------- */
+let audioCtx=null;
+function unlockAudio(){
+  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();}catch(e){}
+}
+document.addEventListener("pointerdown",unlockAudio,{once:true});
+document.addEventListener("keydown",unlockAudio,{once:true});
+function chime(strong=false){
+  if(!ui.sound) return;
+  unlockAudio();
+  if(!audioCtx) return;
+  const notes=strong?[660,880,990,1320]:[784,1047];
+  notes.forEach((f,k)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+k*.22;
+    o.type="sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.6);
+    o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+.65);
+  });
+}
+
+/* ---------- pop-ups ---------- */
+function toast(title,body,strong=false){
+  const el=document.createElement("div");
+  el.className="toast"+(strong?" strong":"");
+  el.setAttribute("role","alert");
+  el.innerHTML="<b>"+safe(title)+"</b><p>"+safe(body)+"</p><button type='button' aria-label='Close'>✕</button>";
+  el.querySelector("button").onclick=()=>el.remove();
+  $("toasts").append(el);
+  if(!strong) setTimeout(()=>el.remove(),15000);
+  while($("toasts").children.length>3) $("toasts").firstChild.remove();
+}
+let titleFlash=null;
+function flashTitle(text){
+  clearInterval(titleFlash);
+  let on=false,n=0;
+  titleFlash=setInterval(()=>{
+    document.title=(on=!on)?"🔔 "+text:BASE_TITLE;
+    if(++n>20||!document.hidden){clearInterval(titleFlash);titleFlash=null;updateTabTitle();}
+  },1000);
+}
+function alertUser(title,body,{tag,strong=false}={}){
+  toast(title,body,strong);
+  chime(strong);
+  if(document.hidden) flashTitle(title);
+  if(ui.remind&&"Notification" in window&&Notification.permission==="granted"){
+    try{
+      const n=new Notification(title,{body,tag,renotify:true,requireInteraction:strong,icon:"assets/emoji/target.png"});
+      n.onclick=()=>{window.focus();n.close();};
+    }catch(e){
+      navigator.serviceWorker?.ready.then(r=>r.showNotification(title,{body,tag})).catch(()=>{});
+    }
+  }
+}
+
+/* ---------- reminders ---------- */
+function remindersFor(date,nowMin){
+  const i=planIndexOf(date);
+  if(i<0) return [];
+  const day=plan[i],tl=timeline(i),out=[];
+  /* 10 min before each block, then at every task start */
+  let lastBlock=null;
+  tl.forEach(x=>{
+    if(x.t.block!==lastBlock){
+      lastBlock=x.t.block;
+      const list=tl.filter(y=>y.t.block===x.t.block);
+      out.push({id:"pre-"+x.t.id,at:x.start-10,strong:true,
+        title:"In 10 minutes: "+(day.centre&&x.t.block==="evening"?"real mock at the exam centre":blockName(x.t))+" · "+ampm(x.start),
+        body:list.slice(0,3).map(y=>"• "+resolve(y.t.title)).join("\n")+(list.length>3?"\n+ "+(list.length-3)+" more":"")});
+    }
+    if(isOpen(x.t)) out.push({id:"start-"+x.t.id,at:x.start,strong:x===tl.find(y=>y.t.block===x.t.block),
+      title:"Start now: "+resolve(x.t.title),body:x.t.duration+" min · "+resolve(x.t.short)});
+  });
+  /* 15 min before the day's plan ends */
+  const last=tl.at(-1);
+  if(last){
+    const open=requiredFor(i).filter(isOpen).length;
+    if(open) out.push({id:"wrap",at:last.end-15,strong:true,title:"15 minutes left today",body:open+" task"+(open>1?"s are":" is")+" still not ticked. Finish the main work, or move/skip the rest so tomorrow starts clean."});
+  }
+  /* evening before a mock */
+  const next=plan[i+1];
+  if(next&&next.type==="mock") out.push({id:"mock-eve",at:21*60+30,strong:true,
+    title:next.centre?"Tomorrow: real mock at the exam centre":"Tomorrow: full mock 8:00–11:00 AM",
+    body:next.centre?"5:00–8:00 PM. Pack NID/passport, pencils, eraser and water tonight. Arrive by 4:30 PM.":"Sleep by 11 PM. Get the test ready tonight: Cambridge/Puro Puri test, pencils, timer, phone in another room."});
+  /* registration for a real mock */
+  const regId=date+"-register";
+  const reg=tasksFor(i).find(t=>t.id===regId);
+  if(reg&&!done[regId]) [7*60,12*60,18*60].forEach(at=>out.push({id:"reg-"+at,at,strong:true,title:"Register today: "+resolve(reg.title),body:"Open the Google Form from the red banner, then tick it off."}));
+  return out.filter(r=>r.at<=nowMin);
+}
+
+function checkReminders(){
+  const now=dhakaNow();
+  const fired=read(FIRED_KEY,{});
+  const list=fired[now.date]||[];
+  remindersFor(now.date,now.min).forEach(r=>{
+    if(list.includes(r.id)) return;
+    list.push(r.id);
+    /* only ring for things that are due now, not ones that passed while the tab was closed */
+    if(now.min-r.at<=5) alertUser(r.title,r.body,{tag:r.id,strong:r.strong});
+  });
+  writeLocal(FIRED_KEY,{[now.date]:list});
+}
+
+async function toggleReminders(){
+  if(ui.remind){ui.remind=false;saveUi();renderToggles();renderAlerts();return;}
+  unlockAudio();
+  if(!("Notification" in window)){
+    ui.remind=true;saveUi();renderToggles();renderAlerts();
+    toast("Reminders on (sound + pop-up)","This browser can't show system notifications, so keep this tab open: you'll get a chime and a pop-up here.");
+    return;
+  }
+  let perm=Notification.permission;
+  if(perm==="default") perm=await Notification.requestPermission();
+  ui.remind=true;saveUi();renderToggles();renderAlerts();
+  if(perm==="granted") alertUser("Reminders are on ✓","You'll get a notification and a chime 10 minutes before each session and when each task starts. Keep this tab open (it can be in the background).",{tag:"test"});
+  else toast("Notifications are blocked","Sound and pop-ups still work in this tab. To get system notifications, allow them in the site settings (lock icon next to the address).",true);
+}
+
+/* ---------- alerts (banners at the top) ---------- */
+function dismissed(id){return (read(DISMISS_KEY,{})[dhakaNow().date]||[]).includes(id);}
+function dismiss(id){
+  const d=dhakaNow().date,all=read(DISMISS_KEY,{});
+  writeLocal(DISMISS_KEY,{[d]:[...(all[d]||[]),id]});
+  renderAlerts();
+}
+const shortDate=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+const daysBetween=(a,b)=>Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/86400000);
+
+function renderAlerts(){
+  const now=dhakaNow(),ti=planIndexOf(now.date),out=[];
+
+  /* 1 · register for the real mocks (cannot be dismissed) */
+  Object.entries(REGISTER).forEach(([regDate,label])=>{
+    const id=regDate+"-register";
+    if(done[id]) return;
+    const left=daysBetween(now.date,regDate);
+    const mockDate=Object.keys(mockDays).find(d=>mockDays[d].centre&&d>regDate);
+    if(left>10||(mockDate&&now.date>=mockDate)) return;
+    const when=left>1?"by "+shortDate(regDate)+" ("+left+" days)":left===1?"by tomorrow":left===0?"TODAY":"— overdue since "+shortDate(regDate);
+    out.push({cls:left<=1?"red pulse":"amber",
+      html:"<div><b>📝 Register for the real mock "+safe(label)+" "+when+"</b>5:00–8:00 PM at the exam centre. No registration = no seat.</div>",
+      actions:[["Open form","link:"+MOCK_FORM,true],["I registered ✓","reg:"+id]]});
+  });
+
+  if(ti>=0){
+    /* 2 · today / tomorrow is a mock */
+    const td=plan[ti],tm=plan[ti+1];
+    if(td.centre&&!dismissed("centre-today")) out.push({cls:"red",html:"<div><b>🏫 Today: real mock at the exam centre · 5:00–8:00 PM</b>Leave in time to arrive by 4:30 PM. Bring NID/passport, pencils, eraser and water.</div>",actions:[["Got it","dismiss:centre-today"]]});
+    if(tm&&tm.type==="mock"&&!dismissed("mock-tomorrow")) out.push({cls:"amber",
+      html:"<div><b>⏰ Tomorrow: "+safe(tm.centre?"real mock at the exam centre, 5:00 PM":"full mock 8:00–11:00 AM")+"</b>"+(tm.centre?"Pack your ID and pencils tonight.":"Sleep by 11 PM and set up the test tonight.")+"</div>",
+      actions:[["Got it","dismiss:mock-tomorrow"]]});
+
+    /* 3 · unfinished work from yesterday */
+    if(ti>0&&!dismissed("yesterday")){
+      const y=ti-1,open=requiredFor(y).filter(isOpen);
+      if(open.length) out.push({cls:"red",
+        html:"<div><b>⚠️ Yesterday: "+open.length+" task"+(open.length>1?"s":"")+" not finished</b>Rule #1: never skip twice in a row. Do today's main work first, then move or skip yesterday's leftovers.</div>",
+        actions:[["Open yesterday","day:"+y],["OK","dismiss:yesterday"]]});
+    }
+  }
+
+  /* 4 · reminders are off */
+  if(!ui.remind&&!dismissed("remind-off")) out.push({cls:"blue",
+    html:"<div><b>🔔 Turn on reminders</b>Get a notification and a chime 10 minutes before each session and when each task starts. Keep this tab open.</div>",
+    actions:[["Turn on","remind",true],["Not today","dismiss:remind-off"]]});
+
+  $("alerts").innerHTML=out.map((a,k)=>
+    "<div class='alert "+a.cls+"' role='"+(a.cls.startsWith("red")?"alert":"status")+"'>"+a.html+"<div class='alert-actions'>"+
+    a.actions.map(([label,act,primary])=>act.startsWith("link:")
+      ?"<a class='btn small"+(primary?" primary":"")+"' href='"+safe(act.slice(5))+"' target='_blank' rel='noopener noreferrer'>"+safe(label)+" ↗</a>"
+      :"<button class='btn small"+(primary?" primary":"")+"' type='button' data-alert='"+safe(act)+"'>"+safe(label)+"</button>").join("")+
+    "</div></div>").join("");
+
+  $("alerts").querySelectorAll("[data-alert]").forEach(b=>b.onclick=()=>{
+    const [kind,arg]=b.dataset.alert.split(/:(.*)/s);
+    if(kind==="dismiss") dismiss(arg);
+    else if(kind==="reg"){done[arg]=true;write(STORE.done,done);renderDay();}
+    else if(kind==="day"){selected=Number(arg);renderDay();document.querySelector(".nav").scrollIntoView({behavior:"smooth"});}
+    else if(kind==="remind") toggleReminders();
+  });
+}
+
+/* ---------- now bar ---------- */
+function renderNow(){
+  const now=dhakaNow(),ti=planIndexOf(now.date),bar=$("nowBar");
+  const nowSec=now.min*60+now.sec;
+  const set=(label,title,sub,clock,actions,cls="")=>{
+    bar.className="now-bar "+cls;
+    $("nowLabel").textContent=label;$("nowTitle").textContent=title;$("nowSub").textContent=sub;
+    $("nowClock").innerHTML=clock;
+    const html=actions.map(([l,a,p])=>"<button class='btn small"+(p?" primary":"")+"' type='button' data-now='"+safe(a)+"'>"+l+"</button>").join("");
+    if($("nowActions").dataset.html===html) return void($("nowProgress").hidden=true);
+    $("nowActions").dataset.html=html;
+    $("nowActions").innerHTML=html;
+    $("nowActions").querySelectorAll("[data-now]").forEach(b=>b.onclick=()=>{
+      const [k,arg]=b.dataset.now.split(/:(.*)/s);
+      if(k==="focus") startFocus(arg,ti);
+      else if(k==="resume") openFocus();
+      else if(k==="done"){done[arg]=true;write(STORE.done,done);renderDay();}
+      else if(k==="today"){selected=todayIndex();renderDay();}
+    });
+    $("nowProgress").hidden=true;
+  };
+  const backBtn=ti>=0&&selected!==ti?[["Back to today","today"]]:[];
+
+  const fs=read(FOCUS_KEY,null);
+  if(fs&&!focusVisible()){
+    const t=tasksFor(fs.i)?.find(x=>x.id===fs.id);
+    if(t){
+      set("Focus timer running",resolve(t.title),fs.endAt?"Keep going — open the timer to see the countdown.":"Paused.",
+        mmss(focusLeft(fs))+"<small>"+(fs.endAt?"left":"paused")+"</small>",[["Open timer","resume",true],["✓ Done","done:"+t.id],...backBtn],"is-now");
+      return updateTabTitle(resolve(t.title),focusLeft(fs));
+    }
+  }
+
+  if(ti<0){
+    const before=now.date<START;
+    set(before?"Starts soon":"Plan finished",before?"Your plan starts "+fmt(START):"Exam: "+fmt(EXAM),before?"Rest, get well, and get your notebook ready.":"You did the work. Trust it.","",[]);
+    return updateTabTitle();
+  }
+
+  const tl=timeline(ti);
+  const cur=tl.find(x=>x.start<=now.min&&now.min<x.end);
+  const open=requiredFor(ti).filter(isOpen);
+  const late=tl.filter(x=>x.end<=now.min&&isOpen(x.t));
+  const next=tl.find(x=>x.start>now.min&&isOpen(x.t));
+  const untimed=tasksFor(ti).filter(t=>typeof dayTimes(ti)[t.id]!=="number"&&isOpen(t));
+  const extra=untimed.length?" · Also today: "+untimed.map(t=>resolve(t.title)).join(", "):"";
+
+  if(cur&&isOpen(cur.t)){
+    const left=cur.end*60-nowSec,total=cur.t.duration*60;
+    set("Now · "+blockName(cur.t)+" · "+ampm(cur.start)+"–"+ampm(cur.end),resolve(cur.t.title),
+      resolve(cur.t.short)+(late.length?" · ⚠️ "+late.length+" earlier task"+(late.length>1?"s":"")+" still open":""),
+      mmss(left)+"<small>left in this slot</small>",[["▶ Start focus","focus:"+cur.t.id,true],["✓ Done","done:"+cur.t.id],...backBtn],"is-now");
+    $("nowProgress").hidden=false;
+    $("nowProgressBar").style.width=Math.min(100,(1-left/total)*100).toFixed(1)+"%";
+    return updateTabTitle(resolve(cur.t.title),left);
+  }
+  if(late.length&&(!next||cur)){
+    const x=late[0];
+    set("Catch up · "+late.length+" task"+(late.length>1?"s":"")+" past their time",resolve(x.t.title),
+      "Was planned for "+ampm(x.start)+". Do it now, or move/skip it below."+(next?" Next: "+resolve(next.t.title)+" at "+ampm(next.start)+".":""),
+      next?dur(next.start-now.min)+"<small>until next slot</small>":"",[["▶ Do it now","focus:"+x.t.id,true],["✓ Done","done:"+x.t.id],...backBtn],"late");
+    return updateTabTitle("Catch up: "+resolve(x.t.title));
+  }
+  if(next){
+    const wait=next.start-now.min;
+    set("Next · "+blockName(next.t)+" · "+ampm(next.start),resolve(next.t.title),
+      (cur?"Done early ✓ ":"")+resolve(next.t.short)+(late.length?" · ⚠️ "+late.length+" earlier task"+(late.length>1?"s":"")+" open":"")+extra,
+      dur(wait)+"<small>until it starts</small>",[["Start early","focus:"+next.t.id,wait<=30],...backBtn]);
+    return updateTabTitle("Next "+ampm(next.start)+": "+resolve(next.t.title));
+  }
+  if(open.length){
+    set("Today's schedule is over",open.length+" task"+(open.length>1?"s":"")+" still open","Do the most important one, then move or skip the rest. Never skip twice in a row.","",
+      [["▶ Do one now","focus:"+open[0].id,true],...backBtn],"late");
+    return updateTabTitle(open.length+" tasks open");
+  }
+  const tm=plan[ti+1];
+  set("All done today 🎉",tm?"Tomorrow: "+resolve(tm.focus):"Exam tomorrow — you are ready.","Every task ticked. Sleep well — tomorrow starts at 6:00 AM.","",backBtn,"done-day");
+  updateTabTitle();
+}
+
+function updateTabTitle(label,leftSec){
+  if(titleFlash) return;
+  document.title=label?(leftSec!==undefined?"⏱ "+mmss(leftSec)+" · ":"")+label+" · IELTS":BASE_TITLE;
+}
+
+/* Highlight the current and overdue rows in today's list */
+function markRows(){
+  const now=dhakaNow(),ti=planIndexOf(now.date);
+  document.querySelectorAll("[data-row]").forEach(r=>r.classList.remove("is-now","is-late"));
+  if(ti<0||selected!==ti) return;
+  timeline(ti).forEach(x=>{
+    const row=document.querySelector("[data-row='"+CSS.escape(x.t.id)+"']");
+    if(!row) return;
+    row.classList.toggle("is-now",x.start<=now.min&&now.min<x.end&&isOpen(x.t));
+    row.classList.toggle("is-late",x.end<=now.min&&isOpen(x.t));
+  });
+}
+
+/* ---------- focus mode ---------- */
+let wakeLock=null;
+const focusVisible=()=>!$("focusMode").hidden;
+const focusLeft=fs=>fs.endAt?(fs.endAt-Date.now())/1000:fs.left;
+
+function startFocus(id,i){
+  const t=tasksFor(i).find(x=>x.id===id);
+  if(!t) return;
+  unlockAudio();
+  const times=dayTimes(i),now=dhakaNow();
+  /* if you start inside the planned slot, the timer runs to the slot's end; otherwise the full duration */
+  let secs=t.duration*60;
+  if(plan[i].date===now.date&&typeof times[id]==="number"&&times[id]<=now.min&&now.min<times[id]+t.duration)
+    secs=(times[id]+t.duration)*60-(now.min*60+now.sec);
+  writeLocal(FOCUS_KEY,{id,i,endAt:Date.now()+secs*1000,total:secs,finished:false});
+  openFocus();
+}
+
+async function openFocus(){
+  const fs=read(FOCUS_KEY,null);
+  if(!fs) return;
+  const t=tasksFor(fs.i).find(x=>x.id===fs.id);
+  if(!t){writeLocal(FOCUS_KEY,null);return;}
+  const times=dayTimes(fs.i);
+  $("fmModule").textContent=taskModule(t);
+  $("fmModule").className="badge module-"+taskModule(t);
+  $("fmSlot").textContent=fmt(plan[fs.i].date)+(typeof times[t.id]==="number"?" · planned "+ampm(times[t.id])+"–"+ampm(times[t.id]+t.duration):"");
+  $("fmTitle").textContent=resolve(t.title);
+  $("fmShort").textContent=resolve(t.short);
+  $("fmDetail").textContent=t.prompt?t.prompt+"\n\nSuccess: "+t.success:resolve(t.detail);
+  const tl=tasksFor(fs.i).filter(x=>isOpen(x)&&x.id!==t.id);
+  $("fmNext").textContent=tl.length?"After this: "+resolve(tl.find(x=>(times[x.id]??0)>=(times[t.id]??0))?.title||tl[0].title):"This is the last open task of the day.";
+  $("focusMode").hidden=false;
+  document.body.style.overflow="hidden";
+  $("fmDone").focus();
+  try{wakeLock=await navigator.wakeLock?.request("screen");}catch(e){}
+  tickFocus();
+}
+
+function closeFocus(stop){
+  if(stop) writeLocal(FOCUS_KEY,null);
+  $("focusMode").hidden=true;
+  $("focusMode").classList.remove("finished","paused");
+  document.body.style.overflow="";
+  try{wakeLock?.release();}catch(e){}
+  wakeLock=null;
+  renderNow();
+}
+
+function tickFocus(){
+  const fs=read(FOCUS_KEY,null);
+  if(!fs) return;
+  const left=focusLeft(fs);
+  if(left<=0&&!fs.finished){
+    fs.finished=true;writeLocal(FOCUS_KEY,fs);
+    const t=tasksFor(fs.i).find(x=>x.id===fs.id);
+    alertUser("Time's up: "+(t?resolve(t.title):"focus block"),"Tick it off if you finished, or add 5 minutes.",{tag:"focus-end",strong:true});
+  }
+  if(!focusVisible()) return;
+  $("fmClock").textContent=mmss(left);
+  $("fmState").textContent=fs.finished?"Time's up":fs.endAt?"Focus":"Paused";
+  $("fmPause").textContent=fs.endAt?"Pause":"Resume";
+  $("fmRing").style.setProperty("--f",Math.min(100,(1-Math.max(0,left)/fs.total)*100).toFixed(2));
+  $("focusMode").classList.toggle("finished",!!fs.finished);
+  $("focusMode").classList.toggle("paused",!fs.endAt);
+  updateTabTitle(fs.finished?"Time's up":$("fmTitle").textContent,left);
+}
+
+$("fmPause").onclick=()=>{
+  const fs=read(FOCUS_KEY,null);if(!fs) return;
+  if(fs.endAt){fs.left=Math.max(0,focusLeft(fs));fs.endAt=null;}
+  else{fs.endAt=Date.now()+fs.left*1000;}
+  writeLocal(FOCUS_KEY,fs);tickFocus();
+};
+$("fmPlus").onclick=()=>{
+  const fs=read(FOCUS_KEY,null);if(!fs) return;
+  if(fs.endAt) fs.endAt=Math.max(fs.endAt,Date.now())+300000; else fs.left=Math.max(0,fs.left)+300;
+  fs.total+=300;fs.finished=false;
+  writeLocal(FOCUS_KEY,fs);tickFocus();
+};
+$("fmDone").onclick=()=>{
+  const fs=read(FOCUS_KEY,null);
+  if(fs){done[fs.id]=true;write(STORE.done,done);}
+  closeFocus(true);
+  renderDay();
+  const next=planIndexOf(dhakaNow().date)>=0?requiredFor(planIndexOf(dhakaNow().date)).filter(isOpen).length:0;
+  toast("Nice work ✓",next?next+" task"+(next>1?"s":"")+" left today.":"Everything for today is done. 🎉");
+};
+$("fmExit").onclick=()=>closeFocus(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&focusVisible())closeFocus(false);});
+
+/* ---------- toggles ---------- */
+function renderToggles(){
+  document.body.classList.toggle("calm",ui.calm);
+  $("calmToggle").setAttribute("aria-pressed",ui.calm);
+  $("calmToggle").querySelector("span").textContent=ui.calm?"Focus layout":"Full planner";
+  $("remindToggle").setAttribute("aria-pressed",ui.remind);
+  $("remindToggle").querySelector("span").textContent=ui.remind?"Reminders on":"Reminders off";
+  $("soundToggle").setAttribute("aria-pressed",ui.sound);
+  $("soundToggle").textContent=ui.sound?"🔊":"🔇";
+}
+$("calmToggle").onclick=()=>{ui.calm=!ui.calm;saveUi();renderToggles();};
+$("soundToggle").onclick=()=>{ui.sound=!ui.sound;saveUi();renderToggles();if(ui.sound)chime();};
+$("remindToggle").onclick=toggleReminders;
+document.querySelectorAll("[data-open-section]").forEach(b=>b.onclick=()=>{
+  ui.calm=false;saveUi();renderToggles();
+  const el=document.querySelector(b.dataset.openSection);
+  if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"});}
+});
+
+/* ---------- loop ---------- */
+const loadDate=dhakaNow().date;
+function refreshLive(){renderNow();markRows();}
+window.addEventListener("planner:update",()=>{refreshLive();renderAlerts();});
+setInterval(()=>{
+  if(dhakaNow().date!==loadDate&&!read(FOCUS_KEY,null)) return location.reload(); /* new day */
+  tickFocus();
+  if(!focusVisible()) renderNow();
+},1000);
+setInterval(()=>{markRows();checkReminders();renderAlerts();},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshLive();checkReminders();}});
+
+renderToggles();
+refreshLive();
+renderAlerts();
+checkReminders();
+if(read(FOCUS_KEY,null)&&!read(FOCUS_KEY,null).finished) openFocus();
 </script>
 
 <script>

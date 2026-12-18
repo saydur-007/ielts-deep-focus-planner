@@ -1,6 +1,6 @@
 # IELTS Deep Focus Planner
 
-A responsive, single-page IELTS study planner for a **Band 7.0** target with a grammar and vocabulary focus. It provides a deep-focus schedule from **7 December 2026 at 8:00 PM to 29 January 2027** (Dhaka time), ahead of the **30 January 2027** exam, with two full mock tests every week, task tracking, diagnostic priorities, practice-score history, an IELTS error log, calendar navigation, offline storage, JSON backups, and optional Firebase synchronization across browsers and devices.
+A responsive, single-page IELTS study planner for a **Band 7.0** target with a grammar and vocabulary focus. It provides a deep-focus schedule from **19 December 2026 to 29 January 2027** (Dhaka time), ahead of the **30 January 2027** exam, with two full mock tests every week, task tracking, diagnostic priorities, practice-score history, an IELTS error log, calendar navigation, offline storage, JSON backups, and optional Firebase synchronization across browsers and devices.
 
 
 
@@ -10,6 +10,11 @@ A responsive, single-page IELTS study planner for a **Band 7.0** target with a g
 
 ## Features
 
+- **Now bar**: the task you should be doing right now (Dhaka time), with a live countdown, catch-up prompts for late tasks, and the time left shown in the browser tab
+- **Focus mode**: one task full screen with a countdown timer, pause, +5 min and Done; the screen stays awake and the timer survives a refresh
+- **Reminders** (tab must stay open): a notification and chime 10 minutes before each session and when each task starts, a wrap-up warning, and a reminder the evening before each mock
+- **Alert banners**: register for the real mocks (cannot be dismissed until done), mock tomorrow, and yesterday's unfinished tasks
+- **Focus layout** (default): shows only today's plan; switch to the full planner from the header
 - Structured daily Listening, Reading, Writing, Speaking, Grammar, Vocabulary, Mock, and Review tasks
 - Morning and evening study blocks
 - Required-task progress, weekly completion rate, streak, and days remaining
@@ -39,22 +44,22 @@ No package installation or build step is required.
 
 | Block | Time | What happens |
 | --- | --- | --- |
-| Kickoff (Mon 7 Dec) | 8:00–9:00 PM | Watch the first two 10MS Writing Task 2 videos and take hand-written notes |
+| Restart (Sat 19 Dec) | Holiday routine | Fresh start after being sick: 10MS Writing Task 2 videos 1–8 with hand-written notes |
 | Morning (Sun–Thu) | 6:00–7:30 AM (90 minutes) | Reading 30 min → word meanings 30 min → speaking 30 min |
 | On the go | Office journey | 20-minute listening |
 | Fri / Sat / holidays | 6:00–7:30 AM · 8:00–11:00 AM · 6:00–10:00 PM | Morning session · **full mock** · evening session (marking, fixing, grammar, new words) |
-| Government holidays | Same as Fri/Sat | Victory Day 16 Dec · Christmas 25 Dec · Shab-e-Barat 24 Jan (final mock) |
+| Government holidays | Same as Fri/Sat | Christmas 25 Dec (diagnostic mock) · Shab-e-Barat 24 Jan (final mock) |
 | Evening (Sun–Thu) | 6:00–10:00 PM (240 minutes) | One deep topic (max two: topic + grammar), 15-minute recap · regular Mondays: 1-hour YouTube strategy session |
 
 | Dates | Phase |
 | --- | --- |
-| 7–17 Dec | Finish the 10MS course: Writing Task 2 (7–9 Dec), then 23 Reading videos (10, 14, 15 and 17 Dec). Diagnostic mock on Fri 11 Dec. |
-| 18–30 Dec | Grammar and vocabulary sprint on 23, 24 and 28–30 Dec, alongside regular mocks and reviews |
-| 31 Dec–2 Jan | Timed module practice and grammar, plus Friday and Saturday mocks |
+| 19–24 Dec | Finish the 10MS course: Writing Task 2 (19–20 Dec), then 23 Reading videos (21–24 Dec) |
+| 25–30 Dec | Diagnostic mock on Fri 25 Dec, then the grammar and vocabulary sprint on 26–29 Dec |
+| 31 Dec–2 Jan | Real mock #1 at the exam centre (Thu 31 Dec), full analysis on 1 Jan, mock on Sat 2 Jan |
 | 3–27 Jan | Band 7 push: advanced grammar and topic vocabulary; mocks every Fri/Sat; final mock on 24 Jan |
 | 28–29 Jan | Light review and exam preparation |
 
-Real mock tests at the exam centre: **Monday 21 December 2026** and **Monday 11 January 2027**, 5:00–8:00 PM, no evening session that day (register via the Google Form 3 days before). Emoji: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT).
+Real mock tests at the exam centre: **Thursday 31 December 2026** and **Monday 11 January 2027**, 5:00–8:00 PM, no evening session that day (register via the Google Form 3 days before). Emoji: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT).
 
 The week-by-week grammar and vocabulary plan is in [STUDY_PLAN.md](STUDY_PLAN.md).
 
