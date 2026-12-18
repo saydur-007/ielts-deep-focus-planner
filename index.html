@@ -468,9 +468,90 @@ body.calm .resources,body.calm .review,body.calm .day-actions{opacity:.9}
   .now-actions{justify-content:flex-start}
   .now-clock small{text-align:left}
 }
+/* PIN lock screen */
+html.locked body{overflow:hidden}
+.lock{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;color:#fff;
+  background:radial-gradient(80% 70% at 50% 0%,#312e81,#0f172a 70%);transition:opacity .4s,visibility .4s}
+.lock.hide{opacity:0;visibility:hidden}
+.lock-inner{text-align:center;width:min(520px,100%)}
+.lock .eyebrow{color:#a5b4fc}
+.lock h2{font-size:clamp(28px,5vw,40px);margin:10px 0 22px}
+.lock-count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lock-count div{background:#ffffff12;border:1px solid #ffffff1f;border-radius:18px;padding:16px 6px}
+.lock-count strong{display:block;font-size:clamp(30px,7vw,48px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.lock-count small{display:block;margin-top:6px;color:#a5b4fc;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.lock-sub{color:#cbd5e1;margin:14px 0 30px}
+.lock form{display:grid;gap:10px;justify-items:center}
+.lock label{font-weight:700;color:#e0e7ff}
+.lock input{width:200px;text-align:center;font-size:32px;letter-spacing:.6em;padding:12px 0 12px .6em;border-radius:16px;border:2px solid #ffffff33;background:#ffffff0f;color:#fff}
+.lock input:focus{border-color:#a5b4fc;outline:none}
+.lock-err{min-height:1.3em;margin:0;color:#fca5a5;font-weight:700;font-size:14px}
+.lock .btn.primary{background:#fff;color:var(--ink);border-color:#fff;padding:12px 24px;font-size:15px}
+.lock.shake .lock-inner{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@media(prefers-reduced-motion:reduce){.lock.shake .lock-inner{animation:none}}
 </style>
 </head>
 <body>
+
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-inner">
+    <p class="eyebrow">IELTS Deep Focus · Target Band 7</p>
+    <h2 id="lockTitle">Exam countdown</h2>
+    <div class="lock-count" aria-live="off">
+      <div><strong id="lkD">--</strong><small>days</small></div>
+      <div><strong id="lkH">--</strong><small>hours</small></div>
+      <div><strong id="lkM">--</strong><small>min</small></div>
+      <div><strong id="lkS">--</strong><small>sec</small></div>
+    </div>
+    <p class="lock-sub">until Saturday 30 January 2027</p>
+    <form id="lockForm" autocomplete="off">
+      <label for="lockPin">Enter your PIN</label>
+      <input id="lockPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required>
+      <p class="lock-err" id="lockErr" aria-live="assertive"></p>
+      <button class="btn primary" type="submit">Unlock →</button>
+    </form>
+  </div>
+</div>
+<script>
+/* PIN screen: asked once per browser tab. Note: this hides the page from a quick look, it is not real security. */
+(()=>{
+  const PIN="0707",KEY="ielts-unlocked";
+  const lock=document.getElementById("lock");
+  let ok=false;try{ok=sessionStorage.getItem(KEY)==="1"}catch(e){}
+  if(ok){lock.remove();return;}
+  document.documentElement.classList.add("locked");
+  const EXAM_AT=Date.parse("2027-01-30T00:00:00+06:00");
+  const pad=n=>String(n).padStart(2,"0");
+  const tick=()=>{
+    let s=Math.max(0,Math.floor((EXAM_AT-Date.now())/1000));
+    document.getElementById("lkD").textContent=Math.floor(s/86400);
+    document.getElementById("lkH").textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById("lkM").textContent=pad(Math.floor(s%3600/60));
+    document.getElementById("lkS").textContent=pad(s%60);
+  };
+  tick();const timer=setInterval(tick,1000);
+  const pin=document.getElementById("lockPin"),err=document.getElementById("lockErr");
+  const unlock=()=>{
+    try{sessionStorage.setItem(KEY,"1");sessionStorage.setItem("ielts-welcome-seen","1")}catch(e){}
+    clearInterval(timer);
+    document.documentElement.classList.remove("locked");
+    document.getElementById("welcome")?.remove();
+    lock.classList.add("hide");
+    setTimeout(()=>lock.remove(),400);
+  };
+  const check=()=>{
+    if(pin.value===PIN) return unlock();
+    err.textContent="Wrong PIN. Try again.";
+    lock.classList.remove("shake");void lock.offsetWidth;lock.classList.add("shake");
+    pin.value="";pin.focus();
+  };
+  document.getElementById("lockForm").onsubmit=e=>{e.preventDefault();check();};
+  pin.oninput=()=>{pin.value=pin.value.replace(/\D/g,"");err.textContent="";if(pin.value.length===4)check();};
+  setTimeout(()=>pin.focus(),50);
+  window.addEventListener("load",()=>pin.focus());
+})();
+</script>
 
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
   <div class="welcome-inner">
@@ -3425,9 +3506,9 @@ function renderAlerts(){
     if(done[id]) return;
     const left=daysBetween(now.date,regDate);
     const mockDate=Object.keys(mockDays).find(d=>mockDays[d].centre&&d>regDate);
-    if(left>10||(mockDate&&now.date>=mockDate)) return;
+    if(left>0||(mockDate&&now.date>=mockDate)) return; /* only from the registration day itself */
     const when=left>1?"by "+shortDate(regDate)+" ("+left+" days)":left===1?"by tomorrow":left===0?"TODAY":"— overdue since "+shortDate(regDate);
-    out.push({cls:left<=1?"red pulse":"amber",
+    out.push({cls:"red pulse",
       html:"<div><b>📝 Register for the real mock "+safe(label)+" "+when+"</b>5:00–8:00 PM at the exam centre. No registration = no seat.</div>",
       actions:[["Open form","link:"+MOCK_FORM,true],["I registered ✓","reg:"+id]]});
   });
@@ -3702,6 +3783,7 @@ if(read(FOCUS_KEY,null)&&!read(FOCUS_KEY,null).finished) openFocus();
 (()=>{
   const el=document.getElementById("welcome");
   if(!el) return;
+  if(document.documentElement.classList.contains("locked")){el.remove();return;} /* the PIN screen greets instead */
   let seen=false;
   try{seen=sessionStorage.getItem("ielts-welcome-seen")==="1"}catch(e){}
   if(seen){el.remove();return;}
